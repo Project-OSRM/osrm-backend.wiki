@@ -11,7 +11,7 @@ yum install sparsehash-devel gcc-c++ libxml2-devel stxxl-devel boost-devel bzip2
 
 To compile on Fedora 15 you will need to first install the following dependencies:
 
-yum install sparsehash-devel gcc-c++ libxml2-devel stxxl-devel boost-devel bzip2-devel protobuf-devel sparsehash-devel stxxl-devel
+yum install sparsehash-devel gcc-c++ libxml2-devel stxxl-devel boost-devel boost-regex bzip2-devel libzip-devel protobuf-devel sparsehash-devel stxxl-devel ImageMagick-c++-devel
 
 To compile on Cent OS 6 / RHEL 6 you will need to first install the following dependencies:
 
