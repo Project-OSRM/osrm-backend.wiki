@@ -27,9 +27,12 @@ For each test scenario, an OSM data file is constructed based on the description
 Most of the development of the test suite has been done and tested on Mac OS X 10.7. It should work on Linux, but process management can often behave differently depending on platform. Tests are not yet expected to work on Windows, for example the UNIX shell command 'ps' is used. There may be other issue too.
 
 ## Writing tests
-Tests come in two main flavors. One where you specify data and test routes separately, and one where you just provide a table of ways and their tags to be tested.
+For Cucumber documentation, see https://github.com/cucumber/cucumber/wiki/A-Table-Of-Content.
+ 
+The OSRM tests currently come in two main flavors.
 
-With the first type, you setup the data by a small 'node map', and a list of ways (and optionally relations). Essentially, you specify a list of start/end pairs, and the expected routes, described by the ways traversed:
+With the first type, you specify a small 'node map', a list of ways, and optionally relations.
+You can then specify a list of routes to be tests, described by start and end points, and the expected route. Route are described by the ways traversed:
 
 ```
 Scenario: Zig Zag
@@ -48,7 +51,9 @@ Scenario: Zig Zag
 	 | c    | a  | bc,ab |
 ```
 
-By default, tests use the bicycle speedprofile, but this can be changed for each scenario by adding:
+An OSM file is constructed based on the nodes, ways and relations specified, and used for testing.
+
+By default, tests use the bicycle speedprofile in speedprofile/bicycle.ini, but this can be changed for each scenario by adding:
 
 ```
 	Given the speedprofile "car"
@@ -57,6 +62,7 @@ By default, tests use the bicycle speedprofile, but this can be changed for each
 You can also modify the speedprofile by using:
 
 ```
+	Given the speedprofile "car"
 	And the speedprofile settings
  	| obeyOneways | no |
  	| primary     | 50 |
@@ -64,11 +70,11 @@ You can also modify the speedprofile by using:
 
 Note that 'Given' and 'And' is interchangeable in cucumber, you should just use what creates a natural language flow.
 
-- The second flavour of tests simply lists ways and their tags:
+- The second flavour of tests simply lists ways and optinal tags:
 
 ```
 Scenario: Simplest possible oneway
-	Given the defaults
+	Given the speedprofile "car"
  	Then routability should be
 	 | highway | oneway | forw | backw |
 	 | primary |        | x    | x     |
@@ -76,10 +82,9 @@ Scenario: Simplest possible oneway
 	 | primary | -1     |      | x     |
 ```
 
-An osm file is constructed, containing an isolated way for each row. Columns are converted to tags. _forw_ and _backw_ has special meaning; if an _forw_ column is present the way is tested for forward routability. if an _backw_ row is present, it's tested for backwards routability.
+An OSM file is constructed, containing one isolated way for each row. To add tags to ways, add a column with the tag key, and add the tag values in the rows. _forw_ and _backw_ has special meaning; if an _forw_ column is present the way is tested for forward routability. if an _backw_ row is present, it's tested for backwards routability.
 
 Nodes are spaced on grid with origin at 1,1 and a grid size of 100m.
-
 
 ## Running tests:
 You can run all tests, or specific sets or scenarios.
