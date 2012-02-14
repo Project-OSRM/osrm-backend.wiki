@@ -1,8 +1,9 @@
-The correct functionality of OSRM is supported by a test suite based on the Cucumber suite. If you don't want to run tests, you can build and run osrm without doing any of the following.
+The correct functionality of OSRM is supported by a test suite based on Cucumber (http://cukes.info). If you don't want to run tests, you can build and run OSRM without doing any of the following.
 
+Cucumber itself is written in Ruby, and is distributed as a Ruby gem. All tests are written in Ruby using the natural language Gherkin syntax.
 
 # Prerequisites
-- ruby: should be preinstalled on most systems.
+- ruby: should be pre-installed on most systems.
 - gems: cucumber, rake, osmlib-base. the easiest and safest is to first install the 'bundler' gem, then run - run 'bundle install' from the project folder.
 - osmosis: command line tool for converting and cropping osm files. If you're on Mac OS X you can install it via [homebrew package system](http://mxcl.github.com/homebrew/) with 'brew install osmosis'. On Ubuntu it can be installed on the command line via 'sudo apt-get install osmosis'.
 
