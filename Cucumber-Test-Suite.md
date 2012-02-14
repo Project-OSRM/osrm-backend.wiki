@@ -1,0 +1,103 @@
+The correct functionality of OSRM is supported by a test suite based on the Cucumber suite. If you don't want to run tests, you can build and run osrm without doing any of the following.
+
+
+# Prerequisites
+- ruby: should be preinstalled on most systems.
+- gems: cucumber, rake, osmlib-base. the easiest and safest is to first install the 'bundler' gem, then run - run 'bundle install' from the project folder.
+- osmosis: command line tool for converting and cropping osm files. If you're on Mac OS X you can install it via [homebrew package system](http://mxcl.github.com/homebrew/) with 'brew install osmosis'. On Ubuntu it can be installed on the command line via 'sudo apt-get install osmosis'.
+
+
+## Files
+Tests are located in a subdirectory called 'features/' and organized into feature files, each containing scenarios.
+
+Further subdirectories are 'test/' and 'sandbox/'. 'test/' is where all the tests are run. 'sandbox/' is where you can use the rake task to download real OSM data, run the server manually to test in a browser, etc. Both 'test/' and 'sandbox/' folders contain a .stxxl config file. The one in the 'test/' folder uses a 1MB disk, the other one in 'sandbox/' uses a 1GB disk.
+
+## Mechanics
+For each test scenario, an OSM data file is constructed based on the description in the test scenario. The OSM file is converted to protobuffer and preprocessed with osrm-extract and osrm-prepare. The resulting osrm files are cached, so that this preprocessing is only repeated if either the osm data, the speedprofile or the binaries have changed. This helps to speed up the running of tests a lot.
+
+'test/server.ini' and 'test/speedprofile.ini' is now rewritten to ensure that the right data files are used. osrm-routed is then launched, and routes are requested via http calls to port 5000 on localhost, and the response is compared to the expected result. All request are timed out after 5 seconds. both timeouts and crashes are caught and reported. To ensure a clean run of every test, all processes named osrm-extract, osrm-prepare and osrm-routed are killed before and after each test using a signal 9, no matter who launched them. 
+
+Most of the development of the test suite has been done and tested on Mac OS X 10.7. It should work on Linux, but process management can often behave differently depending on platform. Tests are not yet expected to work on Windows, for example the UNIX shell command 'ps' is used. There may be other issue too.
+
+## Writing tests
+Tests come in two main flavors. One where you specify data and test routes separately, and one where you just provide a table of ways and their tags to be tested.
+
+With the first type, you setup the data by a small 'node map', and a list of ways (and optionally relations). Essentially, you specify a list of start/end pairs, and the expected routes, described by the ways traversed:
+
+```
+Scenario: Zig Zag
+	Given the nodes
+	 | a |   | c |
+	 |   | b |   |
+
+	And the ways
+	 | nodes |
+	 | ab    |
+	 | bc    |
+	
+	When I route I should get
+	 | from | to | route |
+	 | a    | c  | ab,bc |
+	 | c    | a  | bc,ab |
+```
+
+By default, tests use the bicycle speedprofile, but this can be changed for each scenario by adding:
+
+```
+	Given the speedprofile "car"
+```
+
+You can also modify the speedprofile by using:
+
+```
+	And the speedprofile settings
+ 	| obeyOneways | no |
+ 	| primary     | 50 |
+```
+
+Note that 'Given' and 'And' is interchangeable in cucumber, you should just use what creates a natural language flow.
+
+- The second flavour of tests simply lists ways and their tags:
+
+```
+Scenario: Simplest possible oneway
+	Given the defaults
+ 	Then routability should be
+	 | highway | oneway | forw | backw |
+	 | primary |        | x    | x     |
+	 | primary | yes    | x    |       |
+	 | primary | -1     |      | x     |
+```
+
+An osm file is constructed, containing an isolated way for each row. Columns are converted to tags. _forw_ and _backw_ has special meaning; if an _forw_ column is present the way is tested for forward routability. if an _backw_ row is present, it's tested for backwards routability.
+
+Nodes are spaced on grid with origin at 1,1 and a grid size of 100m.
+
+
+## Running tests:
+You can run all tests, or specific sets or scenarios.
+
+- to run all test: cucumber (or 'rake test')
+- to run test with a specific tag, use: cucumber --tags @restrictions
+- to run a specific scenario: cucumber features/restrictions.feature:6
+
+Routes are valided by parsing the instructions hash. During the tests, several log files are used. Output from _osrm-extract_ and _osrm-prepare_ are redirected to test/preprocess.log. Output from _osrm-routed_ is redirected to test/osrm-routed.log. 
+
+Test results are shown in the terminal. Green rows indicate a passed route, yellow is an expected, but missing, result, while grey is an unexpected result. Note, there's an issue with the order failing rows are displayed, which can be somewhat confusing - the failing row is not directly beneauth the expected row.
+
+Additional info is logged to fail.log, containing details about the osm data used, the speedprofile, expected and returned routes, as well as actual query and response involved. Beware, there may be a number of failing tests, currently.
+
+## Rake task
+A few useful rake task are included. You can run 'rake -T' to get a list of rake commands.
+
+For example, you can run 'rake download <area>' to download and crop osm data into your sandbox folder. Currently, this is limited to a few fixed areas work, including:
+
+ kbh: openhagen
+ dk: denmark
+
+After downloading, you can run 'rake process' to process the downloaded data. To run your server in the terminal, use 'rake run', but you must download and process data beforehand.
+
+You can also run the server in the background with 'rake up' and 'rake down'. Output is redirected to osrm-routed.log. Again, OSM data must be downloaded and preprocessed beforehand. Note however, that the included _index.html_ file doesn't point to localhost, which is what you need to use the server you run locally.
+
+
+
