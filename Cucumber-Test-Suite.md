@@ -70,7 +70,7 @@ You can also modify the speedprofile by using:
 
 Note that 'Given' and 'And' is interchangeable in cucumber, you should just use what creates a natural language flow.
 
-- The second flavour of tests simply lists ways and optinal tags:
+The second flavor of tests is used for checking whether a way with a specific tag combination should be routable in the forward and backwards direction:
 
 ```
 Scenario: Simplest possible oneway
@@ -82,7 +82,7 @@ Scenario: Simplest possible oneway
 	 | primary | -1     |      | x     |
 ```
 
-An OSM file is constructed, containing one isolated way for each row. To add tags to ways, add a column with the tag key, and add the tag values in the rows. _forw_ and _backw_ has special meaning; if an _forw_ column is present the way is tested for forward routability. if an _backw_ row is present, it's tested for backwards routability.
+An OSM file is constructed, containing one isolated way for each row. Column headers are used to specify tag keys. _forw_ and _backw_ has special meaning; if an _forw_ column is present the way is tested for forward routability. if an _backw_ row is present, it's tested for backwards routability.
 
 Nodes are spaced on grid with origin at 1,1 and a grid size of 100m.
 
