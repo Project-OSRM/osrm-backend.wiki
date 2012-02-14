@@ -95,7 +95,7 @@ You can run all tests, or specific sets or scenarios.
 
 Routes are valided by parsing the instructions hash. During the tests, several log files are used. Output from _osrm-extract_ and _osrm-prepare_ are redirected to test/preprocess.log. Output from _osrm-routed_ is redirected to test/osrm-routed.log. 
 
-Test results are shown in the terminal. Green rows indicate a passed route, yellow is an expected, but missing, result, while grey is an unexpected result. Note, there's an issue with the order failing rows are displayed, which can be somewhat confusing - the failing row is not directly beneauth the expected row.
+Test results are shown in the terminal. Green rows indicate a passed route, yellow is an expected, but missing, result, while grey is an unexpected result. Failed row will be displayed right below the expected row. Note that there's currently an issue, which means that if there are incorrect rows, some additional correct rows might be marked as incorrect.
 
 Additional info is logged to fail.log, containing details about the osm data used, the speedprofile, expected and returned routes, as well as actual query and response involved. Beware, there may be a number of failing tests, currently.
 
