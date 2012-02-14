@@ -63,4 +63,4 @@ Run the command ./osrm-routed without any parameters. It is fully controlled by 
 
 ## Run the test suite
 
-OSRM comes with a number of tests using the cucumber framework. Further information on how to run the tests can be found [here](Cucumber).
+OSRM comes with a number of tests using the cucumber framework. Further information on how to run the tests can be found [here](Cucumber-Test-Suite).
