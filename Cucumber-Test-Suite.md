@@ -6,6 +6,12 @@ The correct functionality of OSRM is supported by a test suite based on the Cucu
 - gems: cucumber, rake, osmlib-base. the easiest and safest is to first install the 'bundler' gem, then run - run 'bundle install' from the project folder.
 - osmosis: command line tool for converting and cropping osm files. If you're on Mac OS X you can install it via [homebrew package system](http://mxcl.github.com/homebrew/) with 'brew install osmosis'. On Ubuntu it can be installed on the command line via 'sudo apt-get install osmosis'.
 
+For some reason on Ruby 1.8.7 (on Ubuntu) some of the gems use an invalid date format. If you edit the gem specification which are raising the issue and remove the invalid date format, the issue will be resolved.
+
+```
+vi /var/lib/gems/1.8/specifications/term-ansicolor-1.0.7.gemspec
+```
+and change the s.date = line to the following: s.date = %q{2011-10-13} and save it.
 
 ## Files
 Tests are located in a subdirectory called 'features/' and organized into feature files, each containing scenarios.
