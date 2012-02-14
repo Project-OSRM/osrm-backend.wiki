@@ -5,7 +5,7 @@ Cucumber itself is written in Ruby, and is distributed as a Ruby gem. All tests 
 # Prerequisites
 - ruby: should be pre-installed on most systems.
 - gems: cucumber, rake, osmlib-base. the easiest and safest is to first install the 'bundler' gem, then run - run 'bundle install' from the project folder.
-- osmosis: command line tool for converting and cropping osm files. If you're on Mac OS X you can install it via [homebrew package system](http://mxcl.github.com/homebrew/) with 'brew install osmosis'. On Ubuntu it can be installed on the command line via 'sudo apt-get install osmosis'.
+- osmosis: command line tool for converting and cropping osm files. If you're on Mac OS X you can install it via [homebrew package system](http://mxcl.github.com/homebrew/) with 'brew install osmosis'. Please consult the [Osmosis Wiki page](http://wiki.openstreetmap.org/wiki/Osmosis/Installation) on how to install on your platform.
 
 For some reason on Ruby 1.8.7 (on Ubuntu) some of the gems use an invalid date format. If you edit the gem specification which are raising the issue and remove the invalid date format, the issue will be resolved.
 
