@@ -60,3 +60,7 @@ See also the config files page for additional parameters to configure the extrac
 ## Running the Engine
 
 Run the command ./osrm-routed without any parameters. It is fully controlled by a config file named server.ini. See also the config files page for the parameters.
+
+## Run the test suite
+
+OSRM comes with a number of tests using the cucumber framework. Further information on how to run the tests can be found [here](Cucumber).
