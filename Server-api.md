@@ -29,7 +29,7 @@ where _lat_ and _lon_ are latitude and longitude of the respective coordinate. F
 
 The answer that is returned looks like this:
 
-`
+```JSON
 {
     "version": 0.3,
     "status": 0,
@@ -39,7 +39,7 @@ The answer that is returned looks like this:
     ],
     "transactionId": "OSRM Routing Engine JSON Locate (v0.3)"
 }
-`
+```
 
 ### Nearest point on a street
 
@@ -53,7 +53,7 @@ where _lat_ and _lon_ are latitude and longitude of the respective coordinate. F
 
 The answer that is returned looks like this:
 
-`
+```JSON
 {
     "version": 0.3,
     "status": 0,
@@ -63,7 +63,7 @@ The answer that is returned looks like this:
     ],
     "transactionId": "OSRM Routing Engine JSON Nearest (v0.3)"
 }
-`
+```
 
 If you are unsure whether to use the _neareast_ or the _locate_ service, then rule of thumb says you should use _nearest_.
 
