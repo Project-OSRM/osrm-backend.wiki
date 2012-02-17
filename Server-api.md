@@ -81,9 +81,12 @@ returns the JSON output wrapped by _function()_, which is easily processable by 
 ```JSONP
 function({"version":0.3,"status":0,"result":[52.55567, 13.34252],"transactionId": "OSRM Routing Engine JSON Nearest (v0.3)"})
 ```
+Note that the _jsonp_ parameter works for both _nearest_ and _locate_.
 
 ## Requesting routes
 
 Basic point to point queries are requested like this
 
 > http://server:5000/viaroute?start=52.555485441735,13.342227642887&dest=52.549170669465,13.349179928653
+
+> To be continued
