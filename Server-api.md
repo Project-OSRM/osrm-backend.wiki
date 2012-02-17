@@ -61,10 +61,11 @@ The answer that is returned looks like this:
         52.55567,
         13.34252
     ],
-    "transactionId": "OSRM Routing Engine JSON Locate (v0.3)"
+    "transactionId": "OSRM Routing Engine JSON Nearest (v0.3)"
 }
+`
 
-If you are unsure whether to use the _neareast_ or the _locate_ service, then rule of thumb says you should use _nearest_
+If you are unsure whether to use the _neareast_ or the _locate_ service, then rule of thumb says you should use _nearest_.
 
 ### Requesting a Route
 
