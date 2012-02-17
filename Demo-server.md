@@ -10,4 +10,4 @@ The upcoming demo server:
 
 Thanks to Bing for the free USB stick that they handed out at SOTM'EU 2011. Used it as installation stick for Ubuntu. 
 
-![Bing USB stick](http://project-osrm.org/images/install_stick.png)
+![Bing USB stick](http://project-osrm.org/images/server_small.png)
