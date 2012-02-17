@@ -17,6 +17,11 @@ The any service can be queried through
 
 > http://server:5000/_service_?param1=value&param2=value&...&paramX=value
 
+## Location Queries
+
+Locating points on the road network can be done either by using the command _nearest_ or _locate_. If you are unsure whether to use the _neareast_ or the _locate_ service, then rule of thumb says you should use _nearest_.
+
+
 ### Locating a Node
 
 A nearest node point is queried by sending a request formatted as follows:
@@ -65,9 +70,19 @@ The answer that is returned looks like this:
 }
 ```
 
-If you are unsure whether to use the _neareast_ or the _locate_ service, then rule of thumb says you should use _nearest_.
+### Additional parameters (JSONP)
 
-### Requesting a Route
+Using the syntax above, the answer comes formatted as JSON, which can be further processed by many programming languages without much futher ado. The output can also be formatted as JSONP, e.g. 
+
+> http://server:5000/nearest?52.555485441735&13.342227642887&jsonp=function
+
+returns the JSON output wrapped by _function()_, which is easily processable by Javascript:
+
+```JSONP
+function({"version":0.3,"status":0,"result":[52.55567, 13.34252],"transactionId": "OSRM Routing Engine JSON Nearest (v0.3)"})
+```
+
+## Requesting routes
 
 Basic point to point queries are requested like this
 
