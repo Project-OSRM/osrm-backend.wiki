@@ -3,6 +3,7 @@
 
 Compilation of the source is usually done through scons. The source comes with a SConstruct that takes care of dependency checking. The SConstruct accepts two important parameters. The first one is '--stxxl=' which sets the root directory of stxxl and the other one is '--cxx' which sets the C++ compiler. On Ubuntu with dependencies installed from the repositories there is no need to set any parameters.
 
+### Red Hat Enterprise Linux, Fedora, or CentOS
 If compiling on Red Hat Enterprise Linux, Fedora, or CentOS then you will need to enable the EPEL repositories in order to satisfy dependencies.
 
 To compile on Fedora 14 you will need to first install at least the following dependencies:
@@ -21,11 +22,17 @@ stxxl-devel and sparsehash-devel are not available in the repositories for these
 
 OSRM cannot be compiled on RHEL 5 / CentOS 5 without manually compiling a recent version of libboost.
 
+### Debian 6 "Squeeze"
 To compile on Debian 6 "Squeeze" you will first need to first install at least the following dependencies:
 
 apt-get install libboost1.42-dev gcc=4:4.4.5-1 libbz2-dev libprotobuf-dev scons subversion libstxxl-dev libxml2-dev libsparsehash-dev g++=4:4.4.5-1 zlib1g-dev libboost-thread-dev libboost-system-dev protobuf-compiler libgomp1
 
+### Ubuntu 11.10
+sudo apt-get install build-essential git scons libprotoc-dev libprotobuf7 protobuf-compiler libprotobuf-dev libpng-dev libbz2-dev libstxxl-dev libstxxl-doc libstxxl1 libxml2-dev libzip-dev
+
+### Mac OS X 10.7.1
 To compile the source on a Mac, please make sure to install stxxl manually and g++ 4.4 through MacPorts. An example command line for Mac OS X is scons --stxxl=../stxxl/ --cxx=`which g++-mp-4.4`.
+
 ## Extracting the Road Network
 
 Exported OSM data files can be obtained from providers such as Geofabrik. OSM data comes in a variety of formats including XML and PBF, and contain a plethora of data. The data includes information which is irrelevant to routing, such as positions of public waste baskets. Also, the data does not conform to a hard standard and important information can be described in various ways. Thus it is necessary to extract the routing data into a normalized format. The is done by the OSRM tool named extractor. It parses the contents of the exported OSM file and writes out a file with the suffix .osrm which contains the routing data.
