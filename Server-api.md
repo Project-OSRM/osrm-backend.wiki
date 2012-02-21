@@ -255,7 +255,11 @@ The output is formatted as JSON. In this example, the route is in Berlin, German
 
 A number of additional parameters can be appended to the query:
 * &z={0,...,18} specifies the zoom level and compresses the route geometry accordingly.
+
 * &output={json, gpx} format the output as JSON or GPX. JSON is default.
+
 * &jsonp=_function_
+
 * &geomformat=cmp gives the polyline as encoded string, see [here](http://code.google.com/apis/maps/documentation/utilities/polylinealgorithm.html).
+
 * &instructions={true, false} suppress turn instructions. default is 'true'.
