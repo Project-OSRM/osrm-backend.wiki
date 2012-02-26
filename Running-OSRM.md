@@ -28,7 +28,7 @@ To compile on Debian 6 "Squeeze" you will first need to first install at least t
 apt-get install libboost1.42-dev gcc=4:4.4.5-1 libbz2-dev libprotobuf-dev scons subversion libstxxl-dev libxml2-dev libsparsehash-dev g++=4:4.4.5-1 zlib1g-dev libboost-thread-dev libboost-system-dev protobuf-compiler libgomp1
 
 ### Ubuntu 11.10
-sudo apt-get install build-essential git scons libprotoc-dev libprotobuf7 protobuf-compiler libprotobuf-dev libpng-dev libbz2-dev libstxxl-dev libstxxl-doc libstxxl1 libxml2-dev libzip-dev
+sudo apt-get install build-essential git scons libprotoc-dev libprotobuf7 protobuf-compiler libprotobuf-dev libpng-dev libbz2-dev libstxxl-dev libstxxl-doc libstxxl1 libxml2-dev libzip-dev libboost-thread-dev libboost-system-dev libboost-regex-dev
 
 ### Mac OS X 10.7.1
 To compile the source on a Mac, please make sure to install stxxl manually and g++ 4.4 through MacPorts. An example command line for Mac OS X is scons --stxxl=../stxxl/ --cxx=`which g++-mp-4.4`.
