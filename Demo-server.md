@@ -1,4 +1,4 @@
-The upcoming demo server:
+The upcoming demo server, sponsored by [Karlsruhe Institute of Technology](http://algo2.iti.kit.edu):
 
 * 16 Core AMD Opteron 6212
 * 128 GB RAM
