@@ -89,13 +89,13 @@ Note that the _jsonp_ parameter works for both _nearest_ and _locate_.
 
 Basic point to point queries between the coordinates (_lat1_,_lon1_) and (_lat2_,_lon2_) are requested like this:
 
-> http://server:5000/viaroute?start=_lat1_,_lon1_&dest=_lat2_,_lon2_
+> http://server:5000/viaroute?loc=_lat1_,_lon1_&loc=_lat2_,_lon2_
 
-To route via certain coordinates (_lat3_,_lon3_), ..., (_latX_,_lonX_), append them one by one to the query string in the order of appearance:
+To route via certain coordinates list them in the query string in the order of appearance:
 
-> http://server:5000/viaroute?start=_lat1_,_lon1_&dest=_lat2_,_lon2_&via=_lat3_,_lon3_&via=_lat4_,_lon4_&...&_latX_,_lonX_
+> http://server:5000/viaroute?loc=_lat1_,_lon1_&loc=_lat2_,_lon2_&loc=_lat3_,_lon3_&loc=_lat4_,_lon4_&...&_latX_,_lonX_
 
-Be sure, not to actually put three dots '...' in the query string, but one '&via=_lat_,_lon_' per via coordinate.
+Be sure, not to actually put three dots '...' in the query string, but one '&loc=_lat_,_lon_' per via coordinate.
 
 ### Output
 
@@ -107,116 +107,335 @@ The output is formatted as JSON. In this example, the route is in Berlin, German
     "status": 0,
     "status_message": "Found route between points",
     "route_summary": {
-        "total_distance": 2600,
-        "total_time": 320,
-        "start_point": "Franz-Klühs-Straße",
-        "end_point": "Alexandrinenstraße"
+        "total_distance": 7800,
+        "total_time": 927,
+        "start_point": "Bamberger Straße",
+        "end_point": "Oranienstraße"
     },
-    "route_geometry": "gam_IsdvpAXdEaE^aGfC_@yDYcMoTnBsAci@C{BNyAmNiJjGkV~@yBfLwLhA|Dv@|AdDrC",
+    "route_geometry": "qkl_I_`lpAmA_@fEmk@aAgEKm@uEiSjDGiDg\\}DBtHy{@qJgCfCy[kFeHmJwByIqKbLiR~JyHxCeMmPcJd@gYeErEaC}OcGjCo@cVdAKqA_W{MnAUsWtIdGlPcz@mJuH`CyM|@_@SoBxCwP",
     "route_instructions": [
         [
             "Head",
-            "Franz-Klühs-Straße",
-            68,
+            "Bamberger Straße",
+            44,
             0,
-            1,
-            "68m",
-            "W",
-            257.95
-        ],
-        [
-            "Turn right",
-            "Wilhelmstraße",
-            256,
-            1,
-            166,
-            "256m",
+            53,
+            "44m",
             "N",
-            354.77
+            14.14
         ],
         [
             "Turn right",
-            "Hedemannstraße",
-            217,
-            3,
-            235,
-            "217m",
+            "Geisbergstraße",
+            500,
+            1,
+            600,
+            "500m",
             "E",
-            74.57
+            100.35
+        ],
+        [
+            "Turn slight left",
+            "Motzstraße",
+            77,
+            2,
+            92,
+            "77m",
+            "NE",
+            61.75
+        ],
+        [
+            "Continue",
+            "Martin-Luther-Straße",
+            16,
+            3,
+            11,
+            "16m",
+            "NE",
+            66.97
+        ],
+        [
+            "Continue",
+            "Motzstraße",
+            249,
+            4,
+            300,
+            "249m",
+            "NE",
+            61.22
+        ],
+        [
+            "Turn right",
+            "Eisenacher Straße",
+            95,
+            5,
+            114,
+            "95m",
+            "S",
+            178.36
         ],
         [
             "Turn left",
-            "Friedrichstraße",
-            382,
-            5,
-            591,
-            "382m",
+            "Nollendorfstraße",
+            330,
+            6,
+            396,
+            "330m",
+            "E",
+            73.63
+        ],
+        [
+            "Turn left",
+            "Maaßenstraße",
+            104,
+            7,
+            272,
+            "104m",
             "N",
-            352.94
+            345.23
+        ],
+        [
+            "Turn right",
+            "Bülowstraße",
+            719,
+            8,
+            813,
+            "719m",
+            "E",
+            90
+        ],
+        [
+            "Turn right",
+            "Steinmetzstraße",
+            210,
+            9,
+            252,
+            "210m",
+            "N",
+            11.57
+        ],
+        [
+            "Turn right",
+            "Kurfürstenstraße",
+            320,
+            10,
+            329,
+            "320m",
+            "E",
+            102.22
+        ],
+        [
+            "Turn slight left",
+            "Dennewitzstraße",
+            164,
+            11,
+            169,
+            "164m",
+            "NE",
+            38.03
+        ],
+        [
+            "Continue",
+            "Flottwellstraße",
+            445,
+            12,
+            607,
+            "445m",
+            "NE",
+            23.32
+        ],
+        [
+            "Turn slight right",
+            "B 96",
+            725,
+            14,
+            847,
+            "725m",
+            "SE",
+            151.08
+        ],
+        [
+            "Turn left",
+            "Möckernstraße",
+            330,
+            17,
+            489,
+            "330m",
+            "N",
+            11.58
+        ],
+        [
+            "Turn slight right",
+            "Hallesche Straße",
+            298,
+            18,
+            307,
+            "298m",
+            "E",
+            102.51
+        ],
+        [
+            "Continue",
+            "Stresemannstraße",
+            143,
+            19,
+            93,
+            "143m",
+            "NE",
+            61.62
+        ],
+        [
+            "Turn sharp right",
+            "Hedemannstraße",
+            196,
+            20,
+            236,
+            "196m",
+            "NE",
+            60.62
+        ],
+        [
+            "Turn left",
+            "Wilhelmstraße",
+            148,
+            21,
+            247,
+            "148m",
+            "N",
+            340.76
+        ],
+        [
+            "Turn right",
+            "Puttkamerstraße",
+            250,
+            22,
+            258,
+            "250m",
+            "E",
+            83.58
+        ],
+        [
+            "Turn right",
+            "Friedrichstraße",
+            39,
+            23,
+            46,
+            "39m",
+            "S",
+            173.93
+        ],
+        [
+            "Turn left",
+            "Besselstraße",
+            263,
+            24,
+            270,
+            "263m",
+            "E",
+            80.59
+        ],
+        [
+            "Turn left",
+            "Markgrafenstraße",
+            263,
+            25,
+            317,
+            "263m",
+            "N",
+            353.57
         ],
         [
             "Turn right",
             "Rudi-Dutschke-Straße",
-            530,
-            6,
-            680,
-            "530m",
+            267,
+            26,
+            341,
+            "267m",
             "E",
-            83.88
-        ],
-        [
-            "Turn slight left",
-            "Axel-Springer-Straße",
-            299,
-            9,
-            283,
-            "299m",
-            "NE",
-            23.52
-        ],
-        [
-            "Turn right",
-            "Kommandantenstraße",
-            624,
-            10,
-            751,
-            "624m",
-            "SE",
-            122.22
+            84.62
         ],
         [
             "Turn sharp right",
-            "Alexandrinenstraße",
-            222,
-            13,
-            243,
-            "222m",
+            "Lindenstraße",
+            207,
+            27,
+            186,
+            "207m",
             "SW",
-            237.86
+            206.95
+        ],
+        [
+            "Turn left",
+            "Ritterstraße",
+            709,
+            28,
+            1001,
+            "709m",
+            "SE",
+            115.77
+        ],
+        [
+            "Turn slight left",
+            "Lobeckstraße",
+            226,
+            29,
+            271,
+            "226m",
+            "NE",
+            27.26
+        ],
+        [
+            "Turn slight right",
+            "Oranienstraße",
+            173,
+            30,
+            113,
+            "173m",
+            "SE",
+            113.38
+        ],
+        [
+            "Enter round-about and leave at second exit",
+            "Oranienstraße",
+            208,
+            33,
+            112,
+            "208m",
+            "SE",
+            118.31
         ]
     ],
     "via_points": [
         [
-            52.50674,
-            13.39114
+            52.50432,
+            13.388
         ],
         [
-            52.50947,
-            13.40007
+            52.50405,
+            13.40142
         ]
     ],
-    "route_data": {
+    "hint_data": {
         "checksum": 384295224,
-        "hint_array": [
-            "Mx4AAPAFAAABAAAA////f9IQjgP4n5o/JBxQAFpuFAD",
-            "7wcAACoBAAAeAAAAQQAAAF5LjGPAwtQ/ch5QAOpuFAB",
-            "bu4CAPMFAAAwAAAACgAAADA5n8WD9Oo/gx9QAGdyFAB",
-            "T30CAOAaAAAzAAAAdQAAAHeJCjm6ktM/ex1QACN0FAB"
+        "locations": [
+            "6SMAAPsAAAA1AAAAxgAAAFv6JV7ZOMs_yRpQABBaFAC",
+            "rBEDAO4FAAAbAAAAcwAAAElc-Ddxd8g_gB1QALBtFAC",
+            "piQAAPsNAADPAAAAswAAAMsBlGUAMOE_ZR1QAO5yFAC",
+            "nmUAABIGAAAsAAAAQgAAALBRwvrYw9k_5BxQANJ3FAD"
         ]
     },
     "transactionId": "OSRM Routing Engine JSON Descriptor (v0.3)"
 }
 ```
+
+## Hinting coordinates
+
+The above reply has a section _hint_data_. This gives (encoded) information about the true start and endpoints. If a route quere is very similar the previous one, this can give the answer faster. 
+
+Any client implementing the API is supposed to adhere to the following:
+
+* Append `&checksum=...` to the URI where ... is the checksum from _hint_data.checksum_. 
+* Furthermore append `&hint=...` after each `&loc=...` parameter if it did not change from the previous request.
 
 ### Additional parameters
 
