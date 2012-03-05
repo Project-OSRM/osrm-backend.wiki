@@ -107,144 +107,111 @@ The output is formatted as JSON. In this example, the route is in Berlin, German
     "status": 0,
     "status_message": "Found route between points",
     "route_summary": {
-        "total_distance": 1230,
-        "total_time": 113,
-        "start_point": "Alexandrinenstraße",
-        "end_point": "Luckauer Straße"
+        "total_distance": 2600,
+        "total_time": 320,
+        "start_point": "Franz-Klühs-Straße",
+        "end_point": "Alexandrinenstraße"
     },
-    "route_geometry": [
-        [
-            52.50153,
-            13.40207
-        ],
-        [
-            52.50218,
-            13.40261
-        ],
-        [
-            52.5034,
-            13.40374
-        ],
-        [
-            52.5051,
-            13.40525
-        ],
-        [
-            52.50458,
-            13.40732
-        ],
-        [
-            52.50374,
-            13.41038
-        ],
-        [
-            52.50368,
-            13.41034
-        ],
-        [
-            52.50361,
-            13.41034
-        ],
-        [
-            52.50353,
-            13.41038
-        ],
-        [
-            52.50346,
-            13.41046
-        ],
-        [
-            52.50343,
-            13.41054
-        ],
-        [
-            52.5034,
-            13.41066
-        ],
-        [
-            52.5034,
-            13.41082
-        ],
-        [
-            52.50344,
-            13.41096
-        ],
-        [
-            52.50353,
-            13.4111
-        ],
-        [
-            52.50345,
-            13.41134
-        ],
-        [
-            52.50294,
-            13.41329
-        ],
-        [
-            52.50428,
-            13.41444
-        ]
-    ],
+    "route_geometry": "gam_IsdvpAXdEaE^aGfC_@yDYcMoTnBsAci@C{BNyAmNiJjGkV~@yBfLwLhA|Dv@|AdDrC",
     "route_instructions": [
         [
             "Head",
-            "Alexandrinenstraße",
-            448,
+            "Franz-Klühs-Straße",
+            68,
             0,
-            607,
-            "448m",
-            "NE",
-            25.64
+            1,
+            "68m",
+            "W",
+            257.95
         ],
         [
-            "Turn slight right",
-            "Oranienstraße",
-            375,
+            "Turn right",
+            "Wilhelmstraße",
+            256,
+            1,
+            166,
+            "256m",
+            "N",
+            354.77
+        ],
+        [
+            "Turn right",
+            "Hedemannstraße",
+            217,
             3,
-            223,
-            "375m",
-            "SE",
-            113.12
+            235,
+            "217m",
+            "E",
+            74.57
         ],
         [
-            "Enter round-about and leave at second exit",
-            "Oranienstraße",
-            160,
-            14,
-            114,
-            "160m",
-            "SE",
-            118.31
+            "Turn left",
+            "Friedrichstraße",
+            382,
+            5,
+            591,
+            "382m",
+            "N",
+            352.94
+        ],
+        [
+            "Turn right",
+            "Rudi-Dutschke-Straße",
+            530,
+            6,
+            680,
+            "530m",
+            "E",
+            83.88
         ],
         [
             "Turn slight left",
-            "Luckauer Straße",
-            165,
-            16,
-            154,
-            "165m",
+            "Axel-Springer-Straße",
+            299,
+            9,
+            283,
+            "299m",
             "NE",
-            27.74
+            23.52
+        ],
+        [
+            "Turn right",
+            "Kommandantenstraße",
+            624,
+            10,
+            751,
+            "624m",
+            "SE",
+            122.22
+        ],
+        [
+            "Turn sharp right",
+            "Alexandrinenstraße",
+            222,
+            13,
+            243,
+            "222m",
+            "SW",
+            237.86
         ]
     ],
     "via_points": [
         [
-            52.50282,
-            13.40321
+            52.50674,
+            13.39114
         ],
         [
-            52.50442,
-            13.40787
+            52.50947,
+            13.40007
         ]
     ],
     "route_data": {
-        "checksum": 1063262426,
+        "checksum": 384295224,
         "hint_array": [
-            298359,
-            18773,
-            51795,
-            300171
+            "Mx4AAPAFAAABAAAA////f9IQjgP4n5o/JBxQAFpuFAD",
+            "7wcAACoBAAAeAAAAQQAAAF5LjGPAwtQ/ch5QAOpuFAB",
+            "bu4CAPMFAAAwAAAACgAAADA5n8WD9Oo/gx9QAGdyFAB",
+            "T30CAOAaAAAzAAAAdQAAAHeJCjm6ktM/ex1QACN0FAB"
         ]
     },
     "transactionId": "OSRM Routing Engine JSON Descriptor (v0.3)"
