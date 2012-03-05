@@ -432,10 +432,12 @@ The output is formatted as JSON. In this example, the route is in Berlin, German
 
 The above reply has a section _hint_data_. This gives (encoded) information about the true start and endpoints. If a route quere is very similar the previous one, this can give the answer faster. 
 
-Any client implementing the API is supposed to adhere to the following:
+**Any client implementing the API is supposed to adhere to the following:**
 
 * Append `&checksum=...` to the URI where ... is the checksum from _hint_data.checksum_. 
 * Furthermore append `&hint=...` after each `&loc=...` parameter if it did not change from the previous request.
+* If a coordinate has changed, then don't give any hint.
+* Hints have to be placed directly behind the corresponding `&loc=...` parameter.
 
 ### Additional parameters
 
