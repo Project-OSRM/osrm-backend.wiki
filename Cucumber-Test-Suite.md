@@ -8,7 +8,6 @@ Cucumber itself is written in Ruby, and is distributed as a Ruby gem. All tests 
 - ruby: should be pre-installed on most systems.
 - gems: cucumber, rake, osmlib-base. The easiest and safest is to first install the 'bundler' gem, then run
 - run `bundle install` from the project folder.
-- osmosis: command line tool for converting and cropping osm files. If you're on Mac OS X you can install it via [homebrew package system](http://mxcl.github.com/homebrew/) with 'brew install osmosis'. Please consult the [Osmosis Wiki page](http://wiki.openstreetmap.org/wiki/Osmosis/Installation) on how to install on your platform. Please make sure that the 'osmosis' command is found in one path of your path variables. Osmosis version 0.37 or higher is required. Older versions cannot read and write protobuffer format, which is used by OSRM.
 
 For some reason on Ruby 1.8.7 (on Ubuntu) some of the gems use an invalid date format. If you edit the gem specification which are raising the issue and remove the invalid date format, the issue will be resolved.
 
@@ -23,19 +22,18 @@ Tests are located in a subdirectory called 'features/' and organized into featur
 Further subdirectories are 'test/' and 'sandbox/'. 'test/' is where all the tests are run. 'sandbox/' is where you can use the rake task to download real OSM data, run the server manually to test in a browser, etc. Both 'test/' and 'sandbox/' folders contain a .stxxl config file. The one in the 'test/' folder uses a 1MB disk, the other one in 'sandbox/' uses a 1GB disk.
 
 ## Mechanics
-For each test scenario, an OSM data file is constructed based on the description in the test scenario. The OSM file is converted to protobuffer and preprocessed with osrm-extract and osrm-prepare. The resulting osrm files are cached, so that this preprocessing is only repeated if either the osm data, the speedprofile or the binaries have changed. This helps to speed up the running of tests a lot.
+For each test scenario, an OSM data file is constructed based on the description in the test scenario. The OSM file is then preprocessed with osrm-extract and osrm-prepare. The resulting .osrm files are cached, so that  preprocessing is only repeated if either the osm data, the speedprofile or the binaries have changed. This helps to speed up the running of tests a lot.
 
-'test/server.ini' and 'test/speedprofile.ini' is now rewritten to ensure that the right data files are used. osrm-routed is then launched, and routes are requested via http calls to port 5000 on localhost, and the response is compared to the expected result. All request are timed out after 5 seconds. both timeouts and crashes are caught and reported. To ensure a clean run of every test, all processes named osrm-extract, osrm-prepare and osrm-routed are killed before and after each test using a signal 9, no matter who launched them. 
-
-Most of the development of the test suite has been done and tested on Mac OS X 10.7. It should work on Linux, but process management can often behave differently depending on platform. Tests are not yet expected to work on Windows, for example the UNIX shell command 'ps' is used. There may be other issue too.
+'test/server.ini' and 'test/speedprofile.ini' is now rewritten to ensure that the right configuration is used. osrm-routed is then launched, and routes are requested via http calls to localhost:5000, and the response is compared to the expected result. All request are timed out after 5 seconds. both timeouts and crashes are caught and reported. To ensure a clean run of every test, all processes named osrm-extract, osrm-prepare and osrm-routed are killed before and after each test, using a signal 9, no matter who launched them. 
 
 ## Writing tests
 For Cucumber documentation, see https://github.com/cucumber/cucumber/wiki/A-Table-Of-Content.
  
 The OSRM tests currently come in two main flavors.
 
-With the first type, you specify a small 'node map', a list of ways, and optionally relations.
-You can then specify a list of routes to be tests, described by start and end points, and the expected route. Route are described by the ways traversed:
+### Minimaps
+With the first type, you first specify a small 'node map', a list of ways, and optionally relations.
+You then specify a list of routes to be tests, described by start and end points, and the expected route:
 
 ```
 Scenario: Zig Zag
@@ -54,9 +52,13 @@ Scenario: Zig Zag
 	 | c    | a  | bc,ab |
 ```
 
-An OSM file is constructed based on the nodes, ways and relations specified, and used for testing.
+An OSM file is constructed based on the given nodes, ways and relations, and then used for testing.
 
-By default, tests use the bicycle speedprofile in speedprofile/bicycle.ini, but this can be changed for each scenario by adding:
+The node map can have any size you want, but must be rectangular. Each node must be specified by a letter a-z or a number 0-9, and can be placed anywhere on the map. Only one node can exists at each location.
+
+By convention, ways can only be constructed between nodes specified with letters, while nodes with numbers can only be used as start/end points in the route tests. 
+
+By default, tests use the "bicycle" speedprofile in speedprofile/bicycle.ini, but this can be changed for each scenario by adding:
 
 ```
 	Given the speedprofile "car"
@@ -70,10 +72,23 @@ You can also modify the speedprofile by using:
  	| obeyOneways | no |
  	| primary     | 50 |
 ```
+For each row you can specify a parameter, and it's value.
 
-Note that 'Given' and 'And' is interchangeable in cucumber, you should just use what creates a natural language flow.
+Note that 'Given...' and 'And...' is interchangeable in cucumber, and you should just use what creates a natural language flow.
 
-The second flavor of tests is used for checking whether a way with a specific tag combination should be routable in the forward and backwards direction:
+You can also test for total length or time (or both) by adding the corresponding columns to the test table:
+
+```
+		When I route I should get
+		 | from | to | route | time | distance |
+		 | a    | b  | ab    | 24s  | 100      |
+		 | c    | d  | cd    | 72s  | 200      |
+```
+
+Time is specified in seconds, while length is specified in meters. Note that osrm currently quantized length to the nearest 10m, and time to the nearest second.
+
+### Tag Tables
+The second flavor of tests is used for checking individual isolated ways. Currently this is usd to test whether a way with a specific tag combination is routable in the forward and backwards direction:
 
 ```
 Scenario: Simplest possible oneway
@@ -87,7 +102,20 @@ Scenario: Simplest possible oneway
 
 An OSM file is constructed, containing one isolated way for each row. Column headers are used to specify tag keys. _forw_ and _backw_ has special meaning; if an _forw_ column is present the way is tested for forward routability. if an _backw_ row is present, it's tested for backwards routability.
 
-Nodes are spaced on grid with origin at 1,1 and a grid size of 100m.
+The ways are labelled w1, w2, w3, etc and placed in a line, but with spacing in between:
+
+```
+--w1--    --w2--    --w3--    
+```
+
+
+**Adjusting Grid Size**
+For both types of tests, nodes are by default spaced on grid with origin at 1,1 and a grid size of 100m. The grid size can be changed using:
+
+```
+		Given a grid size of 500 meters
+```
+
 
 ## Running tests:
 You can run all tests, or specific sets or scenarios.
