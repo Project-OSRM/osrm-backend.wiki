@@ -1,5 +1,7 @@
 The correct functionality of OSRM is supported by a test suite based on Cucumber (http://cukes.info). If you don't want to run tests, you can build and run OSRM without doing any of the following.
 
+**The tests are run automatically every 60 Minutes and the result is available on the [web](http://project-osrm.org/cucumber.html).**
+
 Cucumber itself is written in Ruby, and is distributed as a Ruby gem. All tests are written in Ruby using the natural language Gherkin syntax.
 
 # Prerequisites
