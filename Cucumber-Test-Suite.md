@@ -37,7 +37,7 @@ You then specify a list of routes to be tests, described by start and end points
 
 ```
 Scenario: Zig Zag
-	Given the nodes
+	Given the node map
 	 | a |   | c |
 	 |   | b |   |
 
@@ -55,6 +55,16 @@ Scenario: Zig Zag
 An OSM file is constructed based on the given nodes, ways and relations, and then used for testing.
 
 The node map can have any size you want, but must be rectangular. Each node must be specified by a letter a-z or a number 0-9, and can be placed anywhere on the map. Only one node can exists at each location.
+
+If you want to add tags to nodes, this can be done with:
+
+```
+		And the nodes
+		 | node | barrier |
+		 | a    | bollard |
+		 | b    | gate    |
+```
+For each row, the 'node' column is identifies the node, while all additional columns each sets a tag
 
 By convention, ways can only be constructed between nodes specified with letters, while nodes with numbers can only be used as start/end points in the route tests. 
 
