@@ -25,4 +25,4 @@ The server name will be published on March, 13th 2012.
 This policy may change at any time subject to the needs and constraints of the project. Commercial services, or those that seek donations, should be especially aware that access may be withdrawn at any point: you may no longer be able to serve your paying customers if access is withdrawn. 
 
 # Credits
-We thank the OSM Tile Usage Policy that served as a skeleton for this page.
+We thank the [OSM Tile Usage Policy](http://wiki.openstreetmap.org/wiki/Tile_usage_policy) that served as a skeleton for this page.
