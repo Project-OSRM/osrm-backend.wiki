@@ -16,6 +16,10 @@ We expect all external users to [implement the API](https://github.com/DennisOSR
 
 Distance table computation is not allowed. It is regarded as excessive usage.
 
+# Server name
+
+The server name will be published on March, 13th 2012.
+
 # Changes to this policy
 
 This policy may change at any time subject to the needs and constraints of the project. Commercial services, or those that seek donations, should be especially aware that access may be withdrawn at any point: you may no longer be able to serve your paying customers if access is withdrawn. 
