@@ -451,3 +451,7 @@ A number of additional parameters can be appended to the query:
 * &geomformat=cmp gives the polyline as encoded string, see [here](http://code.google.com/apis/maps/documentation/utilities/polylinealgorithm.html).
 
 * &instructions={true, false} suppress turn instructions. default is 'true'.
+
+# API Usage Policy
+
+You are welcome to query our server for routes, if you adhere to the [API Usage Policy](API Usage Policy).
