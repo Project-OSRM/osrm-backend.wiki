@@ -18,7 +18,11 @@ Distance table computation is not allowed. It is regarded as excessive usage.
 
 # Server name
 
-The server name will be published on March, 13th 2012.
+The server is reachable on host **router.project-osrm.org**
+
+# Register your external App/Service/Whatever
+
+Write a mail to info@project-osrm.org to let us know that you are using our service.
 
 # Changes to this policy
 
