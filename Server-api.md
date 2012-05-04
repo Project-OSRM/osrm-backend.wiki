@@ -28,11 +28,11 @@ The nearest neighbor locationing relies on an external memory data structure on 
 
 A nearest node point is queried by sending a request formatted as follows:
 
-> http://server:5000/locate?_lat_&_lon_
+> http://server:5000/locate?loc=_lat_,_lon_
 
 where _lat_ and _lon_ are latitude and longitude of the respective coordinate. For example, the following query will ask for the closest node to a certain location in Berlin, Germany:
 
-> http://server:5000/locate?52.555485441735&13.342227642887
+> http://server:5000/locate?loc=52.4224,13.333086
 
 The answer that is returned looks like this:
 
@@ -40,9 +40,9 @@ The answer that is returned looks like this:
 {
     "version": 0.3,
     "status": 0,
-    "result": [
-        52.54847,
-        13.3556
+    "mapped_coordinate": [
+        52.41427,
+        13.32626
     ],
     "transactionId": "OSRM Routing Engine JSON Locate (v0.3)"
 }
@@ -52,11 +52,11 @@ The answer that is returned looks like this:
 
 A nearest point on a street segment is queried by sending a request formatted as follows:
 
-> http://server:5000/nearest?_lat_&_lon_
+> http://server:5000/nearest?loc=_lat_,_lon_
 
 where _lat_ and _lon_ are latitude and longitude of the respective coordinate. For example, the following query will ask for a closest point on any street segment to a certain location in Berlin, Germany:
 
-> http://server:5000/locate?52.555485441735&13.342227642887
+> http://server:5000/nearest?loc=52.4224,13.333086
 
 The answer that is returned looks like this:
 
@@ -64,10 +64,11 @@ The answer that is returned looks like this:
 {
     "version": 0.3,
     "status": 0,
-    "result": [
-        52.55567,
-        13.34252
+    "mapped_coordinate": [
+        52.42259,
+        13.33383
     ],
+    "name": "Mariannenstraße",
     "transactionId": "OSRM Routing Engine JSON Nearest (v0.3)"
 }
 ```
