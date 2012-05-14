@@ -429,6 +429,8 @@ The output is formatted as JSON. In this example, the route is in Berlin, German
 }
 ```
 
+The geometry of the route is transferred in encoded form. See [here](http://code.google.com/apis/maps/documentation/utilities/polylinealgorithm.html) for a definition of the format.
+
 ## Hinting coordinates
 
 The above reply has a section _hint_data_. This gives (encoded) information about the true start and endpoints. If a route quere is very similar the previous one, this can give the answer faster. 
@@ -448,8 +450,6 @@ A number of additional parameters can be appended to the query:
 * &output={json, gpx} format the output as JSON or GPX. JSON is default.
 
 * &jsonp=_function_
-
-* &geomformat=cmp gives the polyline as encoded string, see [here](http://code.google.com/apis/maps/documentation/utilities/polylinealgorithm.html).
 
 * &instructions={true, false} suppress turn instructions. default is 'true'.
 
