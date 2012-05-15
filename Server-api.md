@@ -100,329 +100,98 @@ Be sure, not to actually put three dots '...' in the query string, but one '&loc
 
 ### Output
 
-The output is formatted as JSON. In this example, the route is in Berlin, Germany and has two via points.
+The output is formatted as JSON. In this example, the route Germany and has no via points besides start and destination.
 
 ```JSON
 {
     "version": 0.3,
     "status": 0,
     "status_message": "Found route between points",
-    "route_summary": {
-        "total_distance": 7800,
-        "total_time": 927,
-        "start_point": "Bamberger Straße",
-        "end_point": "Oranienstraße"
-    },
-    "route_geometry": "qkl_I_`lpAmA_@fEmk@aAgEKm@uEiSjDGiDg\\}DBtHy{@qJgCfCy[kFeHmJwByIqKbLiR~JyHxCeMmPcJd@gYeErEaC}OcGjCo@cVdAKqA_W{MnAUsWtIdGlPcz@mJuH`CyM|@_@SoBxCwP",
+    "route_geometry": "galqHisis@gA}@pBsHuAaB}CgAyI_P@IKa@tDoG",
     "route_instructions": [
         [
-            "Head",
-            "Bamberger Straße",
-            44,
+            "10",
+            "Marienstraße",
+            45,
             0,
-            53,
-            "44m",
-            "N",
-            14.14
-        ],
-        [
-            "Turn right",
-            "Geisbergstraße",
-            500,
-            1,
-            600,
-            "500m",
-            "E",
-            100.35
-        ],
-        [
-            "Turn slight left",
-            "Motzstraße",
-            77,
             2,
-            92,
-            "77m",
+            "45m",
             "NE",
-            61.75
+            319.32
         ],
         [
-            "Continue",
-            "Martin-Luther-Straße",
-            16,
+            "3",
+            "Schulstraße",
+            125,
+            1,
+            181,
+            "125m",
+            "E",
+            251.9
+        ],
+        [
+            "7",
+            "Am Rahmtor",
+            58,
+            2,
+            70,
+            "58m",
+            "NE",
+            311.24
+        ],
+        [
+            "1",
+            "Marktplatz",
+            90,
             3,
-            11,
-            "16m",
+            109,
+            "90m",
             "NE",
-            66.97
+            315.05
         ],
         [
-            "Continue",
-            "Motzstraße",
-            249,
-            4,
-            300,
-            "249m",
-            "NE",
-            61.22
-        ],
-        [
-            "Turn right",
-            "Eisenacher Straße",
-            95,
-            5,
-            114,
-            "95m",
-            "S",
-            178.36
-        ],
-        [
-            "Turn left",
-            "Nollendorfstraße",
-            330,
-            6,
-            396,
-            "330m",
-            "E",
-            73.63
-        ],
-        [
-            "Turn left",
-            "Maaßenstraße",
-            104,
-            7,
-            272,
-            "104m",
-            "N",
-            345.23
-        ],
-        [
-            "Turn right",
-            "Bülowstraße",
-            719,
-            8,
-            813,
-            "719m",
-            "E",
-            90
-        ],
-        [
-            "Turn right",
-            "Steinmetzstraße",
-            210,
-            9,
-            252,
-            "210m",
-            "N",
-            11.57
-        ],
-        [
-            "Turn right",
-            "Kurfürstenstraße",
-            320,
-            10,
-            329,
-            "320m",
-            "E",
-            102.22
-        ],
-        [
-            "Turn slight left",
-            "Dennewitzstraße",
-            164,
-            11,
-            169,
-            "164m",
-            "NE",
-            38.03
-        ],
-        [
-            "Continue",
-            "Flottwellstraße",
-            445,
-            12,
-            607,
-            "445m",
-            "NE",
-            23.32
-        ],
-        [
-            "Turn slight right",
-            "B 96",
-            725,
-            14,
-            847,
-            "725m",
-            "SE",
-            151.08
-        ],
-        [
-            "Turn left",
-            "Möckernstraße",
-            330,
-            17,
-            489,
-            "330m",
-            "N",
-            11.58
-        ],
-        [
-            "Turn slight right",
-            "Hallesche Straße",
-            298,
-            18,
-            307,
-            "298m",
-            "E",
-            102.51
-        ],
-        [
-            "Continue",
-            "Stresemannstraße",
-            143,
-            19,
-            93,
-            "143m",
-            "NE",
-            61.62
-        ],
-        [
-            "Turn sharp right",
-            "Hedemannstraße",
-            196,
-            20,
-            236,
-            "196m",
-            "NE",
-            60.62
-        ],
-        [
-            "Turn left",
-            "Wilhelmstraße",
-            148,
-            21,
-            247,
-            "148m",
-            "N",
-            340.76
-        ],
-        [
-            "Turn right",
-            "Puttkamerstraße",
-            250,
-            22,
-            258,
-            "250m",
-            "E",
-            83.58
-        ],
-        [
-            "Turn right",
-            "Friedrichstraße",
-            39,
-            23,
-            46,
-            "39m",
-            "S",
-            173.93
-        ],
-        [
-            "Turn left",
-            "Besselstraße",
-            263,
-            24,
-            270,
-            "263m",
-            "E",
-            80.59
-        ],
-        [
-            "Turn left",
-            "Markgrafenstraße",
-            263,
-            25,
-            317,
-            "263m",
-            "N",
-            353.57
-        ],
-        [
-            "Turn right",
-            "Rudi-Dutschke-Straße",
+            "2",
+            "Eppsteiner Straße",
             267,
-            26,
-            341,
+            4,
+            321,
             "267m",
-            "E",
-            84.62
-        ],
-        [
-            "Turn sharp right",
-            "Lindenstraße",
-            207,
-            27,
-            186,
-            "207m",
-            "SW",
-            206.95
-        ],
-        [
-            "Turn left",
-            "Ritterstraße",
-            709,
-            28,
-            1001,
-            "709m",
-            "SE",
-            115.77
-        ],
-        [
-            "Turn slight left",
-            "Lobeckstraße",
-            226,
-            29,
-            271,
-            "226m",
             "NE",
-            27.26
+            302.52
         ],
         [
-            "Turn slight right",
-            "Oranienstraße",
-            173,
-            30,
-            113,
-            "173m",
-            "SE",
-            113.38
+            "11-2",
+            "Feldbergstraße",
+            137,
+            7,
+            3,
+            "137m",
+            "E",
+            254.71
         ],
         [
-            "Enter round-about and leave at second exit",
-            "Oranienstraße",
-            208,
-            33,
-            112,
-            "208m",
-            "SE",
-            118.31
+            "15",
+            "",
+            0,
+            8,
+            0,
+            "",
+            "N",
+            0
         ]
     ],
-    "via_points": [
-        [
-            52.50432,
-            13.388
-        ],
-        [
-            52.50405,
-            13.40142
-        ]
-    ],
+    "route_summary": {
+        "total_distance": 740,
+        "total_time": 86,
+        "start_point": "Marienstraße",
+        "end_point": "Feldbergstraße"
+    },
+    "via_points": [],
     "hint_data": {
-        "checksum": 384295224,
+        "checksum": -276364421,
         "locations": [
-            "6SMAAPsAAAA1AAAAxgAAAFv6JV7ZOMs_yRpQABBaFAC",
-            "rBEDAO4FAAAbAAAAcwAAAElc-Ddxd8g_gB1QALBtFAC",
-            "piQAAPsNAADPAAAAswAAAMsBlGUAMOE_ZR1QAO5yFAC",
-            "nmUAABIGAAAsAAAAQgAAALBRwvrYw9k_5BxQANJ3FAD"
+            "CSIsFYgPAAACAAAA____f7-KN3qj0KE_JJpMAEUVDQA",
+            "GrSEAHsrAAATAAAAAQAAAFEhcqjIsu4_4JpMAAEYDQB"
         ]
     },
     "transactionId": "OSRM Routing Engine JSON Descriptor (v0.3)"
@@ -430,6 +199,8 @@ The output is formatted as JSON. In this example, the route is in Berlin, German
 ```
 
 The geometry of the route is transferred in encoded form. See [here](http://code.google.com/apis/maps/documentation/utilities/polylinealgorithm.html) for a definition of the format.
+
+Driving directions are given as integer numbers as defined in the source file DataStructures/TurnInstructions.h
 
 ## Hinting coordinates
 
