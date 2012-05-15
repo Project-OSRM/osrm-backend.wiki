@@ -3,7 +3,7 @@ We are in principle happy for our demo server to be queried from external users.
 * Excessive use (e.g. distance tables) is not allowed.
 * Clearly display appropriate license attribution and the source of your routes.
 * Valid User-Agent identifying application. Faking another app's User-Agent WILL get you blocked.
-* If known, a valid HTTP Referer. 
+* If known, a valid HTTP Referer. See [Wikipedia](http://en.wikipedia.org/wiki/HTTP_referer) for an explanation.
 
 # API Implementation
 
