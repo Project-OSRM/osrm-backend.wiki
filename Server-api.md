@@ -200,7 +200,7 @@ The output is formatted as JSON. In this example, the route Germany and has no v
 
 The geometry of the route is transferred in encoded form. See [here](http://code.google.com/apis/maps/documentation/utilities/polylinealgorithm.html) for a definition of the format.
 
-Driving directions are given as integer numbers as defined in the source file DataStructures/TurnInstructions.h
+Driving directions are given as integer numbers as defined in the source file [DataStructures/TurnInstructions.h](https://github.com/DennisOSRM/Project-OSRM/blob/master/DataStructures/TurnInstructions.h).
 
 ## Hinting coordinates
 
