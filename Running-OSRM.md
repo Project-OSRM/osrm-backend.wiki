@@ -40,7 +40,7 @@ apt-get install libboost1.42-dev gcc=4:4.4.5-1 libbz2-dev libprotobuf-dev scons 
 ### Mac OS X 10.7.1
 To compile the source on a Mac, please install the [homebrew](http://mxcl.github.com/homebrew/) package system. It will provide all necessary dependencies:
 
-`brew install boost git scons protobuf-c protobuf libbzip libstxxl libxml2`
+`brew install boost git scons protobuf-c protobuf libzip libstxxl libxml2`
 
 ## Extracting the Road Network
 
