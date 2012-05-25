@@ -61,9 +61,9 @@ Each line of the configuration file describes a disk. A disk description uses th
 *     full_disk_filename : full disk filename. In order to access disks STXXL uses file access methods. Each disk is respresented as a file. If you have a disk that is mapped in unix to the path /mnt/disk0/, then the correct value for the full_disk_filename would be /mnt/disk0/some_file_name ,
 *     capacity : maximum capacity of the disk in megabytes
 *     access_method : STXXL has a number of different file access implementations, choose one of them:
-*         syscall uses read and write system calls which perform disk transfers directly on user memory pages without superfluous copy (currently the fastest method)
-*        mmap : performs disks transfers using mmap and munmap system calls
-*         simdisk : simulates timings of the IBM IC35L080AVVA07 disk, full_disk_filename must point to a file on a RAM disk partition with sufficient space 
+ *         syscall uses read and write system calls which perform disk transfers directly on user memory pages without superfluous copy (currently the fastest method)
+ *        mmap : performs disks transfers using mmap and munmap system calls
+ *         simdisk : simulates timings of the IBM IC35L080AVVA07 disk, full_disk_filename must point to a file on a RAM disk partition with sufficient space 
 
 An example config file looks like this: disk=/tmp/stxxl,25000,syscall
 
