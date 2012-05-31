@@ -4,7 +4,9 @@ Described in [Descriptors/JSONDescriptor.h](https://github.com/DennisOSRM/Projec
 
 Segment information has following format:
 ["instruction","streetname",length,position,time,"length","earth_direction",azimuth]
+
 Example: ["Turn left","High Street",200,4,10,"200m","NE",22.5]
+
 See also: http://developers.cloudmade.com/wiki/navengine/JSON_format
 
 ## route_instructions
