@@ -1,3 +1,5 @@
+Describe output in json format
+
 # Viaroute Plugin
 
 Described in [Descriptors/JSONDescriptor.h](https://github.com/DennisOSRM/Project-OSRM/blob/master/Descriptors/JSONDescriptor.h).
