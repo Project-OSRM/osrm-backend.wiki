@@ -30,6 +30,14 @@ Route instructions are returned in an array. Each part is an array of **8** fiel
 
 ## route_summary
 
+* total_distance : (integer) total length in meters
+
+* total_time : (integer) total trip time in seconds
+
+* start_point : (string)
+
+* end_point : (string)
+
 ## via_points
 
 ## hint_data
