@@ -202,6 +202,8 @@ The geometry of the route is transferred in encoded form. See [here](http://code
 
 Driving directions are given as integer numbers as defined in the source file [DataStructures/TurnInstructions.h](https://github.com/DennisOSRM/Project-OSRM/blob/master/DataStructures/TurnInstructions.h).
 
+All the fields are described in [[Output Json]]
+
 ## Hinting coordinates
 
 The above reply has a section _hint_data_. This gives (encoded) information about the true start and endpoints. If a route quere is very similar the previous one, this can give the answer faster. 
