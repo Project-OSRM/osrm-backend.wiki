@@ -8,6 +8,14 @@ Compilation of the source is usually done through scons. The source comes with a
 * `--build=debug/release` either builds in debug (no optimization) or release mode (full optimizations).
 * `--no-march` without any values controls whether to use platform specific optimizations or not. May be handy on (misconfigured) virtual machines that do not support the full instruction set of the underlying hardware.
 
+Fetch source 
+
+`git clone https://github.com/DennisOSRM/Project-OSRM.git`
+
+Launch comilations
+
+`$ scons`
+
 On Ubuntu with dependencies installed from the repositories there is no need to set any parameters.
 
 ### Red Hat Enterprise Linux, Fedora, or CentOS
@@ -32,7 +40,13 @@ OSRM cannot be compiled on RHEL 5 / CentOS 5 without manually compiling a recent
 ### Debian 6 "Squeeze"
 To compile on Debian 6 "Squeeze" you will first need to first install at least the following dependencies:
 
-`sudo apt-get install git libboost1.42-dev gcc=4:4.4.5-1 g++=4:4.4.5-1 scons libstxxl-dev libxml2-dev libsparsehash-dev  libbz2-dev zlib1g-dev libzip-dev libboost-thread-dev libboost-system-dev libprotobuf-dev protobuf-compiler libgomp1`
+`sudo apt-get install git libboost1.42-dev gcc=4:4.4.5-1 g++=4:4.4.5-1 scons libstxxl-dev libxml2-dev libsparsehash-dev  libbz2-dev zlib1g-dev libzip-dev libboost-thread-dev libboost-system-dev libboost-regex-dev libgomp1 libpng-dev`
+
+Add the following line to install unofficial backports
+
+`deb http://rodolphe.quiedeville.org/debian/ squeeze-backports main`
+
+`sudo apt-get install libprotoc7 libprotobuf-dev protobuf-compiler`
 
 ### Ubuntu 11.10
 `sudo apt-get install build-essential git scons libprotoc-dev libprotobuf7 protobuf-compiler libprotobuf-dev libpng-dev libbz2-dev libstxxl-dev libstxxl-doc libstxxl1 libxml2-dev libzip-dev libboost-thread-dev libboost-system-dev libboost-regex-dev`
