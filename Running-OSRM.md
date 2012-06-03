@@ -1,6 +1,12 @@
 # How to run the tool chain
 ## Compile
 
+###Fetch the source 
+
+Fetch the source code form GitHub repository
+
+`git clone https://github.com/DennisOSRM/Project-OSRM.git`
+
 Compilation of the source is usually done through scons. The source comes with a SConstruct that takes care of dependency checking. The SConstruct accepts several optional parameters. 
 
 * `--stxxl=/path/to/root_of_stxxl` sets the root directory of stxxl when it resides in a non-default path.
@@ -8,11 +14,7 @@ Compilation of the source is usually done through scons. The source comes with a
 * `--build=debug/release` either builds in debug (no optimization) or release mode (full optimizations).
 * `--no-march` without any values controls whether to use platform specific optimizations or not. May be handy on (misconfigured) virtual machines that do not support the full instruction set of the underlying hardware.
 
-Fetch source 
-
-`git clone https://github.com/DennisOSRM/Project-OSRM.git`
-
-Launch comilations
+To launch compilation process just do
 
 `$ scons`
 
@@ -42,9 +44,11 @@ To compile on Debian 6 "Squeeze" you will first need to first install at least t
 
 `sudo apt-get install git libboost1.42-dev gcc=4:4.4.5-1 g++=4:4.4.5-1 scons libstxxl-dev libxml2-dev libsparsehash-dev  libbz2-dev zlib1g-dev libzip-dev libboost-thread-dev libboost-system-dev libboost-regex-dev libgomp1 libpng-dev`
 
-Add the following line to install unofficial backports
+On Debian Squeeze the lib protobuf is in version numebr 6 when OSRM required verison 7, you can install the needed version by your own or install an unofficial backport for Debian/Squeeze. Add the following line to you sources.list to install unofficial backports
 
 `deb http://rodolphe.quiedeville.org/debian/ squeeze-backports main`
+
+And install the right version's packages.
 
 `sudo apt-get install libprotoc7 libprotobuf-dev protobuf-compiler`
 
