@@ -32,9 +32,7 @@ OSRM cannot be compiled on RHEL 5 / CentOS 5 without manually compiling a recent
 ### Debian 6 "Squeeze"
 To compile on Debian 6 "Squeeze" you will first need to first install at least the following dependencies:
 
-`sudo apt-get install libboost1.42-dev gcc=4:4.4.5-1 g++=4:4.4.5-1 scons subversion \
-libstxxl-dev libxml2-dev libsparsehash-dev  libbz2-dev zlib1g-dev libzip-dev \ 
-libboost-thread-dev libboost-system-dev libprotobuf-dev protobuf-compiler libgomp1 `
+`sudo apt-get install libboost1.42-dev gcc=4:4.4.5-1 g++=4:4.4.5-1 scons subversion libstxxl-dev libxml2-dev libsparsehash-dev  libbz2-dev zlib1g-dev libzip-dev libboost-thread-dev libboost-system-dev libprotobuf-dev protobuf-compiler libgomp1 `
 
 ### Ubuntu 11.10
 `sudo apt-get install build-essential git scons libprotoc-dev libprotobuf7 protobuf-compiler libprotobuf-dev libpng-dev libbz2-dev libstxxl-dev libstxxl-doc libstxxl1 libxml2-dev libzip-dev libboost-thread-dev libboost-system-dev libboost-regex-dev`
