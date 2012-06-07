@@ -5,6 +5,7 @@ The correct functionality of OSRM is supported by a test suite based on Cucumber
 Cucumber itself is written in Ruby, and is distributed as a Ruby gem. All tests are written in Ruby using the natural language Gherkin syntax.
 
 # Prerequisites
+- [osmosis](http://wiki.openstreetmap.org/wiki/Osmosis)
 - ruby: should be pre-installed on most systems.
 - gems: cucumber, rake, osmlib-base. The easiest and safest is to first install the 'bundler' gem, then run
 - run `bundle install` from the project folder.
