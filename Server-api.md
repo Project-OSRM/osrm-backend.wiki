@@ -52,11 +52,11 @@ The answer that is returned looks like this:
 
 A nearest point on a street segment is queried by sending a request formatted as follows:
 
-> http://server:5000/nearest?loc=_lat_,_lon_
+> http://server:5000/nearest?_lat_&_lon_
 
 where _lat_ and _lon_ are latitude and longitude of the respective coordinate. For example, the following query will ask for a closest point on any street segment to a certain location in Berlin, Germany:
 
-> http://server:5000/nearest?loc=52.4224,13.333086
+> http://server:5000/nearest?52.4224&13.333086
 
 The answer that is returned looks like this:
 
