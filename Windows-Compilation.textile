@@ -35,8 +35,7 @@ h2. Compiling bzip2 library
 
 # Download and extract the content of "bzip2-1.0.6.tar.gz":http://www.bzip.org/1.0.6/bzip2-1.0.6.tar.gz to bzip2 dir from lib (Ex: @C:\Osrm\lib\bzip2@)
 ** For x32 just open @libbz2.dsp@ and convert to @libbz2.sln@ and build using release version.
-** For x64 open @libbz2.dsp@ and convert to @libbz2.sln@ and choose a new configuration based on release version of x32 but at target processor choose x64 
-("Build" menu -> "Configuration Manager": "Active solutions configuration" -> "Release" and "Active solution platform" -> "New" -> "Type or select the new platform" -> "x64" also "Copy settings from" -> "Win32", check "Create new project platforms").
+** For x64 open @libbz2.dsp@ and convert to @libbz2.sln@ and choose a new configuration based on release version of x32 but at target processor *choose x64* ("Build" menu -> "Configuration Manager": "Active solutions configuration" -> "Release" and "Active solution platform" -> "New" -> "Type or select the new platform" -> "x64" also "Copy settings from" -> "Win32", check "Create new project platforms").
 # After rebuilding create three folders in bzip2 dir named @bin@, @lib@ and @include@
 # Copy @libbz2.dll@ from @bzip2@ folder in @bzip2\bin@
 # Copy @libbz.lib@ from @bzip2\Release@ folder in @bzip2\lib@
@@ -47,8 +46,7 @@ h2. Compiling protobuf library
 # Download and extract the content of "protobuf-2.4.1.zip":http://protobuf.googlecode.com/files/protobuf-2.4.1.zip to protobuf folder from lib (Ex: @C:\Osrm\lib\protobuf@)
 ** For x32 just open @protobuf.sln@ from @vsprojects@ and build using release version.
 Build and after fail (will fail for sure) download "protoc-2.4.1-win32.zip":http://protobuf.googlecode.com/files/protoc-2.4.1-win32.zip and copy @protoc.exe@ in @vsprojects\Release@, rebuild the project (now you will have some fails but the library is compiled).
-** For x64 open @protobuf.sl@n from @vsprojects@ and choose a new configuration based on release version of x32 but *at target processor choose x64*
-("Build" menu -> "Configuration Manager": "Active solutions configuration" -> "Release" and "Active solution platform" -> "New" -> "Type or select the new platform" -> "x64" also "Copy settings from" -> "Win32", check "Create new project platforms").
+** For x64 open @protobuf.sl@n from @vsprojects@ and choose a new configuration based on release version of x32 but *at target processor choose x64* ("Build" menu -> "Configuration Manager": "Active solutions configuration" -> "Release" and "Active solution platform" -> "New" -> "Type or select the new platform" -> "x64" also "Copy settings from" -> "Win32", check "Create new project platforms").
 Rebuild and after fail (will fail for sure) download "protoc-2.4.1-win32.zip":http://protobuf.googlecode.com/files/protoc-2.4.1-win32.zip and copy @protoc.exe@ in @vsprojects[\x64]\Release@ and rebuild the project (now you will have some fails but the library is compiled).
 # After second rebuild run @extract_includes.bat@ from @vsprojects@ folder (this will create the include folder in @vsprojects@).
 # Make three folders in protobuf named @bin@, @lib@ and @include@.
@@ -60,8 +58,7 @@ h2. Compiling sparsehash library
 
 # Download and extract the content of "sparsehash-2.0.2.zip":https://sparsehash.googlecode.com/files/sparsehash-2.0.2.zip to sparsehash folder from lib (Ex: @C:\Osrm\lib\sparsehash@).
 ** For x32 just open @sparsehash.sln@ and rebuild using release version.
-** For x64 open @sparsehash.sln@ and choose a new configuration based on release version of x32 but at target processor *choose x64*
-("Build" menu -> "Configuration Manager": "Active solutions configuration" -> "Release" and "Active solution platform" -> "New" -> "Type or select the new platform" -> "x64" also "Copy settings from" -> "Win32", check "Create new project platforms")
+** For x64 open @sparsehash.sln@ and choose a new configuration based on release version of x32 but at target processor *choose x64* ("Build" menu -> "Configuration Manager": "Active solutions configuration" -> "Release" and "Active solution platform" -> "New" -> "Type or select the new platform" -> "x64" also "Copy settings from" -> "Win32", check "Create new project platforms")
 # Rebuild solution.
 
 
@@ -75,8 +72,7 @@ h2. Compiling stxxl library
 # If you compile for debug you need to add <pre>DEBUG_COMPILER=/MDd /Zi </pre> and <pre>DEBUG_LINKER=/DEBUG</pre> to @make.settings.local@
 # Compile
 ** For x32 just open @stxxl.sln@ and rebuild using "Library"
-** For x64 open @stxxl.sln@ and choose a new configuration based on x32 Library but at target processor *choose x64*
-("Build" menu -> "Configuration Manager": "Active solutions configuration" -> "Library" and "Active solution platform" -> "New" -> "Type or select the new platform" -> "x64" also "Copy settings from" -> "Win32", check "Create new project platforms")
+** For x64 open @stxxl.sln@ and choose a new configuration based on x32 Library but at target processor *choose x64* ("Build" menu -> "Configuration Manager": "Active solutions configuration" -> "Library" and "Active solution platform" -> "New" -> "Type or select the new platform" -> "x64" also "Copy settings from" -> "Win32", check "Create new project platforms")
 # Rebuild solution.
 
 h2. Compiling zlib library
@@ -134,8 +130,7 @@ Use "http://www.codeproject.com/Articles/302012/How-to-Build-libiconv-with-Micro
 
 h3. For x64
 
-# Open @libiconv.sln@ from @libiconv\libiconv@ folder and choose a new configuration based on release version of x32 but at target processor *choose x64*
-("Build" menu -> "Configuration Manager": "Active solutions configuration" -> "Release" and "Active solution platform" -> "New" -> "Type or select the new platform" -> "x64" also "Copy settings from" -> "Win32", check "Create new project platforms").
+# Open @libiconv.sln@ from @libiconv\libiconv@ folder and choose a new configuration based on release version of x32 but at target processor *choose x64* ("Build" menu -> "Configuration Manager": "Active solutions configuration" -> "Release" and "Active solution platform" -> "New" -> "Type or select the new platform" -> "x64" also "Copy settings from" -> "Win32", check "Create new project platforms").
 # After rebuild create a folder named @iconv@ in @lib@ (Ex: @C:\Osrm\lib\iconv@).
 # Create three new folders in iconv named @bin@, @lib@ and @include@.
 # Copy @libiconv.dll@ from @libiconv\libiconv\x64\Release@ to @iconv\bin@.
@@ -152,8 +147,7 @@ Edit @osrm.vsprops@ from @c:\Osrm\vcprojects@ adjusting paths to indicate the fo
 
 h3. For x64 
 
-# Open @osrm.sln@ from @Osrm\vcprojects@ and choose a new configuration based on release version of x32 but at target processor *choose x64*
-("Build" menu -> "Configuration Manager": "Active solutions configuration" -> "Release" and "Active solution platform" -> "New" -> "Type or select the new platform" -> "x64" also "Copy settings from" -> "Win32", check "Create new project platforms")
+# Open @osrm.sln@ from @Osrm\vcprojects@ and choose a new configuration based on release version of x32 but at target processor *choose x64* ("Build" menu -> "Configuration Manager": "Active solutions configuration" -> "Release" and "Active solution platform" -> "New" -> "Type or select the new platform" -> "x64" also "Copy settings from" -> "Win32", check "Create new project platforms")
 Rebuild solution.
 
 h3. For x32 and x64
