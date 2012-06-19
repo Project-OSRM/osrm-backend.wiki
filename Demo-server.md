@@ -1,4 +1,4 @@
-The demo server, sponsored by [Karlsruhe Institute of Technology](http://algo2.iti.kit.edu):
+The demo server, sponsored and hosted by [Karlsruhe Institute of Technology](http://algo2.iti.kit.edu):
 
 * 16 Core AMD Opteron 6212
 * 128 GB RAM
