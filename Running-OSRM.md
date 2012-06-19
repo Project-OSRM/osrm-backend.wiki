@@ -10,7 +10,7 @@ Fetch the source code form GitHub repository
 Compilation of the source is usually done through scons. The source comes with a SConstruct that takes care of dependency checking. The SConstruct accepts several optional parameters. 
 
 * `--stxxl=/path/to/root_of_stxxl` sets the root directory of stxxl when it resides in a non-default path.
-* `--cxx=/path/to/compiler/g++` sets the C++ compiler. GCC and LLVM/Clang are supported
+* `--cxx=/path/to/compiler/g++` sets the C++ compiler. GCC and LLVM/Clang work, but Clang has no OpenMP support.
 * `--build=debug/release` either builds in debug (no optimization) or release mode (full optimizations).
 * `--no-march` without any values controls whether to use platform specific optimizations or not. May be handy on (misconfigured) virtual machines that do not support the full instruction set of the underlying hardware.
 
