@@ -1,4 +1,4 @@
-Compiling OSRM on Windows is not straight forward right now. This steps lead us to a correct OSRM compilation and running over Windows 7, but cannot warrantee you anything.
+Compiling OSRM on Windows is not straight-forward. The following steps lead you to OSRM compilation on Windows 7. No guarantees, your mileage may vary.
 
 Use always a 64bit version, because 32bit versions will lack of RAM too easily and throw weird errors.
 
