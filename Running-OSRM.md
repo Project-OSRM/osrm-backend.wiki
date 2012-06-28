@@ -44,7 +44,7 @@ To compile on Debian 6 "Squeeze" you will first need to first install at least t
 
 `sudo apt-get install git libboost1.42-dev gcc=4:4.4.5-1 g++=4:4.4.5-1 scons libstxxl-dev libxml2-dev libsparsehash-dev  libbz2-dev zlib1g-dev libzip-dev libboost-thread-dev libboost-system-dev libboost-regex-dev libgomp1 libpng-dev`
 
-On Debian Squeeze the lib protobuf is in version number 6 when OSRM required verison 7, you can install the needed version by your own or install an unofficial backport for Debian/Squeeze. Add the following line to you sources.list to install unofficial backports
+On Debian Squeeze the lib protobuf is in version number 6 when OSRM required version 7, you can install the needed version by your own or install an unofficial backport for Debian/Squeeze. Add the following line to you sources.list to install unofficial backports
 
 `deb http://rodolphe.quiedeville.org/debian/ squeeze-backports main`
 
