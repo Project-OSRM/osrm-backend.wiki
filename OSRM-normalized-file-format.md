@@ -32,8 +32,8 @@ Next for each edge ORDERED BY TARGET ID:
 * **(signed int (4 bytes):**  edge distance (unit): m); MUST be > 0
 * **(short (2 bytes)):**  00 00 in case of bidirectional; 01 00 in case of single direction
 * **(signed int (4 bytes):**  edge weight (unit): 1/10s); MUST be > 0
-* **(short (2 bytes):  edge type):** i.e. the rank number in the applied speed profile (first profile has position 0)
-* **(unsigned int (4 bytes)):**  streetname position in data.osrm.names (first street name has position 0) 
+* **(short (2 bytes):  edge type):** i.e. the rank number in the applied speed profile (first profile has position 0) Currently, it is only used in the instruction filtering mechanism: roughly speaking, an instruction is generated only when the rank numbers differ.
+* **(unsigned int (4 bytes)):**  streetname position in map.osrm.names (first street name has position 0) 
 * **(bool (1 byte)):**  01 in case of roundabout; 00 otherwise
 * **(bool (1 byte)):**  01 in case of ignoreInGrid; 00 otherwise (This field can be used in order to ignore the edge during data preparation; probably it is driven by the excludeFromGrid-entry in the speed profile (typically used for ferry-type and internal for pier-type); probably the effect is that a route can never start or stop in the middle of a set of excludeFromGrid-segment)
 * **(bool (1 byte)):**  01 in case of accessRestricted; 00 otherwise
