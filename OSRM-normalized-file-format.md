@@ -44,9 +44,198 @@ This file contains all turn restrictions appearing in the dataset.
 The file starts with:
 * **(unsigned int (4 bytes)):**    number of usable restrictions 
 
-Next for each restriction (order by ref of the to-way(!)):
+Next for each restriction ORDERED BY THE TO-WAY(!) REF):
 * **(unsigned int (4 bytes)):**  ref of the via-node
 * **(unsigned int (4 bytes)):**  ref of the from-node. The authors defined the from-node as the node within the from-way which is the closest to the via-node. This node does not need to connect to another way.
 * **(unsigned int (4 bytes)):**  ref of the to-node. The authors defined the to-node as the node within the to-way which is the closest to the via-node. This node does not need to connect to another way.
 * **((8 bits)):**  currently, only the first bit is used, resulting in HEX 00 or HEX 01. 00 indicates it is a forbidden turn. 01 indicated it is the only allowed turn (so the others are forbidden).
 * **((3 bytes)):** Hex-code  7F 00 00
+
+## Experimental PHP-interface
+RouteYou.com has been experimenting with importing (proprietary) non-OSM data directly to the .osrm format. 
+Below, you can find an experimental osrm-binary interface in PHP (! :S). There is a code example in the end.
+```php
+
+<?php
+
+class OSRMWriter
+{
+    public static $INT_BITS = 32;
+    public static $SHORT_BITS = 16;
+    public static $SIGNED_INT_FORMAT = 'l'; //l   signed long (always 32 bit, machine byte order)
+    public static $UNSIGNED_INT_FORMAT = 'L'; //L   unsigned long (always 32 bit, machine byte order)
+    public static $SIGNED_SHORT_FORMAT = 's'; //s   signed short (always 16 bit, machine byte order)
+    public static $UNSIGNED_SHORT_FORMAT = 'S'; //S   unsigned short (always 16 bit, machine byte order)
+    private $_mainFileName;
+    private $_osrmStream;
+    private $_nameStream; 
+    private $_restrictionStream;
+    private $_namePosition = 0;
+
+    public function __construct($mainFileName) { // $mainFileName example "data.osrm"
+		$this->_mainFileName = $mainFileName; 
+		$this->_osrmStream = fopen($mainFileName,'w+b');
+        $this->_nameStream = fopen($mainFileName . '.names','w+b');
+        $this->_restrictionStream = fopen($mainFileName . '.restrictions','w+b');
+	}
+    
+    public static function writeUnsignedInt($fileStream, $uInt)
+    {   
+        if ((gettype($uInt) == "integer") && ($uInt >= 0) && ($uInt < pow(2,self::$INT_BITS))) {
+            fwrite($fileStream, pack(self::$UNSIGNED_INT_FORMAT, $uInt));
+        } else throw new Exception('Unsigned integer ' . $uInt . ": wrong type or invalid range.");
+    }
+
+    public static function writeSignedInt($fileStream, $sInt)
+    {   
+        if ((gettype($sInt) == "integer") && ($sInt >= -pow(2,(self::$INT_BITS-1))) && ($sInt < pow(2,(self::$INT_BITS-1)))) {
+            fwrite($fileStream, pack(self::$SIGNED_INT_FORMAT, $sInt));
+        } else throw new Exception('Signed integer ' . $sInt . ": wrong type or invalid range.");
+    }
+    
+    public static function writeUnsignedShort($fileStream, $uInt)
+    {   
+        if ((gettype($uInt) == "integer") && ($uInt >= 0) && ($uInt < pow(2,self::$SHORT_BITS))) {
+            fwrite($fileStream, pack(self::$UNSIGNED_SHORT_FORMAT, $uInt));
+        } else throw new Exception('Unsigned short ' . $uInt . ": wrong type or invalid range.");
+    }
+
+    public static function writeSignedShort($fileStream, $sInt)
+    {   
+        if ((gettype($sInt) == "integer") && ($sInt >= -pow(2,(self::$SHORT_BITS-1))) && ($sInt < pow(2,(self::$SHORT_BITS-1)))) {
+            fwrite($fileStream, pack(self::$SIGNED_SHORT_FORMAT, $sInt));
+        } else throw new Exception('Signed short ' . $sInt . ": wrong type or invalid range.");
+    }
+    
+    public static function writeHexCode($fileStream, $hex) // $hex example 0x1A
+    {   
+        if ((gettype($hex) == "integer") && ($hex >= 0) && ($hex < 256)) {
+            fwrite($fileStream, chr($hex));
+        } else throw new Exception('Hexadecimal ' . $hex . ": wrong type or invalid range.");
+    }
+    
+    public static function writeString($fileStream, $str)
+    {   
+        if ((gettype($str) == "string")) {
+            fwrite($fileStream, $str);
+        } else throw new Exception('String ' . $str . ": wrong type.");
+    }
+    
+    // RESTRICTIONS step 1
+    public function writeNumberOfRestrictions($number)
+    {
+        self::writeUnsignedInt($this->_restrictionStream, $number);
+    }
+  
+    // RESTRICTIONS step 2: write restrictions in to-way(!) order
+    public function writeRestriction($viaNode, $fromNode, $toNode, $isForbidden)
+    {
+        self::writeUnsignedInt($this->_restrictionStream, $viaNode);
+        self::writeUnsignedInt($this->_restrictionStream, $fromNode);
+        self::writeUnsignedInt($this->_restrictionStream, $toNode);
+        self::writeHexCode($this->_restrictionStream, ($isForbidden? 0x00: 0x01));
+        self::writeHexCode($this->_restrictionStream, 0x7F);
+        self::writeHexCode($this->_restrictionStream, 0x00);
+        self::writeHexCode($this->_restrictionStream, 0x00);
+    }
+
+    // NAMES step 1    
+    public function writeNumberOfNames($number)
+    {
+        self::writeUnsignedInt($this->_nameStream, $number);
+    }
+
+    // NAMES step 2: write names. This function returns the name position.
+    public function writeName($name)
+    {
+        self::writeUnsignedInt($this->_nameStream, strlen($name));
+        self::writeString($this->_nameStream, $name);
+        $this->_namePosition++;
+        return ($this->_namePosition - 1);
+    }
+    
+    // DATA step 1    
+    public function writeNumberOfNodes($number)
+    {
+        self::writeUnsignedInt($this->_osrmStream, $number);
+    }
+
+    // DATA step 2: write nodes in node id order 
+    public function writeNode($lat, $lon, $id, $bollard, $trafficLight)
+    {
+        self::writeSignedInt($this->_osrmStream, (int)(round($lat*100000)));
+        self::writeSignedInt($this->_osrmStream, (int)(round($lon*100000)));
+        self::writeUnsignedInt($this->_osrmStream, $id);
+        self::writeHexCode($this->_osrmStream, ($bollard? 0x01: 0x00));
+        self::writeHexCode($this->_osrmStream, ($trafficLight? 0x01: 0x00));        
+        self::writeHexCode($this->_osrmStream, 0x00);
+        self::writeHexCode($this->_osrmStream, 0x00);
+    }    
+
+    // DATA step 3   
+    public function writeNumberOfEdges($number)
+    {
+        self::writeUnsignedInt($this->_osrmStream, $number);
+    }
+
+    // DATA step 4: write edges in target node id order 
+    public function writeEdge($startNode, $targetNode, $meters, $biDirectional, $seconds, $speedProfilePosition, $namePosition, $roundAbout, $ignoreInGrid, $accessRestricted)
+    {
+        self::writeUnsignedInt($this->_osrmStream, $startNode);
+        self::writeUnsignedInt($this->_osrmStream, $targetNode);
+        $intMeters = (int)(round($meters));
+        self::writeSignedInt($this->_osrmStream, ($intMeters == 0? 1 : $intMeters));
+        self::writeHexCode($this->_osrmStream, ($biDirectional? 0x00: 0x01));        
+        self::writeHexCode($this->_osrmStream, 0x00);
+        $intSeconds = (int)(round($seconds*10));
+        self::writeSignedInt($this->_osrmStream, ($intSeconds == 0? 1 : $intSeconds));
+        self::writeUnsignedShort($this->_osrmStream, $speedProfilePosition);
+        self::writeUnsignedInt($this->_osrmStream, $namePosition);
+        self::writeHexCode($this->_osrmStream, ($roundAbout? 0x01: 0x00));
+        self::writeHexCode($this->_osrmStream, ($ignoreInGrid? 0x01: 0x00));
+        self::writeHexCode($this->_osrmStream, ($accessRestricted? 0x01: 0x00));
+    }
+    
+    public function closeStreams()
+    {
+        fclose($this->_osrmStream);
+        fclose($this->_nameStream);
+        fclose($this->_restrictionStream);
+    }
+    
+/* OSRM output example
+$osrm = new OSRMWriter("test.osrm");
+
+$osrm->writeNumberOfRestrictions(1); // Ordered by to way id !!!
+$osrm->writeRestriction(12303, 9100, 999, true);
+
+$osrm->writeNumberOfNames(4);
+$osrm->writeName("E17");
+$osrm->writeName("E40");
+$osrm->writeName("E19");
+$osrm->writeName("Sluipweg");
+
+$osrm->writeNumberOfNodes(6); // Ordered by node id !!! !!! !!!
+$osrm->writeNode(49.5675, 5.532, 666, false, false); // virton
+$osrm->writeNode(51.016001, 5.300446, 999, false, false); // zolder
+$osrm->writeNode(51.164, 4.141, 9100, false, false); // sint-niklaas
+$osrm->writeNode(50.777, 3.5242, 9600, false, false); // kwaremont
+$osrm->writeNode(51.205679, 4.421539, 12303, false, false); // antwerpen
+$osrm->writeNode(51.054, 3.705, 12309, false, false); // gent
+
+$osrm->writeNumberOfEdges(7); // ordered by target node id !!!
+$osrm->writeEdge(666, 999, 10000, true, 900, 0, 2, false, false, false);
+$osrm->writeEdge(12303, 999, 10000, true, 900, 0, 2, false, false, false);
+$osrm->writeEdge(12309, 9100, 10000, true, 900, 0, 0, false, false, false);
+$osrm->writeEdge(12303, 9100, 10000, true, 900, 0, 0, false, false, false);
+$osrm->writeEdge(12309, 9600, 10000, true, 900, 0, 1, false, false, false);
+$osrm->writeEdge(9100, 9600, 10000, false, 900, 0, 3, false, false, false);
+$osrm->writeEdge(666, 9600, 10000, true, 900, 0, 1, false, false, false);
+
+$osrm->closeStreams();
+*/    
+
+}
+
+?>
+```
