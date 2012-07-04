@@ -48,7 +48,7 @@ At this point i.e after about 15 minutes from the start of the osrm-prepare, it 
 While we cannot interpret much from such an failed attempt, but there are some conclusions we can draw from even such a failed attempt that might help any of us to successfully perform this with the statistics.
 
 * The stxxl file was about 120 GB used till the end of the process, so you can set this file size somewhere around it ( Make it 150 GB, if you have enough space to be out of risk).
-* While the OSRM extraction process was not so much memory and cpu intensive ( Peak of memory- 22.5% i.e about 15GB of RAM, Peak of CPU usage - 110%, but the CPU usage average was around 80%.)
+* While the OSRM extraction process was not so much memory and cpu intensive ( Peak of memory- 22.5% i.e about 15GB of RAM, Peak of CPU usage - 110%, but the CPU usage average was around 80%. This while a maximum CPU usage of 800% was possible.)
 * Time it took to extract the whole planet was approximately 3 hours on the above mentioned server ( 2 hours 45 minutes, to be more precise)
 
 
