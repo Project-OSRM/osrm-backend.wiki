@@ -12,26 +12,27 @@ The extraction process took about 2 hours and 45 minutes to complete and generat
 
 Following is the output of extraction process showing time so that you may get an idea how much time it takes.
 
-Parse Data Thread Finished                                                                                                                            [extractor] parsing finished after 2968.81 seconds
-[extractor] Sorting used nodes        ... ok, after 87.5432s
-[extractor] Erasing duplicate nodes   ... ok, after 95.8619s
-[extractor] Sorting all nodes         ... ok, after 2061.31s
-[extractor] Sorting used ways         ... ok, after 24.7719s
-[extractor] Sorting restrctns. by from... ok, after 24.8801s
-[extractor] Fixing restriction starts ... ok, after 45.958s
-[extractor] Sorting restrctns. by to  ... ok, after 0.16124s
-[extractor] Fixing restriction ends   ... ok, after 22.0372s
-[info extractor.cpp:312] usable restrictions: 112352
-[extractor] Confirming/Writing used nodes     ... ok, after 716.915s
-[extractor] setting number of nodes   ... ok
-[extractor] Sorting edges by start    ... ok, after 803.349s
-[extractor] Setting start coords      ... ok, after 958.393s
-[extractor] Sorting edges by target   ... ok, after 790.56s
-[extractor] Setting target coords     ... ok, after 1348.08s
-[extractor] setting number of edges   ... ok
-[extractor] writing street name index ... ok, after 0.856781s
-[info extractor.cpp:500] Processed 37298 nodes/sec and 39263.5 edges/sec
-[info extractor.cpp:504] [extractor] finished.
+        Parse Data Thread Finished
+ 	[extractor] parsing finished after 2968.81 seconds
+	[extractor] Sorting used nodes        ... ok, after 87.5432s
+	[extractor] Erasing duplicate nodes   ... ok, after 95.8619s
+	[extractor] Sorting all nodes         ... ok, after 2061.31s
+	[extractor] Sorting used ways         ... ok, after 24.7719s
+	[extractor] Sorting restrctns. by from... ok, after 24.8801s
+	[extractor] Fixing restriction starts ... ok, after 45.958s
+	[extractor] Sorting restrctns. by to  ... ok, after 0.16124s
+	[extractor] Fixing restriction ends   ... ok, after 22.0372s
+	[info extractor.cpp:312] usable restrictions: 112352
+	[extractor] Confirming/Writing used nodes     ... ok, after 716.915s
+	[extractor] setting number of nodes   ... ok
+	[extractor] Sorting edges by start    ... ok, after 803.349s
+	[extractor] Setting start coords      ... ok, after 958.393s
+	[extractor] Sorting edges by target   ... ok, after 790.56s	
+	[extractor] Setting target coords     ... ok, after 1348.08s
+	[extractor] setting number of edges   ... ok
+	[extractor] writing street name index ... ok, after 0.856781s
+	[info extractor.cpp:500] Processed 37298 nodes/sec and 39263.5 edges/sec
+	[info extractor.cpp:504] [extractor] finished.
 
 ## Preparation Step :
 This step was more cpu and memory intensive. osrm-prepare was started at about 4:23 PM and right after starting it, it continously took 100% CPU and the memory consumption increased from 22% to as high as 79% (which means about 50 GB on this server.) 
