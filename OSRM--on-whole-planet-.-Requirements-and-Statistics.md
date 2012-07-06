@@ -1,8 +1,8 @@
 This guide is written following the experiment conducted on running the whole OSRM on whole planet. Since many people wants to know about the requirements and statistics, this guide might help you in such a case.
 
-I ran OSRM on a whole **17 GB planet.osm.pbf** on **Amazon AWS** with following specifications of the server :
+At the moment of writing, at least 55GB of free RAM are necessary to complete the entire tool-chain:
 
-## Server Specifications
+## User-Contributed Success Story
 
 High-Memory Quadruple Extra Large Instance **68.4 GB of memory**, **26 EC2 Compute Units** (**8 virtual cores with 3.25 EC2 Compute Units each**), 1690 GB of local instance storage, 64-bit platform
 
@@ -12,6 +12,7 @@ The extraction process took about **2 hours and 45 minutes** to complete and gen
 
 Following is the output of extraction process showing time so that you may get an idea how much time it takes.
 
+```
         Parse Data Thread Finished
  	[extractor] parsing finished after 2968.81 seconds
 	[extractor] Sorting used nodes        ... ok, after 87.5432s
@@ -33,9 +34,10 @@ Following is the output of extraction process showing time so that you may get a
 	[extractor] writing street name index ... ok, after 0.856781s
 	[info extractor.cpp:500] Processed 37298 nodes/sec and 39263.5 edges/sec
 	[info extractor.cpp:504] [extractor] finished.
+```
 
-## Preparation Step :
-This step was more cpu and memory intensive. osrm-prepare was started at about 4:23 PM and right after starting it, it continously took 100% CPU and the **memory consumption** increased from 22% to as high as 79% (which means about 50 GB on this server.) 
+### Preparation Step :
+This step is more cpu and memory intensive. osrm-prepare was started at about 4:23 PM and right after starting it, it continously took 100% CPU and the **memory consumption** increased from 22% to as high as 79% (which means about 50 GB on this server.) 
 
 At this point i.e after about 15 minutes from the start of the osrm-prepare, it was killed (core dumped) and prompt showed :
 
@@ -43,12 +45,12 @@ At this point i.e after about 15 minutes from the start of the osrm-prepare, it 
            what():  std::bad_alloc
            Aborted (core dumped)
 
-## Summary :
+This error occurs when the machine runs out of RAM.
 
-While we cannot interpret much from such an failed attempt, but there are some conclusions we can draw from even such a failed attempt that might help any of us to successfully perform this with the statistics.
+## Summary :
 
 * The stxxl file was about 120 GB used till the end of the process, so you can set this file size somewhere around it ( Make it 150 GB, if you have enough space to be out of risk).
 * While the OSRM extraction process was not so much memory and cpu intensive ( Peak of memory- 22.5% i.e about 15GB of RAM, Peak of CPU usage - 110%, but the CPU usage average was around 80%. This while a maximum CPU usage of 800% was possible.)
-* Time it took to extract the whole planet was approximately 3 hours on the above mentioned server ( 2 hours 45 minutes, to be more precise)
+* Time it took to extract the whole planet was approximately 3 hours on the above mentioned server 
 
 
