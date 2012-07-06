@@ -21,12 +21,12 @@ Download and extract the content of "boost_1_49_0.zip":http://sourceforge.net/pr
 
 * For x32 run in boost dir from a cmd prompt:
 <pre>C:\Osrm\lib\boost>bootstratp
-C:\Osrm\lib\boost>b2 --build-type=complete
+C:\Osrm\lib\boost>b2 ---build-type=complete
 </pre>
 
 * For x64 run in boost dir from a cmd prompt:
 <pre>C:\Osrm\lib\boost>boostrap
-C:\Osrm\lib\boost>bjam --toolset=msvc-9.0 address-model=64 --build-type=complete stage
+C:\Osrm\lib\boost>bjam toolset=msvc-9.0 address-model=64 ---build-type=complete stage
 </pre>
 
 This compilation will take a long time to finish and will add another 5-7 GB of data to boost folder.
