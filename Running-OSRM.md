@@ -55,6 +55,10 @@ And install the right version's packages.
 ### Ubuntu 11.10
 `sudo apt-get install build-essential git scons libprotoc-dev libprotobuf7 protobuf-compiler libprotobuf-dev libpng-dev libbz2-dev libstxxl-dev libstxxl-doc libstxxl1 libxml2-dev libzip-dev libboost-thread-dev libboost-system-dev libboost-regex-dev`
 
+### Ubuntu 12.04
+To compile on the latest LTS release of ubuntu (12.04) install all packages as mentioned in Ubuntu 11.10 and add
+`$ sudo apt-get install libboost-filesystem-dev`
+
 ### Mac OS X 10.7.1
 To compile the source on a Mac, please install the [homebrew](http://mxcl.github.com/homebrew/) package system. It will provide all necessary dependencies:
 
