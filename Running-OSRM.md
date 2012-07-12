@@ -62,7 +62,7 @@ To compile on the latest LTS release of ubuntu (12.04) install all packages as m
 ### Mac OS X 10.7.1
 To compile the source on a Mac, please install the [homebrew](http://mxcl.github.com/homebrew/) package system. It will provide all necessary dependencies:
 
-`brew install boost git scons protobuf-c protobuf libzip libstxxl libxml2`
+`brew install boost git scons protobuf-c protobuf libzip libstxxl libxml2 osm-pbf`
 
 ## Extracting the Road Network
 
