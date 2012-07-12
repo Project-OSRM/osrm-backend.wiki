@@ -53,11 +53,13 @@ And install the right version's packages.
 `sudo apt-get install libprotoc7 libprotobuf-dev protobuf-compiler`
 
 ### Ubuntu 11.10
-`sudo apt-get install build-essential git scons libprotoc-dev libprotobuf7 protobuf-compiler libprotobuf-dev libpng-dev libbz2-dev libstxxl-dev libstxxl-doc libstxxl1 libxml2-dev libzip-dev libboost-thread-dev libboost-system-dev libboost-regex-dev`
+`sudo apt-get install build-essential git scons libprotoc-dev libprotobuf7 protobuf-compiler libprotobuf-dev libpng-dev libbz2-dev libstxxl-dev libstxxl-doc libstxxl1 libxml2-dev libzip-dev libboost-thread-dev libboost-system-dev libboost-regex-dev libboost-filesystem-dev`
+
+You need install libosmpbf-dev package. This package is not available on ubuntu 11.10. Exist only on 12.04 and higher. You can download the .deb on http://pkgs.org/download/libosmpbf-dev and install it by dplg `sudo dpkg -i libosmpbf-dev*.deb`
 
 ### Ubuntu 12.04
 To compile on the latest LTS release of ubuntu (12.04) install all packages as mentioned in Ubuntu 11.10 and add
-`$ sudo apt-get install libboost-filesystem-dev`
+`$ sudo apt-get install libosmpbf-dev`
 
 ### Mac OS X 10.7.1
 To compile the source on a Mac, please install the [homebrew](http://mxcl.github.com/homebrew/) package system. It will provide all necessary dependencies:
