@@ -111,7 +111,7 @@ Run the command
 
     ./osrm-routed
 
-without any parameters. It is fully controlled by a config file named server.ini. See also the config files page for the parameters.
+without any parameters. It is fully controlled by a config file named [server.ini](https://github.com/DennisOSRM/Project-OSRM/blob/master/server.ini). See also the config files page for the parameters.
 
 ## Run the test suite
 
