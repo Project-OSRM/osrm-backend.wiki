@@ -23,6 +23,10 @@ The speed profile is not hardcoded in code, but can be set through an ini file. 
 > 	obeyPollards	= no<br>
 > 	obeyOneways	= yes<br>
 > 	useRestrictions = no<br>
-> 	accessTag	= bicycle<br>
+> 	accessTags	= bicycle,vehicle,access<br>
+>       accessRestrictionKeys = destination,private,delivery<br>
+>       accessForbiddenKeys = no,private,agricultural,forestery<br>
+>       accessForbiddenDefault = path<br>
 
-A list of highways is given with corresponding average speeds. Additionally, ferries and piers are also accessible. The last four options set if pollards are passable, if oneways should be treated as such and if turn restrictions should be obeyed. Note that this mostly refers to motorized vehicles. The last tag specifies the type of vehicle as used in the access tag inside the OSM data.
+A list of highways is given with corresponding average speeds. Additionally, ferries and piers are also accessible. The next three options set if pollards are passable, if oneways should be treated as such and if turn restrictions should be obeyed. Note that this mostly refers to motorized vehicles. 
+The last four tags are related to handling of the access tags in OSM data. `accessTags` specifies which tags are of interest for the type of vehicle. Order is important, if multiple tags are found then the leftmost tag will be used to determine the access. `accessRestrictionKeys` and `accessForbiddenKeys` each contain a list of access values that indicate either restricted or no access on the way. Finally, `accessForbiddenDefault` sets the highway types where the vehicle has only access if an explicit access tag allows so. This may be a list as well.
