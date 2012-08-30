@@ -59,7 +59,7 @@ You need install libosmpbf-dev package. This package is not available on ubuntu 
 
 ### Ubuntu 12.04
 To compile on the latest LTS release of ubuntu (12.04) install all packages as mentioned in Ubuntu 11.10 and add
-`$ sudo apt-get install libosmpbf-dev`
+`$ sudo apt-get install libosmpbf-dev pkg-config libluabind-dev`
 
 ### Mac OS X 10.7.1
 To compile the source on a Mac, please install the [homebrew](http://mxcl.github.com/homebrew/) package system. It will provide all necessary dependencies:
