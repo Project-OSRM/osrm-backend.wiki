@@ -1,5 +1,3 @@
-## Building
-
 ###Fetch the source 
 
 Fetch the source code form GitHub repository
