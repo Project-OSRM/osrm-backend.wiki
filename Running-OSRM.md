@@ -59,12 +59,18 @@ You need install libosmpbf-dev package. This package is not available on ubuntu 
 
 ### Ubuntu 12.04
 To compile on the latest LTS release of ubuntu (12.04) install all packages as mentioned in Ubuntu 11.10 and add
-`$ sudo apt-get install libosmpbf-dev pkg-config libluabind-dev libluajit-5.1-dev luajit`
+`$ sudo apt-get install libosmpbf-dev pkg-config lua5.1 liblua5.1-0-dev libluabind-dev`
 
 ### Mac OS X 10.7.1
 To compile the source on a Mac, please install the [homebrew](http://mxcl.github.com/homebrew/) package system. It will provide all necessary dependencies:
 
-`brew install boost git scons protobuf-c protobuf libzip libstxxl libxml2 osm-pbf`
+`brew install boost git scons protobuf libzip libstxxl libxml2 osm-pbf lua`
+
+In addition, you need to install luabind. A brew formula is currently awaiting acceptance. Once it's in the main brew repo, you will be able to install it with:
+
+`brew install luabind`
+
+Until then, it's possible to manually downloading the brew formula from [GitHub](https://github.com/mxcl/homebrew/pull/14914).
 
 ## Extracting the Road Network
 
