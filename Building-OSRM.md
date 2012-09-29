@@ -10,7 +10,7 @@ Compilation of the source is usually done through scons. The source comes with a
 * `--cxx=/path/to/compiler/g++` sets the C++ compiler. GCC and LLVM/Clang work, but Clang has no OpenMP support.
 * `--build=debug/release` either builds in debug (no optimization) or release mode (full optimizations).
 * `--no-march` without any values controls whether to use platform specific optimizations or not. May be handy on (misconfigured) virtual machines that do not support the full instruction set of the underlying hardware.
-* -j _x_ where x is the number of parallel threads to use during compilation
+* `-j _x_` where x is the number of parallel threads to use during compilation
 
 To launch compilation process just do
 
