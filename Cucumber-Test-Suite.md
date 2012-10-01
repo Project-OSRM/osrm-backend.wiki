@@ -1,14 +1,11 @@
 The correct functionality of OSRM is supported by a test suite based on Cucumber (http://cukes.info). If you don't want to run tests, you can build and run OSRM without doing any of the following.
 
-**The tests are run automatically every 60 Minutes and the result is available on the [web](http://project-osrm.org/cucumber.html).**
-
 Cucumber itself is written in Ruby, and is distributed as a Ruby gem. All tests are written in Ruby using the natural language Gherkin syntax.
 
 # Prerequisites
 - [osmosis](http://wiki.openstreetmap.org/wiki/Osmosis)
-- ruby: should be pre-installed on most systems.
-- gems: cucumber, rake, osmlib-base. The easiest and safest is to first install the 'bundler' gem, then run
-- run `bundle install` from the project folder.
+- ruby 1.9: Ruby should be pre-installed on most systems, but you might need to upgrade to 1.9.
+- gems: cucumber, rake, osmlib-base, sys-proctable, rspec-expectations. The easiest is to first install the bundler gem using `gem install bundler, then run `bundle install` from the project folder. This will automatically install the needed gems.
 
 For some reason on Ruby 1.8.7 (on Ubuntu) some of the gems use an invalid date format. If you edit the gem specification which are raising the issue and remove the invalid date format, the issue will be resolved.
 
@@ -17,24 +14,29 @@ vi /var/lib/gems/1.8/specifications/term-ansicolor-1.0.7.gemspec
 ```
 and change the s.date = line to the following: s.date = %q{2011-10-13} and save it.
 
-## Files
-Tests are located in a subdirectory called 'features/' and organized into feature files, each containing scenarios.
+# Files
+Tests are located in a sub-directory called 'features/' and organized into feature files, each containing scenarios.
 
-Further subdirectories are 'test/' and 'sandbox/'. 'test/' is where all the tests are run. 'sandbox/' is where you can use the rake task to download real OSM data, run the server manually to test in a browser, etc. Both 'test/' and 'sandbox/' folders contain a .stxxl config file. The one in the 'test/' folder uses a 1MB disk, the other one in 'sandbox/' uses a 1GB disk.
+Actual test runs are performed inside the folder 'test/'. The folder contain a .stxxl config file using a small 1MB disk.
 
-## Mechanics
-For each test scenario, an OSM data file is constructed based on the description in the test scenario. The OSM file is then preprocessed with osrm-extract and osrm-prepare. The resulting .osrm files are cached, so that  preprocessing is only repeated if either the osm data, the speedprofile or the binaries have changed. This helps to speed up the running of tests a lot.
+# Mechanics
+For each test scenario, an .osm data file is constructed based on the description in the test scenario. The .osm file is then converted to .pbf format using the osmosis command line tool.
 
-'test/server.ini' and 'test/speedprofile.ini' is now rewritten to ensure that the right configuration is used. osrm-routed is then launched, and routes are requested via http calls to localhost:5000, and the response is compared to the expected result. All request are timed out after 5 seconds. both timeouts and crashes are caught and reported. To ensure a clean run of every test, all processes named osrm-extract, osrm-prepare and osrm-routed are killed before and after each test, using a signal 9, no matter who launched them. 
+It's then preprocessed with osrm-extract and osrm-prepare. The relevant profile script is copied to 'test/profile.ini' before each preprocessing, so the binaries pick it up. 
 
-## Writing tests
+The resulting .osrm files are cached, so that preprocessing is only repeated if either the osm data, the profile or the binaries have changed. This helps to speed rerunning of tests.
+
+'test/server.ini' is now rewritten to ensure that the right configuration is used. osrm-routed is then launched, and routes are requested via http calls to localhost:5000, and the response is compared to the expected result. All request are timed out after 10 seconds. both timeouts and crashes are caught and reported. To ensure a clean run of every test, all processes named osrm-extract, osrm-prepare and osrm-routed are killed before and after each test, using a signal 9, no matter who launched them. 
+
+# Writing tests
 For Cucumber documentation, see https://github.com/cucumber/cucumber/wiki/A-Table-Of-Content.
  
-The OSRM tests currently come in two main flavors.
+The OSRM tests currently come in three main flavors: node maps, lat/lon tests, and routability tables.
 
-### Minimaps
-With the first type, you first specify a small 'node map', a list of ways, and optionally relations.
-You then specify a list of routes to be tests, described by start and end points, and the expected route:
+## Node Maps
+With node maps you geometrically place nodes on a mini map. Each node is identified by a letter.
+You then string together nodes to create way, and optionally add relations.
+Finally you specify a list of routes to be tested, described by start and end points, and the expected route:
 
 ```
 Scenario: Zig Zag
@@ -53,53 +55,89 @@ Scenario: Zig Zag
 	 | c    | a  | bc,ab |
 ```
 
-An OSM file is constructed based on the given nodes, ways and relations, and then used for testing.
+Under 'Given the node map', the node map is constructed using the pipe character '|' to space nodes. The node map can have any size you want, but must be rectangular. Each node must be specified by a letter a-z or a number 0-9. By convention, ways can only be constructed between nodes specified with letters, while nodes with numbers can only be used as start/end points in the route tests. Only one node can exists at each location, and a node can only be present once on the map.
 
-The node map can have any size you want, but must be rectangular. Each node must be specified by a letter a-z or a number 0-9, and can be placed anywhere on the map. Only one node can exists at each location.
+Under 'And the ways', you create ways by stringing together nodes in the node map. For example, 'ab' is a way starting at a and ending at b, while 'abc' is a way starting at a, passing b, and ending at c. A ways can have two or more nodes. All nodes of the way must exist in the node map.
 
-If you want to add tags to nodes, this can be done with:
-
-```
-		And the nodes
-		 | node | barrier |
-		 | a    | bollard |
-		 | b    | gate    |
-```
-For each row, the 'node' column is identifies the node, while all additional columns each sets a tag
-
-By convention, ways can only be constructed between nodes specified with letters, while nodes with numbers can only be used as start/end points in the route tests. 
-
-By default, tests use the "bicycle" speedprofile in speedprofile/bicycle.ini, but this can be changed for each scenario by adding:
+You can add OSM tags to nodes by adding using a 'And the nodes' table:
 
 ```
-	Given the speedprofile "car"
+	And the nodes
+	 | node | barrier |
+	 | a    | bollard |
+	 | b    | gate    |
 ```
 
-You can also modify the speedprofile by using:
+The 'node' column identifies the node, while additional columns are added as tags to the corresponding node.
+
+In a similar fashion, you can add OSM tags to ways by adding columns to the 'And the ways' table:
 
 ```
-	Given the speedprofile "car"
-	And the speedprofile settings
- 	| obeyOneways | no |
- 	| primary     | 50 |
+	And the ways
+	 | nodes | oneway |
+	 | ab    | yes    |
+	 | bc    | no     |
 ```
-For each row you can specify a parameter, and it's value.
 
 Note that 'Given...' and 'And...' is interchangeable in cucumber, and you should just use what creates a natural language flow.
 
-You can also test for total length or time (or both) by adding the corresponding columns to the test table:
+An OSM file is constructed based on the given nodes, ways and relations, and then used for testing. Using 'When I route I should get' you specify routes to be tested, each with a start and an end node, and the ways you expect the route to follow:
 
 ```
+	When I route I should get
+	 | from | to | route |
+	 | a    | c  | ab,bc |
+	 | c    | a  | bc,ab |
+```
+Note that you cannot specify nodes to be visited, only the ways to be follow. This is because OSRM does not return nodes in query results, only ways.
+For each row, osrm-routed is queried on port 5000, and the result parsed and compared to the expected route.
+
+In addition to the route itself, you can test for total length or time (or both) by adding the corresponding columns to the test table:
+
+```
+	When I route I should get
+	 | from | to | route | time | distance |
+	 | a    | b  | ab    | 24s  | 100m     |
+	 | c    | d  | cd    | 72s  | 200m     |
+```
+
+Time is specified in seconds, while length is specified in meters. (Note that OSRM currently quantized length to the nearest 10m, and time to the nearest second.)
+
+OSRM uses spherical coordinates. Distances in node maps deviate from the naive flat geometry when you move away from the equator. 
+
+Fuzzy ranges for expected numerical values can be specified using either a percentage range, or an absolute +- range:
+
+```
+	When I route I should get
+	 | from | to | route | distance |
+	 | a    | d  | abcde | 300m +-1  |
+	 | a    | e  | abcde | 700m ~1%  |
+```
+
+## Lat/lon Tables
+Lat/lon tables are quite similar to node maps, except the nodes are placed using a table with absolute latitude and longitude values:
+
+```
+	Scenario: Longitudinal distances at latitude 45
+		Given the node locations
+		 | node | lat | lon |
+		 | c    | 45   | 80 |
+		 | d    | 45   | 0  |
+
+		And the ways
+		 | nodes |
+		 | cd    |
+
 		When I route I should get
-		 | from | to | route | time | distance |
-		 | a    | b  | ab    | 24s  | 100      |
-		 | c    | d  | cd    | 72s  | 200      |
+		 | from | to | route | distance      |
+		 | c    | d  | cd    | 6028844 ~0.5% |
 ```
 
-Time is specified in seconds, while length is specified in meters. Note that osrm currently quantized length to the nearest 10m, and time to the nearest second.
+This is especially useful for testing things related to the Mercator projection and huge distances.
 
-### Tag Tables
-The second flavor of tests is used for checking individual isolated ways. Currently this is usd to test whether a way with a specific tag combination is routable in the forward and backwards direction:
+
+## Routability Tables
+This flavor of tests is used for checking individual isolated ways, and is often useful for testing access and barrier tags. You can test each direction (forward/backward) separately: 
 
 ```
 Scenario: Simplest possible oneway
@@ -111,47 +149,64 @@ Scenario: Simplest possible oneway
 	 | primary | -1     |      | x     |
 ```
 
-An OSM file is constructed, containing one isolated way for each row. Column headers are used to specify tag keys. _forw_ and _backw_ has special meaning; if an _forw_ column is present the way is tested for forward routability. if an _backw_ row is present, it's tested for backwards routability.
+Column headers are used to specify tag keys. In the example above, the 'highway' and 'oneway' tags are used.
 
-The ways are labelled w1, w2, w3, etc and placed in a line, but with spacing in between:
+You can also set tags on a central node of the way, by using columns with titles in the form of 'node/...':
+
+```
+	Scenario: Car - Barriers 
+		Then routability should be
+		 | highway | node/barrier   | bothw |
+		 | primary |                | x     |
+		 | primary | bollard        |       |
+```
+
+Columns _forw_, _backw_ and _bothw_ has special meaning. If an _forw_ column is present the way is tested for forward routability. If an _backw_ row is present, it's tested for backwards routability. If an _bothw_ row is present, it's tested for both forwards and backwards routability.
+
+A single OSM file is constructed, containing an isolated way for each row. The ways are labelled w1, w2, w3, etc and placed in a line, but with spacing in between:
 
 ```
 --w1--    --w2--    --w3--    
 ```
 
 
-**Adjusting Grid Size**
+##Customizing Tests
 For both types of tests, nodes are by default spaced on grid with origin at 1,1 and a grid size of 100m. The grid size can be changed using:
 
 ```
+	Given a grid size of 500 meters
+```
+
+By default, tests use the "bicycle" profile in profiles/bicycle.lua, but this can be changed for each scenario by adding:
+
+```
+	Given the speedprofile "car"
+```
+
+Note that you can use a 'Background:' section if you need to specify things for all test scenarios in a .feature file:
+
+```
+	Background:
+		Given the speedprofile "car"
 		Given a grid size of 500 meters
 ```
 
-
-## Running tests:
+#Running Tests
 You can run all tests, or specific sets or scenarios.
 
-- to run all test: cucumber (or 'rake test')
-- to run test with a specific tag, use: cucumber --tags @restrictions
-- to run a specific scenario: cucumber features/restrictions.feature:6
+- To run all test: cucumber
+- To run test with a specific tag, use: cucumber --tags @restrictions
+- To run a specific scenario: cucumber features/bicycle/restrictions.feature:6
+- To run all scenario in a specific folder: cucumber features/foot
 
-Routes are valided by parsing the instructions hash. During the tests, several log files are used. Output from _osrm-extract_ and _osrm-prepare_ are redirected to test/preprocess.log. Output from _osrm-routed_ is redirected to test/osrm-routed.log. 
+###Output
+Tests are evaluated by parsing the instructions hash returned by osrm-routed. Results are shown in the terminal. A passed routed will be shown using a green row. A failed row will be shown with two rows: The expected result in a yellow row, followed by the actual result in a grey row.
 
-Test results are shown in the terminal. Green rows indicate a passed route, yellow is an expected, but missing, result, while grey is an unexpected result. Failed row will be displayed right below the expected row. Note that there's currently an issue, which means that if there are incorrect rows, some additional correct rows might be marked as incorrect.
+(Note that there's currently an cucumber issue, causing rows below the first failed row to incorrectly by marked as failed.)
 
-Additional info is logged to fail.log, containing details about the osm data used, the speedprofile, expected and returned routes, as well as actual query and response involved. Beware, there may be a number of failing tests, currently.
+###Log files
+During the tests, several log files are used. Output from _osrm-extract_ and _osrm-prepare_ are redirected to test/preprocess.log. Output from _osrm-routed_ is 
+redirected to test/osrm-routed.log. 
 
-## Rake task
-A few useful rake task are included. You can run 'rake -T' to get a list of rake commands.
-
-For example, you can run 'rake download <area>' to download and crop osm data into your sandbox folder. Currently, this is limited to a few fixed areas work, including:
-
- kbh: openhagen
- dk: denmark
-
-After downloading, you can run 'rake process' to process the downloaded data. To run your server in the terminal, use 'rake run', but you must download and process data beforehand.
-
-You can also run the server in the background with 'rake up' and 'rake down'. Output is redirected to osrm-routed.log. Again, OSM data must be downloaded and preprocessed beforehand. Note however, that the included _index.html_ file doesn't point to localhost, which is what you need to use the server you run locally.
-
-
+Additional info about failed tests is logged to fail.log, containing details about the osm data used, the profile, expected and returned routes, as well as actual query and response involved.
 
