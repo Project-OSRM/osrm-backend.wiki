@@ -1,5 +1,7 @@
 The correct functionality of OSRM is supported by a test suite based on Cucumber (http://cukes.info). If you don't want to run tests, you can build and run OSRM without doing any of the following.
 
+Latest test results can be seen at http://project-osrm.org/cucumber.html.
+
 Cucumber itself is written in Ruby, and is distributed as a Ruby gem. All tests are written in Ruby using the natural language Gherkin syntax.
 
 # Prerequisites
@@ -209,4 +211,3 @@ During the tests, several log files are used. Output from _osrm-extract_ and _os
 redirected to test/osrm-routed.log. 
 
 Additional info about failed tests is logged to fail.log, containing details about the osm data used, the profile, expected and returned routes, as well as actual query and response involved.
-
