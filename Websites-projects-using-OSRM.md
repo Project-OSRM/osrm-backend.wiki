@@ -7,6 +7,6 @@ https://gist.github.com/3873981
 Worldwide routing with daily updates.
 
 ### IBikeCPH bicycle router
-http://ibikecph.dk
+http://ibikecph.dk/en
 Bike routing for Denmark.
 It's a Rails app using jQuery, Coffeescript and Backbone.js. OSRM runs on a separate Ubuntu 12 virtual machine. There's a custom tile server (choose ibikecph as the layer), although the actual map design is not done yet.
