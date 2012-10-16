@@ -10,3 +10,7 @@ Worldwide routing with daily updates.
 http://ibikecph.dk/en
 Bike routing for Denmark.
 It's a Rails app using jQuery, Coffeescript and Backbone.js. OSRM runs on a separate Ubuntu 12 virtual machine. There's a custom tile server (choose ibikecph as the layer), although the actual map design is not done yet.
+
+### "Island" layer in OSM Inspector
+http://www.openstreetmap.org/user/DennisL/diary
+OSRM is used to identify isolated "islands" in the OSM car network.
