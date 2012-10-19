@@ -64,7 +64,7 @@ Edited: Run only these installations and all should work:
 
 `$ sudo apt-get install protobuf-compiler libprotobuf-dev libosmpbf-dev libpng-dev`
 
-`$ sudo apt-get install libbz2-dev libstxxl-dev` libstxxl-doc libstxxl1 libxml2-dev`
+`$ sudo apt-get install libbz2-dev libstxxl-dev libstxxl-doc libstxxl1 libxml2-dev`
 
 `$ sudo apt-get install libzip-dev libboost-thread-dev libboost-system-dev libboost-regex-dev`
 
