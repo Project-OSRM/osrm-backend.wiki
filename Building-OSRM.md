@@ -59,8 +59,16 @@ You need install libosmpbf-dev package. This package is not available on ubuntu 
 To compile on the latest LTS release of ubuntu (12.04) install all packages as mentioned in Ubuntu 11.10 and add
 `$ sudo apt-get install libosmpbf-dev pkg-config lua5.1 liblua5.1-0-dev libluabind-dev`
 
-Edited: Run only this installation and all should work: 
-`$ sudo apt-get install build-essential git scons pkg-config libprotoc-dev libprotobuf7 protobuf-compiler libprotobuf-dev libosmpbf-dev libpng-dev libbz2-dev libstxxl-dev libstxxl-doc libstxxl1 libxml2-dev libzip-dev libboost-thread-dev libboost-system-dev libboost-regex-dev libboost-filesystem-dev lua5.1 liblua5.1-0-dev libluabind-dev`
+Edited: Run only these installations and all should work: 
+`$ sudo apt-get install build-essential git scons pkg-config libprotoc-dev libprotobuf7`
+
+`$ sudo apt-get install protobuf-compiler libprotobuf-dev libosmpbf-dev libpng-dev`
+
+`$ sudo apt-get install libbz2-dev libstxxl-dev` libstxxl-doc libstxxl1 libxml2-dev`
+
+`$ sudo apt-get install libzip-dev libboost-thread-dev libboost-system-dev libboost-regex-dev`
+
+`$ sudo apt-get install libboost-filesystem-dev lua5.1 liblua5.1-0-dev libluabind-dev`
 
 
 ### Mac OS X 10.7.1, 10.8.2
