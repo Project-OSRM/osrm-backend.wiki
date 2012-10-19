@@ -80,4 +80,4 @@ In addition, you need to install luabind. A brew formula is currently awaiting a
 
 `brew install luabind`
 
-Until then, it's possible to manually downloading the brew formula from [GitHub](https://github.com/mxcl/homebrew/pull/14914).
+Until then, it's possible to manually downloading the brew formula from [GitHub](https://github.com/mxcl/homebrew/pull/15132).
