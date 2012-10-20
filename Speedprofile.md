@@ -1,3 +1,5 @@
+(Note: this page is outdated. Profiles are now written as LUA scripts. For an example, see https://github.com/DennisOSRM/Project-OSRM/blob/master/profiles/testbot.lua)
+
 ## speedprofile.ini
 
 The speed profile is not hardcoded in code, but can be set through an ini file. The first section of the file specifies the profile which is used. Consider the following example:
