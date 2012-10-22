@@ -70,6 +70,13 @@ Edited: Run only these installations and all should work:
 
 `$ sudo apt-get install libboost-filesystem-dev lua5.1 liblua5.1-0-dev libluabind-dev`
 
+To be able to run cucumber tests:
+
+`$ sudo apt-get install rubygems`
+
+`$ sudo gem install bundler`
+
+`$ bundle install`
 
 ### Mac OS X 10.7.1, 10.8.2
 To compile the source on a Mac, please install the [homebrew](http://mxcl.github.com/homebrew/) package system. It will provide all necessary dependencies:
