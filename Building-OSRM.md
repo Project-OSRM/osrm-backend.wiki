@@ -40,7 +40,9 @@ OSRM cannot be compiled on RHEL 5 / CentOS 5 without manually compiling a recent
 ### Debian 6 "Squeeze"
 To compile on Debian 6 "Squeeze" you will first need to first install at least the following dependencies:
 
-`sudo apt-get install git libboost1.42-dev gcc=4:4.4.5-1 g++=4:4.4.5-1 scons libstxxl-dev libxml2-dev libsparsehash-dev  libbz2-dev zlib1g-dev libzip-dev libboost-thread-dev libboost-system-dev libboost-regex-dev libgomp1 libpng-dev`
+    sudo apt-get install git libboost1.42-dev gcc=4:4.4.5-1 g++=4:4.4.5-1 scons libstxxl-dev \
+    libxml2-dev libsparsehash-dev  libbz2-dev zlib1g-dev libzip-dev libboost-thread-dev \
+    libboost-system-dev libboost-regex-dev libgomp1 libpng-dev
 
 On Debian Squeeze the lib protobuf is in version number 6 when OSRM required version 7, you can install the needed version by your own or install an unofficial backport for Debian/Squeeze. Add the following line to you sources.list to install unofficial backports
 
@@ -51,32 +53,25 @@ And install the right version's packages.
 `sudo apt-get install libprotoc7 libprotobuf-dev protobuf-compiler`
 
 ### Ubuntu 11.10
-`sudo apt-get install build-essential git scons libprotoc-dev libprotobuf7 protobuf-compiler libprotobuf-dev libpng-dev libbz2-dev libstxxl-dev libstxxl-doc libstxxl1 libxml2-dev libzip-dev libboost-thread-dev libboost-system-dev libboost-regex-dev libboost-filesystem-dev`
+    sudo apt-get install build-essential git scons libprotoc-dev libprotobuf7 \
+    protobuf-compiler libprotobuf-dev libpng-dev libbz2-dev libstxxl-dev libstxxl-doc \
+    libstxxl1 libxml2-dev libzip-dev libboost-thread-dev libboost-system-dev \
+    libboost-regex-dev libboost-filesystem-dev
 
-You need install libosmpbf-dev package. This package is not available on ubuntu 11.10. Exist only on 12.04 and higher. You can download the .deb on http://pkgs.org/download/libosmpbf-dev and install it by dplg `sudo dpkg -i libosmpbf-dev*.deb`
+You also need libosmpbf-dev package, but this package is not available on ubuntu 11.10. It exist only on 12.04 and higher. You can install in manually by downloading the .deb file from http://pkgs.org/download/libosmpbf-dev, and install it by running `sudo dpkg -i libosmpbf-dev*.deb`
 
 ### Ubuntu 12.04
-To compile on the latest LTS release of ubuntu (12.04) install all packages as mentioned in Ubuntu 11.10 and add
-`sudo apt-get install libosmpbf-dev pkg-config lua5.1 liblua5.1-0-dev libluabind-dev`
+    sudo apt-get install build-essential git scons pkg-config libprotoc-dev libprotobuf7 \
+    protobuf-compiler libprotobuf-dev libosmpbf-dev libpng-dev \
+    libbz2-dev libstxxl-dev libstxxl-doc libstxxl1 libxml2-dev \
+    libzip-dev libboost-thread-dev libboost-system-dev libboost-regex-dev \
+    libboost-filesystem-dev lua5.1 liblua5.1-0-dev libluabind-dev
 
-Edited: Run only these installations and all should work: 
-`sudo apt-get install build-essential git scons pkg-config libprotoc-dev libprotobuf7`
+To be able to run cucumber tests, run these as well:
 
-`sudo apt-get install protobuf-compiler libprotobuf-dev libosmpbf-dev libpng-dev`
-
-`sudo apt-get install libbz2-dev libstxxl-dev libstxxl-doc libstxxl1 libxml2-dev`
-
-`sudo apt-get install libzip-dev libboost-thread-dev libboost-system-dev libboost-regex-dev`
-
-`sudo apt-get install libboost-filesystem-dev lua5.1 liblua5.1-0-dev libluabind-dev`
-
-To be able to run cucumber tests:
-
-`sudo apt-get install rubygems osmosis`
-
-`sudo gem install bundler`
-
-`bundle install`
+    sudo apt-get install rubygems osmosis
+    sudo gem install bundler
+    bundle install  #must be run from the OSRM root folder
 
 ### Mac OS X 10.7.1, 10.8.2
 To compile the source on a Mac, please install the [homebrew](http://mxcl.github.com/homebrew/) package system. It will provide all necessary dependencies:
@@ -91,8 +86,6 @@ Until then, it's possible to manually downloading the brew formula from [GitHub]
 
 To be able to run cucumber tests:
 
-`brew install osmosis`
-
-`gem install bundler`
-
-`bundle install`
+    brew install osmosis
+    gem install bundler
+    bundle install
