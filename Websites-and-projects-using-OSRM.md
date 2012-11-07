@@ -14,3 +14,6 @@ It's a Rails app using jQuery, Coffeescript and Backbone.js. OSRM runs on a sepa
 ### Identifying isolated "islands" in the OSM car network.
 http://www.openstreetmap.org/user/DennisL/diary
 OSRM is used to identify isolated "islands" in the OSM car network. The layer can be viewed inGeoFabrik's OSM Inspector tool, as well as on the OSRM map page.
+
+### Routing for a Leisurely Pace - Switzerland
+http://osm.lonvia.de/swissroute/ Routing site for Switzerland that offers different routing profiles for bikers and pedestrians. It is more or less a clone of the main site but uses its own set of profile rules. The routing profiles are available [on github](https://github.com/lonvia/cbf-routing-profiles).
