@@ -37,20 +37,15 @@ stxxl-devel and sparsehash-devel are not available in the repositories for these
 
 OSRM cannot be compiled on RHEL 5 / CentOS 5 without manually compiling a recent version of libboost.
 
-### Debian 6 "Squeeze"
-To compile on Debian 6 "Squeeze" you will first need to first install at least the following dependencies:
+### Debian 
+There have been reports that compilation has worked on debian "Wheezy". (Debian "Squeeze" seems to be too outdated now). 
 
-    sudo apt-get install git libboost1.42-dev gcc=4:4.4.5-1 g++=4:4.4.5-1 scons libstxxl-dev \
+To compile on Debian you will probably need to install the following dependencies. (This is not verified, Maybe someone can try this and update this section).
+
+    sudo apt-get install git libboost-dev gcc g++ scons libstxxl-dev \
     libxml2-dev libsparsehash-dev  libbz2-dev zlib1g-dev libzip-dev libboost-thread-dev \
-    libboost-system-dev libboost-regex-dev libgomp1 libpng-dev
-
-On Debian Squeeze the lib protobuf is in version number 6 when OSRM required version 7, you can install the needed version by your own or install an unofficial backport for Debian/Squeeze. Add the following line to you sources.list to install unofficial backports
-
-`deb http://rodolphe.quiedeville.org/debian/ squeeze-backports main`
-
-And install the right version's packages.
-
-`sudo apt-get install libprotoc7 libprotobuf-dev protobuf-compiler`
+    libboost-system-dev libboost-regex-dev libgomp1 libpng-dev libprotoc7 libprotobuf-dev \
+    protobuf-compiler liblua5.1-0-dev libluabind-dev pkg-config libosmpbf-dev
 
 ### Ubuntu 11.10
     sudo apt-get install build-essential git scons libprotoc-dev libprotobuf7 \
