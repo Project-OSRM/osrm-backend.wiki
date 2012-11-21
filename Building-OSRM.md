@@ -51,7 +51,7 @@ To compile on Debian you will probably need to install the following dependencie
     sudo apt-get install build-essential git scons libprotoc-dev libprotobuf7 \
     protobuf-compiler libprotobuf-dev libpng-dev libbz2-dev libstxxl-dev libstxxl-doc \
     libstxxl1 libxml2-dev libzip-dev libboost-thread-dev libboost-system-dev \
-    libboost-regex-dev libboost-filesystem-dev
+    libboost-regex-dev libboost-filesystem-dev libluabind-dev
 
 You also need libosmpbf-dev package, but this package is not available on ubuntu 11.10. It exist only on 12.04 and higher. You can install in manually by downloading the .deb file from http://pkgs.org/download/libosmpbf-dev, and install it by running `sudo dpkg -i libosmpbf-dev*.deb`
 
