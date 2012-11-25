@@ -3,7 +3,7 @@
 Are you using OSRM for a website or otherwise? Then add your project here!
 
 ### Main OSRM Routing Site
-https://gist.github.com/3873981
+http://map.project-osrm.org/
 Worldwide routing with daily updates.
 
 ### IBikeCPH bicycle router
