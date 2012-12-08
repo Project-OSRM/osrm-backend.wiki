@@ -204,6 +204,9 @@ Driving directions are given as integer numbers as defined in the source file [D
 
 All the fields are described in [[Output Json]]
 
+### Alternate routes
+TODO...
+
 ## Hinting coordinates
 
 The above reply has a section _hint_data_. This gives (encoded) information about the true start and endpoints. If a route quere is very similar the previous one, this can give the answer faster. 
@@ -224,7 +227,9 @@ A number of additional parameters can be appended to the query:
 
 * &jsonp=_function_
 
-* &instructions={true, false} suppress turn instructions. default is 'true'.
+* &instructions={true, false} suppress turn instructions. default is 'false'.
+
+* &alt={true, false} to request or suppress alternate routes. default is 'true'.
 
 # API Usage Policy
 
