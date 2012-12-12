@@ -4,7 +4,7 @@ Are you using OSRM for a website or otherwise? Then add your project here!
 
 ### Main OSRM Routing Site
 http://map.project-osrm.org/
-Worldwide routing with daily updates.
+Worldwide routing with updated every 12 hours.
 
 ### IBikeCPH bicycle router
 http://ibikecph.dk/en
@@ -13,10 +13,13 @@ It's a Rails app using jQuery, Coffeescript and Backbone.js. OSRM runs on a sepa
 
 ### Identifying isolated "islands" in the OSM car network.
 http://www.openstreetmap.org/user/DennisL/diary
-OSRM is used to identify isolated "islands" in the OSM car network. The layer can be viewed inGeoFabrik's OSM Inspector tool, as well as on the OSRM map page.
+OSRM is used to identify isolated "islands" in the OSM car network. The layer can be viewed in GeoFabrik's OSM Inspector tool, as well as on the OSRM map page.
 
 ### Routing for a Leisurely Pace - Switzerland
 http://osm.lonvia.de/swissroute/ Routing site for Switzerland that offers different routing profiles for bikers and pedestrians. It is more or less a clone of the main site but uses its own set of profile rules. The routing profiles are available [on github](https://github.com/lonvia/cbf-routing-profiles).
 
 ### Routing for Poland - UMP Project
 http://trasy.ump.waw.pl/ Routing site for UMPpcPL http://www.ump.waw.pl/en/index.html. Car and bike routing are updated daily. It does not use OSM data.
+
+### Routing for the Island of La Reunion - OSRM 974
+http://geotribu.net/applications/OSRM_leaflet_974/main.html Routing for the french Island of La Reunion. 
