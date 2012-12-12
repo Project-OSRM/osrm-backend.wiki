@@ -84,7 +84,7 @@ returns the JSON output wrapped by _function()_, which is easily processable by 
 ```JSONP
 function({"version":0.3,"status":0,"result":[52.55567, 13.34252],"transactionId": "OSRM Routing Engine JSON Nearest (v0.3)"})
 ```
-Note that the _jsonp_ parameter works for both _nearest_ and _locate_.
+The _jsonp_ parameter works for _nearest_, _locate_ and _timestamp_.
 
 ## Requesting routes
 
@@ -213,9 +213,9 @@ The above reply has a section _hint_data_. This gives (encoded) information abou
 
 **Any client implementing the API is supposed to adhere to the following:**
 
-* Append `&checksum=...` to the URI where ... is the checksum from _hint_data.checksum_. 
-* Furthermore append `&hint=...` after each `&loc=...` parameter if it did not change from the previous request.
-* If a coordinate has changed, then don't give any hint.
+* Append `&checksum=...` to the URI where ... is the checksum in _hint_data.checksum_ from the previous request. 
+* Furthermore append `&hint=...` after each `&loc=...` parameter if it did not change from the previous request, respectively.
+* If a coordinate has changed, then don't give any hint for that particular coordinate.
 * Hints have to be placed directly behind the corresponding `&loc=...` parameter.
 
 ### Additional parameters
