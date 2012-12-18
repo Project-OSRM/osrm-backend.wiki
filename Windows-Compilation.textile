@@ -20,7 +20,7 @@ h2. Compling boost library
 Download and extract the content of "boost_1_49_0.zip":http://sourceforge.net/projects/boost/files/boost/1.49.0/boost_1_49_0.zip/download to boost dir from lib (Ex: @C:\Osrm\lib\boost@)
 
 * For x32 run in boost dir from a cmd prompt:
-<pre>C:\Osrm\lib\boost>bootstratp
+<pre>C:\Osrm\lib\boost>bootstrap
 C:\Osrm\lib\boost>b2 ---build-type=complete
 </pre>
 
