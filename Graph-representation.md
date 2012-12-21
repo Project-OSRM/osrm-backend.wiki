@@ -44,7 +44,7 @@ Finally, a graph edge is create for every possible turn taking you from one grap
 (ce > ec)
 (ec > eb), (ec > cd)
 ```
-Here, each edge have been written in the form (from_node > to_node). Nodes with more than one outgoing edge (choice of direction) have been placed on the same line. For example, when you're at graph node bc (which represents moving from b to c in the OSM map), you can go either to graph node cd or ce, and there are therefore two edges starting from the bc graph node: (bc > cd) and (bc > ce).
+Here, each edge have been written in the form (graph_node1 > graph_node2). Nodes with more than one outgoing edge (choice of direction) have been placed on the same line. For example, when you're at graph node bc (which represents moving from b to c in the OSM map), you can go either to graph node cd or ce, and there are therefore two edges starting from the bc graph node: (bc > cd) and (bc > ce).
 
 ## Graph node
 Graph nodes represents moving in a specific direction (forward or backward) on a segment.
