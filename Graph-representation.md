@@ -13,15 +13,15 @@ Several ways can share the same node where they cross.
 ### Relation
 An OSM relation relates several nodes or ways, or both. It can be used for turn restrictions, routes, and other things. A relation is often not a physical structure.
 
-## OSRM edge based graph
-OSRM loads the OSM data, and transforms it into an edge-based graph that's better suited for fast routing. Suppose this OSM data is loaded:
+## OSRM edge-expanded graph
+OSRM loads the OSM data, and transforms it into an edge-based graph that's better suited modelling turn costs and turn restrictions. Suppose the followiing OSM data is loaded:
 
 ```
 |   |   | d |
 | a | b | c |
 |   |   | e |
 ```
-The data consists of two ways: abc, and dce, meeting at node c.
+The data consists of two way: abc and dce, meeting at node c.
 
 First, all ways are split into individual segments: ab,bc,cd,ce. For each segment, two graph nodes are created, one for each direction of the segment:
 
