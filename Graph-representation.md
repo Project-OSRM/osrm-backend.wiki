@@ -38,7 +38,7 @@ Finally, a graph edge is create for every possible turn taking you from one grap
 (ab > bc)
 (ba > ab)
 (bc > cd), (bc > ce)
-(cb > ab)
+(cb > ba)
 (cd > dc)
 (dc > cb), (dc > ce)
 (ce > ec)
