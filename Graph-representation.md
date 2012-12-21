@@ -1,5 +1,5 @@
 # Graph representation
-This page explains the OSRM graph represation, including nodes, ways, edges and segments.
+This page explains how OSRM converts OSM data to an edge-expanded graph.
 
 ## OSM input data
 Data comes from OSM, which has nodes, ways and relations
