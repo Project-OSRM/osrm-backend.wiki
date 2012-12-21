@@ -7,7 +7,7 @@ Data comes from OSM, which has nodes, ways and relations
 Everything in OSRM is based on nodes. An OSM node is a 2D point with latitude and longitude.
 
 ### Way
-An OSM way connects a number of nodes. A ways is thus a 2D poly-line, consisting of a number of segments.
+An OSM way connects a number of nodes. A way is thus a 2D poly-line, consisting of a number of segments.
 Several ways can share the same node where they cross.
 
 ### Relation
