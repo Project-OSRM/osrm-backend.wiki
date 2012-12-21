@@ -1,5 +1,6 @@
-# Ways, Edges and Segments
-This page explains how OSRM works with ways, edges and segments.
+# Graph representation
+This page explains the OSRM graph represation, including nodes, ways, edges and segments.
+
 ## OSM input data
 Data comes from OSM, which has nodes, ways and relations
 ### Node
