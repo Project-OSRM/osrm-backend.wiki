@@ -3,17 +3,23 @@ Describe output in json format
 # Viaroute Plugin
 
 Described in [Descriptors/JSONDescriptor.h](https://github.com/DennisOSRM/Project-OSRM/blob/master/Descriptors/JSONDescriptor.h).
-
-Segment information has following format:
-["instruction","streetname",length,position,time,"length","earth_direction",azimuth]
-
-Example: ["Turn left","High Street",200,4,10,"200m","NE",22.5]
-
 See also: http://developers.cloudmade.com/wiki/navengine/JSON_format
+
+## version
+
+## status
+
+## status_message
+
+## route_geometry
 
 ## route_instructions
 
 Route instructions are returned in an array. Each part is an array of **8** fields
+["instruction","streetname",length,position,time,"length","earth_direction",azimuth]
+
+Example: ["Turn left","High Street",200,4,10,"200m","NE",22.5]
+
 * 0 - driving directions : integer numbers as defined in the source file [DataStructures/TurnInstructions.h](https://github.com/DennisOSRM/Project-OSRM/blob/master/DataStructures/TurnInstructions.h).
 
 * 1 - way name (string)
@@ -22,7 +28,7 @@ Route instructions are returned in an array. Each part is an array of **8** fiel
 
 * 3 - position
 
-* 4 - time
+* 4 - time in seconds
 
 * 5 - length with unit (string)
 
@@ -40,6 +46,25 @@ Route instructions are returned in an array. Each part is an array of **8** fiel
 
 * end_point : (string)
 
+## route_name
+Array of strings giving the name of roads. 
+
 ## via_points
+Array of via points, each via point is an array of coordinates: [lat, lon]
 
 ## hint_data
+
+# Alternatives
+If alternatives are requested (alt=true), following arrays may contain elements, one for each alternate route:
+
+## alternative_geometries
+array of route_geometry
+
+## alternative_instructions
+array of route_instructions
+
+## alternative_summaries
+Array of route_summary
+
+## alternative_names
+Array of route_name
