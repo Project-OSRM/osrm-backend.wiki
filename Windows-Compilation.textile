@@ -54,13 +54,6 @@ Rebuild and after fail (will fail for sure) download "protoc-2.4.1-win32.zip":ht
 # Copy the content of @include@ folder from @protobuf\vsprojects\include@ to @protobuf\include@.
 # Copy @*.lib@ from @protobuf\vsprojects[\x64]\Release@ in @protobuf\lib@.
 
-h2. Compiling sparsehash library
-
-# Download and extract the content of "sparsehash-2.0.2.zip":https://sparsehash.googlecode.com/files/sparsehash-2.0.2.zip to sparsehash folder from lib (Ex: @C:\Osrm\lib\sparsehash@).
-** For x32 just open @sparsehash.sln@ and rebuild using release version.
-** For x64 open @sparsehash.sln@ and choose a new configuration based on release version of x32 but at target processor *choose x64* ("Build" menu -> "Configuration Manager": "Active solutions configuration" -> "Release" and "Active solution platform" -> "New" -> "Type or select the new platform" -> "x64" also "Copy settings from" -> "Win32", check "Create new project platforms")
-# Rebuild solution.
-
 
 h2. Compiling stxxl library
 
