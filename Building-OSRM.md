@@ -38,14 +38,14 @@ stxxl-devel and sparsehash-devel are not available in the repositories for these
 OSRM cannot be compiled on RHEL 5 / CentOS 5 without manually compiling a recent version of libboost.
 
 ### Debian 
-There have been reports that compilation has worked on debian "Wheezy". (Debian "Squeeze" seems to be too outdated now). 
+There have been reports that compilation has worked on debian "Wheezy". (Debian "Squeeze" seems to be too outdated now).
 
-To compile on Debian you will probably need to install the following dependencies. (This is not verified, Maybe someone can try this and update this section).
+To compile on Debian you will probably need to install the following dependencies. (Tested on Debian Wheezy)
 
     sudo apt-get install git libboost-dev gcc g++ scons libstxxl-dev \
-    libxml2-dev libsparsehash-dev  libbz2-dev zlib1g-dev libzip-dev libboost-thread-dev \
-    libboost-system-dev libboost-regex-dev libgomp1 libpng-dev libprotoc7 libprotobuf-dev \
-    protobuf-compiler liblua5.1-0-dev libluabind-dev pkg-config libosmpbf-dev
+    libxml2-dev libsparsehash-dev  libbz2-dev zlib1g-dev libzip-dev libboost-filesystem-dev \
+    libboost-thread-dev libboost-system-dev libboost-regex-dev libgomp1 libpng-dev \
+    libprotoc7 libprotobuf-dev protobuf-compiler liblua5.1-0-dev libluabind-dev pkg-config libosmpbf-dev
 
 ### Ubuntu 11.10
     sudo apt-get install build-essential git scons libprotoc-dev libprotobuf7 \
