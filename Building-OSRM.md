@@ -57,7 +57,7 @@ You also need libosmpbf-dev package, but this package is not available on ubuntu
 
 ### Ubuntu 12.04
     sudo apt-get install build-essential git scons pkg-config libprotoc-dev libprotobuf7 \
-    protobuf-compiler libprotobuf-dev libosmpbf-dev libpng-dev \
+    protobuf-compiler libprotobuf-dev libosmpbf-dev libpng12-dev \
     libbz2-dev libstxxl-dev libstxxl-doc libstxxl1 libxml2-dev \
     libzip-dev libboost-thread-dev libboost-system-dev libboost-regex-dev \
     libboost-filesystem-dev lua5.1 liblua5.1-0-dev libluabind-dev
