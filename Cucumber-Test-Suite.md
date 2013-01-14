@@ -18,7 +18,7 @@ and change the s.date = line to the following: s.date = %q{2011-10-13} and save 
 # Files
 Tests are located in a sub-directory called 'features/' and organized into feature files, each containing scenarios.
 
-Actual test runs are performed inside the folder 'test/'. The folder contain a .stxxl config file using a small 1MB disk.
+Actual test runs are performed inside the folder 'test/'. The folder contain a .stxxl config file using a small 10MB disk.
 
 # Mechanics
 For each test scenario, an .osm data file is constructed based on the description in the test scenario. The .osm file is then converted to .pbf format using the osmosis command line tool.
