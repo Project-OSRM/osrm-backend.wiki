@@ -111,8 +111,17 @@ Fuzzy ranges for expected numerical values can be specified using either a perce
 ```
 	When I route I should get
 	 | from | to | route | distance |
-	 | a    | d  | abcde | 300m +-1  |
-	 | a    | e  | abcde | 700m ~1%  |
+	 | a    | d  | abcde | 300m +-1 |
+	 | a    | e  | abcde | 700m ~1% |
+```
+
+You can add a comment column by using the column name "#". The column will be ignored, but can be useful if you need to explain individual rows:
+
+```
+	When I route I should get
+	 | from | to | route | time | #                    |
+	 | a    | d  | abcde | 30s  | we're going downhill |
+	 | a    | e  | abcde | 60s  | we're going uphill   |
 ```
 
 ## Lat/lon Tables
