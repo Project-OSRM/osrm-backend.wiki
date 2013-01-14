@@ -6,10 +6,9 @@ Cucumber itself is written in Ruby, and is distributed as a Ruby gem. All tests 
 
 # Prerequisites
 - [osmosis](http://wiki.openstreetmap.org/wiki/Osmosis)
-- ruby 1.8+: Should be pre-installed on most systems.
+- ruby 1.9+: Some system come with 1.8, so you might need to update.
 - gems: cucumber, rake, osmlib-base, sys-proctable, rspec-expectations. The easiest is to first install the bundler gem using `gem install bundler, then run `bundle install` from the project folder. This will automatically install the needed gems.
 
-For some reason on Ruby 1.8.7 (on Ubuntu) some of the gems use an invalid date format. If you edit the gem specification which are raising the issue and remove the invalid date format, the issue will be resolved.
 
 ```
 vi /var/lib/gems/1.8/specifications/term-ansicolor-1.0.7.gemspec
