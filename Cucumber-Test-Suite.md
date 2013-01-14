@@ -56,9 +56,8 @@ Scenario: Zig Zag
 	 | c    | a  | bc,ab |
 ```
 
+### Specifying nodes
 Under 'Given the node map', the node map is constructed using the pipe character '|' to space nodes. The node map can have any size you want, but must be rectangular. Each node must be specified by a letter a-z or a number 0-9. By convention, ways can only be constructed between nodes specified with letters, while nodes with numbers can only be used as start/end points in the route tests. Only one node can exists at each location, and a node can only be present once on the map.
-
-Under 'And the ways', you create ways by stringing together nodes in the node map. For example, 'ab' is a way starting at a and ending at b, while 'abc' is a way starting at a, passing b, and ending at c. A ways can have two or more nodes. All nodes of the way must exist in the node map.
 
 You can add OSM tags to nodes by adding using a 'And the nodes' table:
 
@@ -71,7 +70,10 @@ You can add OSM tags to nodes by adding using a 'And the nodes' table:
 
 The 'node' column identifies the node, while additional columns are added as tags to the corresponding node.
 
-In a similar fashion, you can add OSM tags to ways by adding columns to the 'And the ways' table:
+### Specifying ways
+Under 'And the ways', you create ways by stringing together nodes in the node map. For example, 'ab' is a way starting at a and ending at b, while 'abc' is a way starting at a, passing b, and ending at c. A ways can have two or more nodes. All nodes of the way must exist in the node map.
+
+You can add OSM tags to ways by adding columns to the 'And the ways' table:
 
 ```
 	And the ways
@@ -82,6 +84,7 @@ In a similar fashion, you can add OSM tags to ways by adding columns to the 'And
 
 Note that 'Given...' and 'And...' is interchangeable in cucumber, and you should just use what creates a natural language flow.
 
+### Specifying routes to test
 An OSM file is constructed based on the given nodes, ways and relations, and then used for testing. Using 'When I route I should get' you specify routes to be tested, each with a start and an end node, and the ways you expect the route to follow:
 
 ```
@@ -93,6 +96,7 @@ An OSM file is constructed based on the given nodes, ways and relations, and the
 Note that you cannot specify nodes to be visited, only the ways to be follow. This is because OSRM does not return nodes in query results, only ways.
 For each row, osrm-routed is queried on port 5000, and the result parsed and compared to the expected route.
 
+### Testing Distance and Travel Time
 In addition to the route itself, you can test for total length or time (or both) by adding the corresponding columns to the test table:
 
 ```
@@ -106,6 +110,7 @@ Time is specified in seconds, while length is specified in meters. (Note that OS
 
 OSRM uses spherical coordinates. Distances in node maps deviate from the naive flat geometry when you move away from the equator. 
 
+### Fuzzy ranges
 Fuzzy ranges for expected numerical values can be specified using either a percentage range, or an absolute +- range:
 
 ```
@@ -115,6 +120,7 @@ Fuzzy ranges for expected numerical values can be specified using either a perce
 	 | a    | e  | abcde | 700m ~1% |
 ```
 
+### Comment column
 You can add a comment column by using the column name "#". The column will be ignored, but can be useful if you need to explain individual rows:
 
 ```
