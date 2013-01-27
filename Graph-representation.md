@@ -32,23 +32,49 @@ cd, dc
 ce, ec
 ```
 
-Finally, a graph edge is create for every possible turn taking you from one graph node (direction of a OSM segment) to another. If we allow all turns (including u-turns), in the map above, we get these edges:
+A graph edge is then created for every possible movement taking you from one graph node (direction of a OSM segment) to another. If we allow all turns (including u-turns), in the map above, we get these edges:
 
 ```
-(ab > bc)
-(ba > ab)
-(bc > cd), (bc > ce)
-(cb > ba)
-(cd > dc)
-(dc > cb), (dc > ce)
-(ce > ec)
-(ec > eb), (ec > cd)
+dc-cd
+dc-cb
+dc-ce
+ab-ba
+ab-bc
+ba-ab
+bc-cd
+bc-cb
+bc-ce
+cd-dc
+cb-ba
+cb-bc
+ce-ec
+ec-cd
+ec-cb
+ec-ce
 ```
-Here, each edge have been written in the form (graph_node1 > graph_node2). Nodes with more than one outgoing edge (choice of direction) have been placed on the same line. For example, when you're at graph node bc (which represents moving from b to c in the OSM map), you can go either to graph node cd or ce, and there are therefore two edges starting from the bc graph node: (bc > cd) and (bc > ce).
 
-## Graph node
-Graph _nodes_ represents a segment in a specific direction (forward or backward). There are two graph nodes for a bidirectional segment, but only one if it's a oneway segment. 
+Edge have been written in the form "fromGraphNode-toGraphNode". Since we can only move along connected paths, the second graph node always start where the first ends.
 
-## Graph Edge
-A graph _edges_ connect graph nodes, and thus represent moving from one segment to another, either via a turn, or just be moving from segment to segment along a way.
+The list above includes all possible u-turns, including u-turns in the middle of a way. For example ab-ba represents a u-turn at OSM node b of OSM way abc. OSRM removes such u-turns, and we get:
 
+```text
+ab-bc (from ab, continue on bc)
+ba-ab (from ba, do a u-turn at a and return on ab)
+bc-cd (from bc, turn left onto dc)
+bc-ce (from bc, turn right onto ce)
+cb-ba (from cb, continue along on bc
+cd-dc (from cd, do a u-turn at d and return on dc)
+ce-ec (from ce, do a u turn at e and return on ec)
+dc-cb (from dc, turn right onto cd)
+dc-ce (from dc, continue on ce)
+ec-cd (from ec, continue on cd)
+ec-cb (from ec, turn left onto cb)
+```
+
+OSRM will also remove turns that are prohibited by turn restrictions.
+
+### Graph node
+Graph _nodes_ represents a specific direction (forward or backward) of an OSM segment. There are two graph nodes for a bidirectional segment, but only one if it's a oneway segment. 
+
+### Graph Edge
+Graph _edges_ connect graph nodes, and thus represent transitioning from moving in a specific direction of one OSM segment, to moving in a specific direction of another (or the same) OSM segment. The transition can be either via a turn from one way onto another way, doing a u-turn, or moving from segment to segment along the same way.
