@@ -4,7 +4,7 @@ This page explains how OSRM converts OSM data to an edge-expanded graph, given t
 ## OSM input data
 Data comes from OSM, which has nodes, ways and relations
 ### Node
-The geometry representaion within OSRM is based on nodes. An OSM node is a 2D point with latitude and longitude, i.e. a geo-coordinate.
+The geometric representation within OSRM is based on nodes. An OSM node is a 2D point with latitude and longitude, i.e. a geo-coordinate.
 
 ### Way
 An OSM way connects a number of nodes. A way is thus a 2D poly-line, consisting of a number of segments.
