@@ -1,8 +1,8 @@
 The correct functionality of OSRM is supported by a test suite based on Cucumber (http://cukes.info). If you don't want to run tests, you can build and run OSRM without doing any of the following.
 
-Latest test results can be seen at http://project-osrm.org/cucumber.html.
-
 Cucumber itself is written in Ruby, and is distributed as a Ruby gem. All tests are written in Ruby using the natural language Gherkin syntax.
+
+Tests are run automatically on http://ci.osm.org whenever commits are pushed to the GitHub repo.
 
 # Prerequisites
 - [osmosis](http://wiki.openstreetmap.org/wiki/Osmosis)
