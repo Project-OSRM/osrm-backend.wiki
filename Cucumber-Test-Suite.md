@@ -39,7 +39,7 @@ With node maps you geometrically place nodes on a mini map. Each node is identif
 You then string together nodes to create way, and optionally add relations.
 Finally you specify a list of routes to be tested, described by start and end points, and the expected route:
 
-```
+```gherkin
 Scenario: Zig Zag
 	Given the node map
 	 | a |   | c |
@@ -61,7 +61,7 @@ Under 'Given the node map', the node map is constructed using the pipe character
 
 You can add OSM tags to nodes by adding using a 'And the nodes' table:
 
-```
+```gherkin
 	And the nodes
 	 | node | barrier |
 	 | a    | bollard |
@@ -75,7 +75,7 @@ Under 'And the ways', you create ways by stringing together nodes in the node ma
 
 You can add OSM tags to ways by adding columns to the 'And the ways' table:
 
-```
+```gherkin
 	And the ways
 	 | nodes | oneway |
 	 | ab    | yes    |
@@ -87,7 +87,7 @@ Note that 'Given...' and 'And...' is interchangeable in cucumber, and you should
 ### Specifying routes to test
 An OSM file is constructed based on the given nodes, ways and relations, and then used for testing. Using 'When I route I should get' you specify routes to be tested, each with a start and an end node, and the ways you expect the route to follow:
 
-```
+```gherkin
 	When I route I should get
 	 | from | to | route |
 	 | a    | c  | ab,bc |
@@ -99,7 +99,7 @@ For each row, osrm-routed is queried on port 5000, and the result parsed and com
 ### Testing Distance and Travel Time
 In addition to the route itself, you can test for total length or time (or both) by adding the corresponding columns to the test table:
 
-```
+```gherkin
 	When I route I should get
 	 | from | to | route | time | distance |
 	 | a    | b  | ab    | 24s  | 100m     |
@@ -113,7 +113,7 @@ OSRM uses spherical coordinates. Distances in node maps deviate from the naive f
 ### Fuzzy ranges
 Fuzzy ranges for expected numerical values can be specified using either a percentage range, or an absolute +- range:
 
-```
+```gherkin
 	When I route I should get
 	 | from | to | route | distance |
 	 | a    | d  | abcde | 300m +-1 |
@@ -123,9 +123,9 @@ Fuzzy ranges for expected numerical values can be specified using either a perce
 ### Comment column
 You can add a comment column by using the column name "#". The column will be ignored, but can be useful if you need to explain individual rows:
 
-```
+```gherkin
 	When I route I should get
-	 | from | to | route | time | #                    |
+	 | from | to | route | time | \#                    |
 	 | a    | d  | abcde | 30s  | we're going downhill |
 	 | a    | e  | abcde | 60s  | we're going uphill   |
 ```
@@ -133,7 +133,7 @@ You can add a comment column by using the column name "#". The column will be ig
 ## Lat/lon Tables
 Lat/lon tables are quite similar to node maps, except the nodes are placed using a table with absolute latitude and longitude values:
 
-```
+```gherkin
 	Scenario: Longitudinal distances at latitude 45
 		Given the node locations
 		 | node | lat | lon |
@@ -155,7 +155,7 @@ This is especially useful for testing things related to the Mercator projection 
 ## Routability Tables
 This flavor of tests is used for checking individual isolated ways, and is often useful for testing access and barrier tags. You can test each direction (forward/backward) separately: 
 
-```
+```gherkin
 Scenario: Simplest possible oneway
 	Given the speedprofile "car"
  	Then routability should be
@@ -189,19 +189,19 @@ A single OSM file is constructed, containing an isolated way for each row. The w
 ##Customizing Tests
 For both types of tests, nodes are by default spaced on grid with origin at 1,1 and a grid size of 100m. The grid size can be changed using:
 
-```
+```gherkin
 	Given a grid size of 500 meters
 ```
 
 By default, tests use the "bicycle" profile in profiles/bicycle.lua, but this can be changed for each scenario by adding:
 
-```
+```gherkin
 	Given the speedprofile "car"
 ```
 
 Note that you can use a 'Background:' section if you need to specify things for all test scenarios in a .feature file:
 
-```
+```gherkin
 	Background:
 		Given the speedprofile "car"
 		Given a grid size of 500 meters
@@ -218,7 +218,7 @@ You can run all tests, or specific sets or scenarios.
 
 To verify that a change did not introduce regression errors, it's recommended to run all tests, except @todo and @stress:
 
-```
+```bash
 cucumber -t ~@todo -t ~@stress
 ```
 
