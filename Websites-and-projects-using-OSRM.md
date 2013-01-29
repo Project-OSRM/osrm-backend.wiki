@@ -23,3 +23,6 @@ http://trasy.ump.waw.pl/ Routing site for UMPpcPL http://www.ump.waw.pl/en/index
 
 ### Routing for the Island of La Reunion - OSRM 974
 http://geotribu.net/applications/OSRM_leaflet_974/main.html Routing for the french Island of La Reunion. 
+
+### Routing for Italy
+http://www.mapslow.eu/it/map/ Routing for Italy: car, bicycle and foot profiles are available.
