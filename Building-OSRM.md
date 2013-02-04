@@ -71,13 +71,7 @@ To be able to run cucumber tests, run these as well:
 ### Mac OS X 10.7.1, 10.8.2
 To compile the source on a Mac, please install the [homebrew](http://mxcl.github.com/homebrew/) package system. It will provide all necessary dependencies:
 
-`brew install boost git scons protobuf libzip libstxxl libxml2 osm-pbf lua`
-
-In addition, you need to install luabind. A brew formula is currently awaiting acceptance. Once it's in the main brew repo, you will be able to install it with:
-
-`brew install luabind`
-
-Until then, it's possible to manually downloading the brew formula from [GitHub](https://github.com/mxcl/homebrew/pull/15132).
+`brew install boost git scons protobuf libzip libstxxl libxml2 osm-pbf lua luajit luabind`
 
 To be able to run cucumber tests:
 
