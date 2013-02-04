@@ -26,3 +26,6 @@ http://geotribu.net/applications/OSRM_leaflet_974/main.html Routing for the fren
 
 ### Routing for Italy
 http://www.mapslow.eu/it/map/ Routing for Italy: car, bicycle and foot profiles are available.
+
+### Citybot
+http://citybot.com using OSRM with OSM data as routing server for car and foot routing in San Francisco and San Diego (adding more cities soon)
