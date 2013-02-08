@@ -28,5 +28,14 @@ Write a mail to info@project-osrm.org to let us know that you are using our serv
 
 This policy may change at any time subject to the needs and constraints of the project. Commercial services, or those that seek donations, should be especially aware that access may be withdrawn at any point: you may no longer be able to serve your paying customers if access is withdrawn. 
 
+# Blocked IPs
+
+The following IPs have been black listed for repeated violation of the usage policy
+
+* 83.69.246.92
+* 77.41.138.46
+* 87.103.175.16
+* 77.41.137.122
+
 # Credits
 We thank the [OSM Tile Usage Policy](http://wiki.openstreetmap.org/wiki/Tile_usage_policy) that served as a skeleton for this page.
