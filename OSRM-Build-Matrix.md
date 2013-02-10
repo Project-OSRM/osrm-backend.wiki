@@ -1,0 +1,8 @@
+Below is a table that lists working platforms for OSRM:
+
+| OS           | Compiler    | Boost   | Result        | Note  |
+|:-------------|------------:|:-------:|:-------------:|------:|
+| Ubuntu 12.10 | ICC 13.0.1  | 1.49    | ![OK](https://github.com/images/icons/emoji/green_heart.png)| |
+| Ubuntu 12.10 | GCC 4.7.2   | 1.49    | ![OK](https://github.com/images/icons/emoji/green_heart.png)| |
+| Ubuntu 12.10 | LLVM 3.0    | 1.49    | ![Broken](https://github.com/images/icons/emoji/broken_heart.png) | Luabind issue |
+| OS X 10.8    | LLVM 3.1    | 1.53    | ![OK](https://github.com/images/icons/emoji/green_heart.png)| |
