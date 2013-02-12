@@ -211,21 +211,23 @@ alternative_instructions: array of route_instructions
 alternative_summaries: Array of route_summary
 alternative_names: Array of route_name
 
-## Hinting coordinates
-
+### Hinting coordinates
 The above reply has a section _hint_data_. This gives (encoded) information about the true start and endpoints. If a route quere is very similar the previous one, this can give the answer faster. 
 
 **Any client implementing the API is supposed to adhere to the following:**
 
-* Append `&checksum=...` to the URI where ... is the checksum in _hint_data.checksum_ from the previous request. 
+* Append `&checksum=...` to the URI where ... is the checksum in _hint_data.checksum_ from the previous request.
+
 * Furthermore append `&hint=...` after each `&loc=...` parameter if it did not change from the previous request, respectively.
+
 * If a coordinate has changed, then don't give any hint for that particular coordinate.
+
 * Hints have to be placed directly behind the corresponding `&loc=...` parameter.
 
 ### Additional parameters
-
 A number of additional parameters can be appended to the query:
-* &z={0,...,18} specifies the zoom level and compresses the route geometry accordingly.
+
+* &z={0,...,18} specifies the zoom level and compresses the route geometry accordingly. Low zoom levels will also cause OSRM to ignore small isolated islands when picking the start/end location.
 
 * &output={json, gpx} format the output as JSON or GPX. JSON is default.
 
