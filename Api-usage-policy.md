@@ -1,7 +1,7 @@
 We are in principle happy for our demo server to be queried from external users. We don't give any guarantees though and expect anyone to adhere to the following rules:
 
 * Excessive use (e.g. distance tables) is not allowed.
-* Clearly display appropriate license attribution and the source of your routes.
+* Clearly display appropriate data license attribution ([ODbL](http://opendatacommons.org/licenses/odbl/)) and the source of your routes ([OSRM](http://project-osrm.org)).
 * Valid User-Agent identifying application. Faking another app's User-Agent WILL get you blocked.
 * If known, a valid HTTP Referer. See [Wikipedia](http://en.wikipedia.org/wiki/HTTP_referer) for an explanation.
 
