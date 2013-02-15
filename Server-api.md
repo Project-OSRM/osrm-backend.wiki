@@ -204,7 +204,7 @@ Driving directions are given as integer numbers as defined in the source file [D
 
 All the fields are described in [[Output Json]]
 
-### Alternate routes
+### Alternative routes
 If alternatives are requested (alt=true), following arrays may contain elements, one for each alternate route:
 alternative_geometries: array of route_geometry
 alternative_instructions: array of route_instructions
