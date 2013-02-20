@@ -6,7 +6,7 @@ Instructions for compiling OSRM can be found [here](Building OSRM).
 
 Exported OSM data files can be obtained from providers such as [Geofabrik](http://download.geofabrik.de/). OSM data comes in a variety of formats including XML and PBF, and contain a plethora of data. The data includes information which is irrelevant to routing, such as positions of public waste baskets. Also, the data does not conform to a hard standard and important information can be described in various ways. Thus it is necessary to extract the routing data into a normalized format. The is done by the OSRM tool named extractor. It parses the contents of the exported OSM file and writes out a file with the suffix .osrm which contains the routing data, a file with the suffix .osrm.restrictions which contains restrictions to make certain turns during navigation, and, a file with the suffix .osrm.names which contains the names of all the roads.
 
-The speed profile can be parameterized as explained [here](https://github.com/DennisOSRM/Project-OSRM/wiki/SpeedProfile).
+The speed profile (profile.lua) is used during this process to determine what can be routed along, and what cannot (private roads, ...). 
 
 Imagine that you download an OSM data file with the name map.osm (an XML file with an .osm extension). You would extract this file using OSRM with the following command: 
 
