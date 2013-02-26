@@ -16,7 +16,7 @@ To launch compilation process just do
 
 `$ scons`
 
-If you need to clean your build directory (such as when switching branches etc and want to be sure that all is clean), use `$ scons -c` to clean the build directory.
+If you need to clean your build directory (such as when switching branches etc and want to be sure that all is clean), use `$ scons -c`.
 
 On Ubuntu or Mac with dependencies installed, there is no need to set any parameters.
 
