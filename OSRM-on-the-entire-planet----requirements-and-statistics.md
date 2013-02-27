@@ -1,8 +1,18 @@
+On the [Demo Server](https://github.com/DennisOSRM/Project-OSRM/wiki/Demo-server), the timings were as follows on 2/27/2013:
+
+* Extraction 3h10
+* Graph preparing 4h50
+* Plus a little overhead from copying / compiling / restarting
+
+So **just over 8h total on a beefy server**.
+
 This guide is written following the experiment conducted on running the whole OSRM on whole planet. Since many people wants to know about the requirements and statistics, this guide might help you in such a case.
 
 At the moment of writing, at least 55GB of free RAM are necessary to complete the entire tool-chain:
 
-## User-Contributed Success Story
+## User-Contributed Story
+
+_Note that this only describes a successful extraction run. The graph preparing step failed for lack of RAM._
 
 High-Memory Quadruple Extra Large Instance **68.4 GB of memory**, **26 EC2 Compute Units** (**8 virtual cores with 3.25 EC2 Compute Units each**), 1690 GB of local instance storage, 64-bit platform
 
