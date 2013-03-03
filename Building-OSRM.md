@@ -29,13 +29,13 @@ To compile on Fedora 14 you will need to first install at least the following de
 
 To compile on Fedora 15 you will need to first install the following dependencies:
 
-`yum install gcc-c++ libxml2-devel stxxl-devel boost-devel boost-regex bzip2-devel libzip-devel protobuf-devel sparsehash-devel stxxl-devel ImageMagick-c++-devel libpng libpng-devel`
+`yum install gcc-c++ libxml2-devel stxxl-devel boost-devel boost-regex bzip2-devel libzip-devel protobuf-devel`
 
 To compile on Cent OS 6 / RHEL 6 you will need to first install the following dependencies:
 
-`yum install gcc-c++ libxml2-devel boost-devel bzip2-devel protobuf-devel scons subversion`
+`yum install gcc-c++ libxml2-devel boost-devel bzip2-devel protobuf-devel scons`
 
-stxxl-devel and sparsehash-devel are not available in the repositories for these distributions a the time of writing, and must be obtained separately. A sparsehash package can be installed from rpm.pbone.net, ie for 64-bit systems download and install sparsehash-devel-1.10-2.fc15.x86_64.rpm. stxxl will needs to be manually downloaded, extracted and installed on your system as a non root user (clear instructions can be found in the stxxl documentation). You then need to specify the location of your stxxl installation when you use scons using the --stxxl= flag (see above).
+stxxl-devel is not available in the repositories for these distributions a the time of writing, and must be obtained separately. It needs to be manually downloaded, extracted and installed on your system as a non root user (clear instructions can be found in the stxxl documentation). You then need to specify the location of your stxxl installation when you use scons using the --stxxl= flag (see above).
 
 OSRM cannot be compiled on RHEL 5 / CentOS 5 without manually compiling a recent version of libboost.
 
