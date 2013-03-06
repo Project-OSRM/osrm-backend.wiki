@@ -1,7 +1,7 @@
 # How to use this page
 
 The page is a supplement to the existing site on
-Compiling OSRM [here]() and Running OSRM [here]()
+Building OSRM [here](Building OSRM) and Running OSRM [here](Running-OSRM)
 
 The EC2 Micro instance runnign Ubuntu 12.04 LTS.
 
