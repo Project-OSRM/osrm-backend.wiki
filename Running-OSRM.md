@@ -1,6 +1,7 @@
 # How to run the tool chain
 
 Instructions for compiling OSRM can be found [here](Building OSRM).
+Instructions for compiling and running on a Amazon EC2 Micro Instance [here](Building Running on EC2)
 
 ## Extracting the Road Network
 
