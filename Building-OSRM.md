@@ -58,6 +58,9 @@ To compile on Debian you will probably need to install the following dependencie
 You also need libosmpbf-dev package, but this package is not available on ubuntu 11.10. It exist only on 12.04 and higher. You can install in manually by downloading the .deb file from http://pkgs.org/download/libosmpbf-dev, and install it by running `sudo dpkg -i libosmpbf-dev*.deb`
 
 ### Ubuntu 12.04
+
+_**On Ubuntu 12.04 LTS you may run into this issue: https://github.com/DennisOSRM/Project-OSRM/issues/465**_
+
     sudo apt-get install build-essential git scons pkg-config libprotoc-dev libprotobuf7 \
     protobuf-compiler libprotobuf-dev libosmpbf-dev libpng12-dev \
     libbz2-dev libstxxl-dev libstxxl-doc libstxxl1 libxml2-dev \
