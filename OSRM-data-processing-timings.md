@@ -12,7 +12,7 @@ At the moment of writing, at least 55GB of free RAM are necessary to complete th
 
 ## Other timings
 
-Processing North-America on an m2.4xlarge EC2 instance:
+Processing [North-America](http://download.geofabrik.de/north-america.html) on an [m2.4xlarge](http://aws.amazon.com/ec2/instance-types/) EC2 instance:
 * osrm-extract 2h15
 * osrm-prepare 4h10
 
@@ -70,5 +70,4 @@ This error occurs when the machine runs out of RAM.
 * The stxxl file was about 120 GB used till the end of the process, so you can set this file size somewhere around it ( Make it 150 GB, if you have enough space to be out of risk).
 * While the OSRM extraction process was not so much memory and cpu intensive ( Peak of memory- 22.5% i.e about 15GB of RAM, Peak of CPU usage - 110%, but the CPU usage average was around 80%. This while a maximum CPU usage of 800% was possible.)
 * Time it took to extract the whole planet was approximately 3 hours on the above mentioned server 
-
 
