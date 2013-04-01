@@ -151,10 +151,24 @@ Note that the node ids in the table refer to OSM ids, not vector indexes. The ed
 
 
 ### Writing intermediate format
-ExtractionContainers::PrepareData() now does various internal sorting and preprocessing, and writes the result to an .osrm file, which contains nodes and edges. A separate .names files is also created, containing all the street names.
+ExtractionContainers::PrepareData() now does various internal sorting and preprocessing:
+
+1. sort nodes in usedNodeIDs
+1. erase duplicate nodes in usedNodeIDs
+1. sort nodes in allNodes
+1. sort ways in wayStartEndVector.
+1. sort restrictions in restrictionsVector by from, then fix starts.
+1. sort restrictions in restrictionsVector by to, then fix ends.
+1. write restrictions to an .restrictions file.
+1. write used nodes to a .nodes file.
+1. sort edges by start coord, and set start coord.
+1. sort edges by target coord, and set target coord and distance.
+1. translate edge direction to 0 or 1.
+1. write edges to an .osrm file.
+1. write strings to a .names file.
 
 ### Cleaning up
-The various temporary STXXL disk vector files are deleted.
+The temporary STXXL disk vector files are deleted.
 
 
 # Preparation
