@@ -201,9 +201,41 @@ The osrm-prepare binary preprocesses the intermediate data, and stores the resul
 * Output: OSRM server data. (.hgsr, .edges, .nodes, .ramIndex, .ramFiles files)
 
 ### Read intermediate format
-First readBinaryOSRMGraphFromStream() (defined in GraphLoader.h) reads the .osrm file. First nodes are read, then edges.
+First readBinaryOSRMGraphFromStream() (defined in GraphLoader.h) reads the .osrm file.
 
-For each edge read, an ImportEdge object is created and pushed to edgeList. Then some edges are then removed. (Why?)
+First nodes are read. For each node read, a _Node is created and added to a simple vector, and to an ExternalNodeMap that maps from OSM id to indexes:
+
+```
+ | from id | to index |
+ | ------  | -------- |
+ | 1       | 0        |
+ | 2       | 1        |
+ | 3       | 2        |
+ | 4       | 3        |
+ | 5       | 4        |
+```
+
+Separate vectors of bollard nodes and traffic signals nodes are also build.
+
+For each edge read, an ImportEdge object is created and pushed to edgeList. ExternalNodeMap is used to translate OSM ids to internal indexes. Source and target is swapped if needed, to ensure that source < target. The direction is translated to two bools: forward and backward.
+
+Our example result in:
+
+```
+ | index | source        | target         | forward | backward | ... |     
+ | ----- | ------------- | -------------- | ------- | -------- | --- |     
+ | 0     | 0             | 3              | false   | true     |     | # cd
+ | 1     | 1             | 2              | true    | true     |     | # ab / ba
+ | 2     | 2             | 3              | true    | true     |     | # bc / cb
+ | 3     | 3             | 4              | false   | true     |     | # ec
+ | 4     | 0             | 4              | true    | true     |     | # de / ed
+ | 5     | 3             | 4              | true    | false    |     | # ce
+```
+
+Finally, duplicated edges with the same source and target nodes are removed, keeping the edge with the smallest weight, and adjusting the forward/backward setting of the edge if needed.
+
+In our example, there are no duplicate edge.
+ 
 
 ### Create edge-expanded graph
 EdgeBasedGraphFactory() now transforms the data into an edge-expanded graph. (See [Graph Representation](https://github.com/DennisOSRM/Project-OSRM/wiki/Graph-representation))
