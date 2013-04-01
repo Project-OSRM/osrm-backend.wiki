@@ -234,7 +234,7 @@ Our example result in:
 
 Finally, duplicated edges with the same source and target nodes are removed, keeping the edge with the smallest weight, and adjusting the forward/backward setting of the edge if needed.
 
-In our example, there are no duplicate edges, so the edge list contains the same items, but the indexes change:
+In our example, there are no duplicate edges, so the edge list contains the same items, but the order (and the indexes) change:
 
 ```
  | index | source        | target         | forward | backward | ... |          
