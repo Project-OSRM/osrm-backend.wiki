@@ -14,6 +14,7 @@ The osrm-extract binary parses the raw OSM data, and stores it in an intermediat
 ### Parsing OSM data   
 The first step is to read the raw OSM data (in either PBF or XML format) and let the LUA script parse and filter the data. One thread reads chunks of raw OSM data, while another thread processes the data. The data is first stored in temporary files using STXXL vectors.
 
+##### Example Data
 Suppose the following input data is processed the Testbot profile:
 
 ```xml
@@ -79,6 +80,7 @@ Ways:
  | cd    | primary |        |
 ```
 
+##### Parsing Nodes
 Each node is passed to the LUA node_function() as an ImportNode object. LUA inspects the OSM tags, and sets member variables on the ImportNode object, to indicate whether the node is a barrier, has signal penalty, etc.
 
 When node_function() returns, ExtractorCallbacks::nodeFunction() adds the node to an STXXL disk vector stored in ExtractionContainer:
@@ -92,6 +94,7 @@ When node_function() returns, ExtractorCallbacks::nodeFunction() adds the node t
  | 3  | # d
 ```
 
+##### Parsing Ways
 Each way is passed to the LUA way_function() as an ExtractionWay object. LUA inspects the OSM tags, and sets member variables on the ExtractionWay object, to indicate whether the way is oneway, maxspeed, etc.
 
 The Testbot profile returns the following ways:
