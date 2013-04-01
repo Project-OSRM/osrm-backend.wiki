@@ -273,7 +273,9 @@ Note that dc is not included, since cd is oneway in our original input data.
 
 (It's unclear why the forward/backward fields ar needed in unidirectional edges..?)
 
-The number of nodes, and the edges are passed to a _NodeBasedDynamicGraph. In the _NodeBasedDynamicGraph constructor, a vector of DynamicGraph::Nodes is build. Each Node stores a the first edge and number of edges related to the node:
+The number of nodes, and the edges are passed to a _NodeBasedDynamicGraph. In the _NodeBasedDynamicGraph constructor, a vector of DynamicGraph::Nodes is build. Each Node stores the first edge of the node and the number of edges related to the node. An extra Node is added to the table.
+
+We get the following Node vector:
 
 ```
  | index | firstEdge | edges |
