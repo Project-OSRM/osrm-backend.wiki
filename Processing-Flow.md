@@ -224,10 +224,10 @@ Our example result in:
 ```
  | index | source        | target         | forward | backward | ... |     
  | ----- | ------------- | -------------- | ------- | -------- | --- |     
- | 0     | 0             | 3              | false   | true     |     | # cd
+ | 0     | 0             | 3              | false   | true     |     | # dc
  | 1     | 1             | 2              | true    | true     |     | # ab / ba
  | 2     | 2             | 3              | true    | true     |     | # bc / cb
- | 3     | 3             | 4              | false   | true     |     | # ec
+ | 3     | 3             | 4              | false   | true     |     | # ce
  | 4     | 0             | 4              | true    | true     |     | # de / ed
  | 5     | 3             | 4              | true    | false    |     | # ce
 ```
