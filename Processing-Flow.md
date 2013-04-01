@@ -173,7 +173,7 @@ ExtractionContainers::PrepareData() now does various internal sorting and prepro
 ```
 
 * Sort edges by start coord, and set start coord.
-* Sort edges by target coord, and set target coord, distance and weight, and convert direction to 0 or 1.
+* Sort edges by target coord, and set target coord, distance and weight, and convert direction to 0 (bidirectional) or 1 (oneway).
 * Write (append) edges to the .osrm file:
 
 ```
