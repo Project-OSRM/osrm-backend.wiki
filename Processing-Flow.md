@@ -52,7 +52,7 @@ The EdgeBasedGraphFactory constructor first converts each unidirectional edge in
 
 EdgeBasedGraphFactory::Run() generates an EdgeBasedEdge object for each possible movement/turn in the network, whether it's turning, going straight, doing an u-turn, etc. Each turn is (optionally) passed to the LUA script, which calculates the penalty depending on the angle. Turn restrictions are used filter out some of the possible turns (edge based edges).
 
-The resulting edge based edges (turns9 are written to an .edges file.
+The resulting edge based edges (turns) are written to an .edges file.
 
 For each edge, a EdgeBasedEdge is also created and added to an DeallocatingVector, which is later accessed from when running the contraction algorithm. 
 
