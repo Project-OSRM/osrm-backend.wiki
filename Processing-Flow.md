@@ -109,7 +109,7 @@ When way_function() returns, ExtractorCallbacks::wayFunction() receives the Extr
 
 If an ExtractionWay has different settings in the forward/backward direction, two InternalExtractorEdges are stored for each segment, each marked as oneway. If settings are the same in both directions, a single edge is stored, marked as bidirectional.
 
-In our example, the following edges are s:
+In our example, the following edges result:
 
 ```
  | index | direction       |          
