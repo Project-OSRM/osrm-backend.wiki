@@ -20,8 +20,8 @@ Suppose the following input data is processed by the Testbot profile:
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <osm generator="osrm-test" version="0.6">
-  <node id="1" version="1" uid="1" user="osrm" timestamp="2000-00-00T00:00:00Z" lon="1.001798135872541" lat="1.0">
-    <tag k="name" v="c"/>
+  <node id="1" version="1" uid="1" user="osrm" timestamp="2000-00-00T00:00:00Z" lon="1.0026972038088113" lat="1.0">
+    <tag k="name" v="d"/>
   </node>
   <node id="2" version="1" uid="1" user="osrm" timestamp="2000-00-00T00:00:00Z" lon="1.0" lat="0.9991009320637295">
     <tag k="name" v="a"/>
@@ -29,36 +29,40 @@ Suppose the following input data is processed by the Testbot profile:
   <node id="3" version="1" uid="1" user="osrm" timestamp="2000-00-00T00:00:00Z" lon="1.0008990679362704" lat="0.9991009320637295">
     <tag k="name" v="b"/>
   </node>
-  <node id="4" version="1" uid="1" user="osrm" timestamp="2000-00-00T00:00:00Z" lon="1.001798135872541" lat="0.998201864127459">
-    <tag k="name" v="d"/>
+  <node id="4" version="1" uid="1" user="osrm" timestamp="2000-00-00T00:00:00Z" lon="1.001798135872541" lat="0.9991009320637295">
+    <tag k="name" v="c"/>
   </node>
-  <way id="5" version="1" uid="1" user="osrm" timestamp="2000-00-00T00:00:00Z">
+  <node id="5" version="1" uid="1" user="osrm" timestamp="2000-00-00T00:00:00Z" lon="1.0026972038088113" lat="0.998201864127459">
+    <tag k="name" v="e"/>
+  </node>
+  <way id="6" version="1" uid="1" user="osrm" timestamp="2000-00-00T00:00:00Z">
     <nd ref="2"/>
     <nd ref="3"/>
+    <nd ref="4"/>
     <tag k="highway" v="primary"/>
     <tag k="oneway" v=""/>
-    <tag k="name" v="ab"/>
+    <tag k="name" v="abc"/>
   </way>
-  <way id="6" version="1" uid="1" user="osrm" timestamp="2000-00-00T00:00:00Z">
-    <nd ref="3"/>
+  <way id="7" version="1" uid="1" user="osrm" timestamp="2000-00-00T00:00:00Z">
+    <nd ref="4"/>
     <nd ref="1"/>
     <tag k="highway" v="primary"/>
     <tag k="oneway" v="yes"/>
-    <tag k="name" v="bc"/>
-  </way>
-  <way id="7" version="1" uid="1" user="osrm" timestamp="2000-00-00T00:00:00Z">
-    <nd ref="3"/>
-    <nd ref="4"/>
-    <tag k="highway" v="river"/>
-    <tag k="oneway" v=""/>
-    <tag k="name" v="bd"/>
+    <tag k="name" v="cd"/>
   </way>
   <way id="8" version="1" uid="1" user="osrm" timestamp="2000-00-00T00:00:00Z">
-    <nd ref="1"/>
     <nd ref="4"/>
+    <nd ref="5"/>
+    <tag k="highway" v="river"/>
+    <tag k="oneway" v=""/>
+    <tag k="name" v="ce"/>
+  </way>
+  <way id="9" version="1" uid="1" user="osrm" timestamp="2000-00-00T00:00:00Z">
+    <nd ref="1"/>
+    <nd ref="5"/>
     <tag k="highway" v="primary"/>
     <tag k="oneway" v=""/>
-    <tag k="name" v="cd"/>
+    <tag k="name" v="de"/>
   </way>
 </osm>
 ```
@@ -67,17 +71,17 @@ The data represents the following OSM nodes and ways:
 
 ```
 Node map:
- |   |   | c |
- | a | b |   |
- |   |   | d |
+ |   |   |   | d |
+ | a | b | c |   |
+ |   |   |   | e |
 
 Ways:
  | nodes | highway | oneway |
  | ----- | ------- | ------ |
- | ab    | primary |        |
- | bc    | primary | yes    |
- | bd    | river   |        |
- | cd    | primary |        |
+ | abc   | primary |        |
+ | cd    | primary | yes    |
+ | ce    | river   |        |
+ | de    | primary |        |
 ```
 
 ##### Parsing Nodes
@@ -86,45 +90,64 @@ Each node is passed to the LUA node_function() as an ImportNode object. LUA insp
 When node_function() returns, ExtractorCallbacks::nodeFunction() adds the node to an STXXL disk vector stored in ExtractionContainer:
 
 ```
- | id |
- | -- |
- | 0  | # a
- | 1  | # b
- | 2  | # c
- | 3  | # d
+ | index | id |    
+ | ----- | -- |    
+ | 0     | 1  | # d
+ | 1     | 2  | # a
+ | 2     | 3  | # b
+ | 3     | 4  | # c
+ | 4     | 5  | # e
 ```
 
+Node that the node ids are copied from the input file, and doesn't have to be (and in real life are not) consecutive, or start from zero. The ordering of the nodes in the vector follows the ordering in the input file.
+ 
 ##### Parsing Ways
-Each way is passed to the LUA way_function() as an ExtractionWay object. LUA inspects the OSM tags, and sets member variables on the ExtractionWay object, to indicate whether the way is oneway, maxspeed, etc.
+PBFParser::parseWay() first stores stores all ways in a local vector, with each way containing a list of the nodes it passes:
 
-The Testbot profile returns the following ways:
+```
+ | index | id | node ids |      
+ | ----- | -- | -------- |      
+ | 0     | 6  | 2,3,4    | # abc
+ | 1     | 7  | 4,1      | # cd 
+ | 2     | 8  | 4,5      | # ce 
+ | 3     | 9  | 1,5      | # de 
+```
+
+As with nodes, the ids are read from the input file and can be arbitrary.
+
+Each way is then passed to the LUA way_function() as an ExtractionWay object. LUA inspects the OSM tags, and sets member variables on the ExtractionWay object, to indicate whether the way is oneway, maxspeed, etc.
+
+The Testbot profile returns the following ways in our example:
 
 ````
- | way | direction     |
- | --- | ------------- |
- | ab  | bidirectional |
- | bc  | oneway        |
- | bd  | bidirectional |
- | cd  | bidirectional |
+ | way  | direction     |
+ | ---- | ------------- |
+ | abc  | bidirectional | 
+ | cd   | oneway        |
+ | ce   | bidirectional |
+ | de   | bidirectional |
 ```
 
-When way_function() returns, ExtractorCallbacks::wayFunction() receives the ExtractionWay object. It splits the way into segments (from node to node).
+ExtractorCallbacks::wayFunction() now splits the way into segments from node to node.
 
 If an ExtractionWay has different settings in the forward/backward direction, two InternalExtractorEdges are stored for each segment, each marked as oneway. If settings are the same in both directions, a single edge is stored, marked as bidirectional.
 
 In our example, the following edges result:
 
 ```
- | index | direction       |          
- | ----  | --------------- |          
- | 0     | bidirectional   | # ab & ba
- | 1     | oneway          | # bc     
- | 2     | oneway          | # bd     
- | 3     | oneway          | # db     
- | 4     | bidirectional   | # cd & dc
+ | index | start node id | target node id | direction       | 
+ | ----  | ------------- | -------------- | --------------- | 
+ | 0     | 2             | 3              | bidirectional   | # ab / ba
+ | 1     | 3             | 4              | bidirectional   | # bc / cb
+ | 2     | 4             | 1              | oneway          | # cd
+ | 3     | 4             | 5              | oneway          | # ce
+ | 4     | 5             | 4              | oneway          | # ec
+ | 6     | 1             | 5              | bidirectional   | # de / ed
 ```
 
-The edges are stored an STXXL disk vector kept in ExtractionContainers.
+In our example, way ce is a 'river', and has been split because the LUA script returns a different speed for each direction.
+
+Note that the node ids in the table refer to OSM ids, not vector indexes. The edges are stored an STXXL disk vector kept in ExtractionContainers.
 
 
 ### Writing intermediate format
