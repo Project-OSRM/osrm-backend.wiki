@@ -203,23 +203,23 @@ The osrm-prepare binary preprocesses the intermediate data, and stores the resul
 ### Read intermediate format
 First readBinaryOSRMGraphFromStream() (defined in GraphLoader.h) reads the .osrm file.
 
-First nodes are read. For each node read, a _Node is created and added to a simple vector, and to an ExternalNodeMap that maps from OSM id to indexes:
+First nodes are read. For each node read, a _Node is created and added to a vector, and also to an ExternalNodeMap that maps from OSM id to indexes. In our example, the map looks like:
 
 ```
- | from id | to index |
- | ------  | -------- |
- | 1       | 0        |
- | 2       | 1        |
- | 3       | 2        |
- | 4       | 3        |
- | 5       | 4        |
+ | id | to |
+ | -  | -- |
+ | 1  | 0  |
+ | 2  | 1  |
+ | 3  | 2  |
+ | 4  | 3  |
+ | 5  | 4  |
 ```
 
 Separate vectors of bollard nodes and traffic signals nodes are also build.
 
-For each edge read, an ImportEdge object is created and pushed to edgeList. ExternalNodeMap is used to translate OSM ids to internal indexes. Source and target is swapped if needed, to ensure that source < target. The direction is translated to two bools: forward and backward.
+For each edge read, an ImportEdge object is created. The ExternalNodeMap is used to translate OSM ids to internal indexes. Source and target is swapped if needed, to ensure that the target index is always bigger than the source index. The direction is translated to two bools: forward and backward.
 
-Our example result in:
+Our exampl produces:
 
 ```
  | index | source        | target         | forward | backward | ... |     
@@ -234,7 +234,7 @@ Our example result in:
 
 Finally, duplicated edges with the same source and target nodes are removed, keeping the edge with the smallest weight, and adjusting the forward/backward setting of the edge if needed.
 
-In our example, there are no duplicate edges, so the edge list contains the same items, but the order (and the indexes) change:
+In our example, there are no duplicate edges, so the edge list contains the same items, but the order (and thus the indexes) change so that it's sorted by source indexes:
 
 ```
  | index | source        | target         | forward | backward | ... |          
