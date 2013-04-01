@@ -2,7 +2,7 @@ A description of the OSRM processing flow, from importing raw OSM data, to compu
 
 The description contains details that are likely to change, including names of data structures, classes, etc. However, they're included as an help to navigate the code.
 
-Updated: 30/4 2013
+Updated: 30/3-2013
 
 # Extraction
 The osrm-extract binary parses the raw OSM data, and stores it in an intermediate format.
