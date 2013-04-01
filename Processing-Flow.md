@@ -7,8 +7,9 @@ Updated: 30/4 2013
 # Extraction
 The osrm-extract binary parses the raw OSM data, and stores it in an intermediate format.
 
-* Input: Raw OSM data (.xml or .pbf file)
-* Output: Intermediate OSRM format (.osrm and .names files)
+* Settings: .lua and extractor.ini files.
+* Input: Raw OSM data. (.xml or .pbf file)
+* Output: Intermediate OSRM format. (.osrm and .names files)
 
 ### Parsing OSM data   
 The first step is to read the raw OSM data (in either PBF or XML format) and let the LUA script parse and filter the data. One thread reads chunks of raw OSM data, while another thread processes the data. The data is first stored in temporary files using STXXL vectors.
@@ -35,8 +36,9 @@ The various temporary STXXL disk vector files are deleted.
 # Preparation
 The osrm-prepare binary preprocesses the intermediate data, and stores the result in an internal format that allows fast route calculation.
 
-* Input: Intermediate OSRM format (.osrm and .names files)
-* Output: OSRM server data (.hgsr, .edges, .nodes, .ramIndex, .ramFiles files)
+* Settings: .lua and contractor.ini files.
+* Input: Intermediate OSRM format. (.osrm and .names files)
+* Output: OSRM server data. (.hgsr, .edges, .nodes, .ramIndex, .ramFiles files)
 
 ### Read intermediate format
 First readBinaryOSRMGraphFromStream() (defined in GraphLoader.h) reads the .osrm file. First nodes are read, then edges.
@@ -70,6 +72,7 @@ GetEdges::GetEdges() is then called to get a list of the contracted edges, which
 # Route Server
 osrm-routed is the routing server that handles HTTP reuqest, and returns computed parths. It reads the prepared data produced by osrm-prepare.
 
+* Settings: server.ini file.
 * Input: OSRM server data (.hgsr, .edges, .nodes, .ramIndex, .ramFiles files), incoming HTTP requests.
 * Output: HTTP replies.
 
