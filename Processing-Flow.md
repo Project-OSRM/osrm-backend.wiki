@@ -2,7 +2,7 @@ A description of the OSRM processing flow, from importing raw OSM data, to compu
 
 The description contains details that are likely to change, including names of data structures, classes, etc. However, they're included as an help to navigate the code.
 
-Updated: 30. March
+Updated: 30/4 2013
 
 # Extraction
 The osrm-extract binary parses the raw OSM data, and stores it in an intermediate format.
@@ -22,7 +22,7 @@ If an ExtractionWay has different settings in the forward/backward direciton, tw
 
 At this point the OSM data is stored in temporary STXXL disk vectors. 
 
-## Writing intermediate format
+### Writing intermediate format
 ExtractionContainers::PrepareData() now does various internal sorting and preprocessing, and writes the result to an .osrm file, which contains nodes and edges. A separate .names files is also created, containing all the street names.
 
 ### Cleaning up
