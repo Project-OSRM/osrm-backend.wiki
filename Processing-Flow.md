@@ -234,7 +234,18 @@ Our example result in:
 
 Finally, duplicated edges with the same source and target nodes are removed, keeping the edge with the smallest weight, and adjusting the forward/backward setting of the edge if needed.
 
-In our example, there are no duplicate edge.
+In our example, there are no duplicate edges, so the edge list contains the same items, but the indexes change:
+
+```
+ | index | source        | target         | forward | backward | ... |          
+ | ----- | ------------- | -------------- | ------- | -------- | --- |          
+ | 0     | 0             | 3              | false   | true     |     | # cd     
+ | 1     | 0             | 4              | true    | true     |     | # de / ed
+ | 2     | 1             | 2              | true    | true     |     | # ab / ba
+ | 3     | 2             | 3              | true    | true     |     | # bc / cb
+ | 4     | 3             | 4              | true    | false    |     | # ce     
+ | 5     | 3             | 4              | false   | true     |     | # ec     
+```
  
 
 ### Create edge-expanded graph
