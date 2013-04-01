@@ -14,17 +14,115 @@ The osrm-extract binary parses the raw OSM data, and stores it in an intermediat
 ### Parsing OSM data   
 The first step is to read the raw OSM data (in either PBF or XML format) and let the LUA script parse and filter the data. One thread reads chunks of raw OSM data, while another thread processes the data. The data is first stored in temporary files using STXXL vectors.
 
+Suppose the following input data is processed the Testbot profile:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<osm generator="osrm-test" version="0.6">
+  <node id="1" version="1" uid="1" user="osrm" timestamp="2000-00-00T00:00:00Z" lon="1.001798135872541" lat="1.0">
+    <tag k="name" v="c"/>
+  </node>
+  <node id="2" version="1" uid="1" user="osrm" timestamp="2000-00-00T00:00:00Z" lon="1.0" lat="0.9991009320637295">
+    <tag k="name" v="a"/>
+  </node>
+  <node id="3" version="1" uid="1" user="osrm" timestamp="2000-00-00T00:00:00Z" lon="1.0008990679362704" lat="0.9991009320637295">
+    <tag k="name" v="b"/>
+  </node>
+  <node id="4" version="1" uid="1" user="osrm" timestamp="2000-00-00T00:00:00Z" lon="1.001798135872541" lat="0.998201864127459">
+    <tag k="name" v="d"/>
+  </node>
+  <way id="5" version="1" uid="1" user="osrm" timestamp="2000-00-00T00:00:00Z">
+    <nd ref="2"/>
+    <nd ref="3"/>
+    <tag k="highway" v="primary"/>
+    <tag k="oneway" v=""/>
+    <tag k="name" v="ab"/>
+  </way>
+  <way id="6" version="1" uid="1" user="osrm" timestamp="2000-00-00T00:00:00Z">
+    <nd ref="3"/>
+    <nd ref="1"/>
+    <tag k="highway" v="primary"/>
+    <tag k="oneway" v="yes"/>
+    <tag k="name" v="bc"/>
+  </way>
+  <way id="7" version="1" uid="1" user="osrm" timestamp="2000-00-00T00:00:00Z">
+    <nd ref="3"/>
+    <nd ref="4"/>
+    <tag k="highway" v="river"/>
+    <tag k="oneway" v=""/>
+    <tag k="name" v="bd"/>
+  </way>
+  <way id="8" version="1" uid="1" user="osrm" timestamp="2000-00-00T00:00:00Z">
+    <nd ref="1"/>
+    <nd ref="4"/>
+    <tag k="highway" v="primary"/>
+    <tag k="oneway" v=""/>
+    <tag k="name" v="cd"/>
+  </way>
+</osm>
+```
+
+The data represents the following OSM nodes and ways:
+
+```
+Node map:
+ |   |   | c |
+ | a | b |   |
+ |   |   | d |
+
+Ways:
+ | nodes | highway | oneway |
+ | ----- | ------- | ------ |
+ | ab    | primary |        |
+ | bc    | primary | yes    |
+ | bd    | river   |        |
+ | cd    | primary |        |
+```
+
 Each node is passed to the LUA node_function() as an ImportNode object. LUA inspects the OSM tags, and sets member variables on the ImportNode object, to indicate whether the node is a barrier, has signal penalty, etc.
 
-When node_function() returns, ExtractorCallbacks::nodeFunction() adds the node to externalMemory->allNodes (an STXXL disk vector).
+When node_function() returns, ExtractorCallbacks::nodeFunction() adds the node to an STXXL disk vector stored in ExtractionContainer:
+
+```
+ | id |
+ | -- |
+ | 0  | # a
+ | 1  | # b
+ | 2  | # c
+ | 3  | # d
+```
 
 Each way is passed to the LUA way_function() as an ExtractionWay object. LUA inspects the OSM tags, and sets member variables on the ExtractionWay object, to indicate whether the way is oneway, maxspeed, etc.
 
-When way_function() returns, ExtractorCallbacks::wayFunction() receives the ExtractionWay object. It splits the way into segments (from node to node) and stores the resulting edges in externalMemory->allEdges (which is a STXXL disk vector).
+The Testbot profile returns the following ways:
 
-If an ExtractionWay has different settings in the forward/backward direciton, two InternalExtractorEdges are stored, each marked as unidirectional. If settings are the same in both directions, a single edge is stored, marked as bidirectional.
+````
+ | way | direction     |
+ | --- | ------------- |
+ | ab  | bidirectional |
+ | bc  | oneway        |
+ | bd  | bidirectional |
+ | cd  | bidirectional |
+```
 
-At this point the OSM data is stored in temporary STXXL disk vectors. 
+When way_function() returns, ExtractorCallbacks::wayFunction() receives the ExtractionWay object. It splits the way into segments (from node to node).
+
+If an ExtractionWay has different settings in the forward/backward direction, two InternalExtractorEdges are stored for each segment, each marked as oneway. If settings are the same in both directions, a single edge is stored, marked as bidirectional.
+
+In our example, the following edges are s:
+
+```
+ | index | direction       |          
+ | ----  | --------------- |          
+ | 0     | bidirectional   | # ab & ba
+ | 1     | oneway          | # bc     
+ | 2     | oneway          | # bd     
+ | 3     | oneway          | # db     
+ | 4     | bidirectional   | # cd & dc
+```
+
+The edges are stored an STXXL disk vector kept in ExtractionContainers.
+
 
 ### Writing intermediate format
 ExtractionContainers::PrepareData() now does various internal sorting and preprocessing, and writes the result to an .osrm file, which contains nodes and edges. A separate .names files is also created, containing all the street names.
