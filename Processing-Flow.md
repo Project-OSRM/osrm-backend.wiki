@@ -15,7 +15,7 @@ The osrm-extract binary parses the raw OSM data, and stores it in an intermediat
 The first step is to read the raw OSM data (in either PBF or XML format) and let the LUA script parse and filter the data. One thread reads chunks of raw OSM data, while another thread processes the data. The data is first stored in temporary files using STXXL vectors.
 
 ##### Example Data
-Suppose the following input data is processed the Testbot profile:
+Suppose the following input data is processed by the Testbot profile:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
