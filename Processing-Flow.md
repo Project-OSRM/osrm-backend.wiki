@@ -160,7 +160,7 @@ ExtractionContainers::PrepareData() now does various internal sorting and prepro
 * Sort restrictions in restrictionsVector by from, then fix starts.
 * Sort restrictions in restrictionsVector by to, then fix ends.
 * Write restrictions to an .restrictions file.
-* Write used nodes to a .nodes file:
+* Write used nodes to a the .osrm file:
 
 ```
  | index | id | ... |    
@@ -174,7 +174,7 @@ ExtractionContainers::PrepareData() now does various internal sorting and prepro
 
 * Sort edges by start coord, and set start coord.
 * Sort edges by target coord, and set target coord, distance and weight, and convert direction to 0 or 1.
-* write edges to an .osrm file:
+* Write (append) edges to the .osrm file:
 
 ```
  | index | start node id | target node id | direction | ... |  
@@ -187,7 +187,7 @@ ExtractionContainers::PrepareData() now does various internal sorting and prepro
  | 5     | 4             |  5             | 1         |     | # ce     
 ```
 
-* write strings to a .names file.
+* Write strings to a .names file.
 
 ### Cleaning up
 The temporary STXXL disk vector files are deleted.
