@@ -1,9 +1,5 @@
 A description of the OSRM processing flow, from importing raw OSM data, to computing routes and serving requests.
 
-The description contains details that are likely to change, including names of data structures, classes, etc. However, they're included as an help to navigate the code.
-
-Updated: 30/3-2013
-
 # Extraction
 The osrm-extract binary parses the raw OSM data, and stores it in an intermediate format.
 
@@ -285,25 +281,90 @@ An _NodeBasedDynamicGraph is then created, passing the edges to it's constructor
 
 Also in the _NodeBasedDynamicGraph constructor, each edge is copied to a DeallocatingVector of Edges, which preserves the target and data, but not the source:
 
- ```
-  | index | target | forward | backward |     
-  | ----- | ------ | ------- | -------- |     
-  | 0     | 4      | true    | true     | # de
-  | 1     | 2      | true    | true     | # ab
-  | 2     | 1      | true    | true     | # ba
-  | 3     | 3      | true    | true     | # bc
-  | 4     | 0      | true    | false    | # cd
-  | 5     | 2      | true    | true     | # cb
-  | 6     | 4      | true    | false    | # ce
-  | 7     | 0      | true    | true     | # ed
-  | 8     | 3      | true    | false    | # ec
- ```
+```
+ | index | target | data.edgeBasedNodeID  |
+ | ----- | ------ | --------------------- |
+ | 0     | 4      | 1                     | # de
+ | 1     | 2      | 3                     | # ab
+ | 2     | 1      | 4                     | # ba
+ | 3     | 3      | 5                     | # bc
+ | 4     | 0      | 0                     | # cd
+ | 5     | 2      | 6                     | # cb
+ | 6     | 4      | 7                     | # ce
+ | 7     | 0      | 2                     | # ed
+ | 8     | 3      | 8                     | # ec
+```
 
-EdgeBasedGraphFactory::Run() now does the main edge expansion, by generating an EdgeBasedEdge object (hereafter called "move") for each possible movement/turn in the network, whether it's turning, going straight, doing an u-turn, etc. Each move is (optionally) passed to the LUA script, which calculates the penalty depending on the angle. Turn restrictions are used to filter out restricted moves.
+EdgeBasedGraphFactory::Run() now does the main edge expansion.
 
-The resulting moves are written to an .edges file.
+First each edge is copied to an EdgeBasedNode (which really is just either direction of a segment):
 
-For each edge, a EdgeBasedEdge is also created and added to an DeallocatingVector, which is later accessed from when running the contraction algorithm. 
+```
+ | index | edge  | node   | target (node) |     
+ | ----- | ----- | ------ | ------------- |     
+ | 0     | 0     | 0      | 4             | # de
+ | 1     | 1     | 1      | 2             | # ab
+ | 2     | 2     | 2      | 1             | # ba
+ | 3     | 3     | 2      | 3             | # bc
+ | 4     | 4     | 3      | 0             | # cd
+ | 5     | 5     | 3      | 2             | # cb
+ | 6     | 6     | 3      | 4             | # ce
+ | 7     | 7     | 4      | 0             | # ed
+ | 8     | 8     | 4      | 3             | # ec
+```
+
+This list simply describing movements between two OSM nodes, following an OSM segments in either direction. As such it doesn't describe any turns.
+
+Each possible movement/turn in the network is now processed, whether it's turning, going straight, doing an u-turn, etc. This is done by looping though nodes and for each:
+
+* look at it's outgoing edges
+* for each edge, go to the target node
+* look through the target nodes' outgoing edges
+
+In effect, we look at all unique combinations of two connected edges - and thus moves/turns.
+
+Moves prohibited by turn restrictions are skipped. The rest are (optionally) passed to the LUA script, which calculates a penalty for each movement depending on the angle.
+
+A list of OriginalEdgeData is written to an .edges file (in blocks of 10000 edges), describing the moves possible from each edge based node (=node based edge):
+
+```
+ | index | edge based node index | turn instruction |               
+ | ----- | ----------------------| ---------------- |               
+ | 0     | 4                     | 4                | # sharp right 
+ | 1     | 2                     | 0                | # no turn     
+ | 3     | 1                     | 5                | # u-turn      
+ | 4     | 3                     | 8                | # slight left 
+ | 5     | 3                     | 2                | # slight right
+ | 0     | 0                     | 4                | # sharp right 
+ | 6     | 2                     | 0                | # no turn     
+ | 7     | 4                     | 6                | # sharp left  
+ | 2     | 0                     | 5                | # u-turn      
+ | 8     | 3                     | 3                | # right       
+ | 9     | 3                     | 8                | # slight left 
+```
+
+The turn instructions are enums defined in TurnInstruction.h.
+
+A list of EdgeBasedEdges is build, representing all the possible moves in the network:
+
+```
+ | index | source | target | edge | forward | backwards | 
+ | ----- | ------ | ------ | ---- | ------- | --------- | 
+ | 0     | 1      | 8      | 0    | true    | false     | # de-ec
+ | 1     | 3      | 5      | 1    | true    | false     | # ab-bc
+ | 2     | 4      | 3      | 2    | true    | false     | # ba-ab
+ | 3     | 5      | 0      | 3    | true    | false     | # bc-cd
+ | 4     | 5      | 7      | 4    | true    | false     | # bc-ce
+ | 5     | 0      | 1      | 5    | true    | false     | # cd-de
+ | 6     | 6      | 4      | 6    | true    | false     | # cb-ba
+ | 7     | 7      | 2      | 7    | true    | false     | # ce-ed
+ | 8     | 2      | 1      | 8    | true    | false     | # ed-de
+ | 9     | 8      | 0      | 9    | true    | false     | # ec-cb
+ | 10    | 8      | 6      | 10   | true    | false     | # ec-cb
+```
+
+Note that the edge field references the data.edgeBasedNodeID in the edge list created earlier, and not the index. (It's unknown why forward and backwards settings are needed here. They're always set to the same values.)
+
 
 ### Write Node Map
 A vector of NodeInfos are written to to an .nodes file.
