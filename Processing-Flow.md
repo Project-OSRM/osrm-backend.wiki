@@ -203,7 +203,7 @@ First nodes are read. For each node read, a _Node is created and added to a vect
 
 ```
  | id | to |
- | -  | -- |
+ | -- | -- |
  | 1  | 0  |
  | 2  | 1  |
  | 3  | 2  |
@@ -271,6 +271,7 @@ An _NodeBasedDynamicGraph is then created, passing the edges to it's constructor
 
 ```
  | index | firstEdge | edges |
+ | ----- | --------- | ----- |
  | 0     | 0         | 1     |
  | 1     | 1         | 1     |
  | 2     | 2         | 2     | 
@@ -363,7 +364,9 @@ A list of EdgeBasedEdges is build, representing all the possible moves in the ne
  | 10    | 8      | 6      | 10   | true    | false     | # ec-cb
 ```
 
-Note that the edge field references the data.edgeBasedNodeID in the edge list created earlier, and not the index. (It's unknown why forward and backwards settings are needed here. They're always set to the same values.)
+Note that the source and target fields references data.edgeBasedNodeID in the edge list created earlier, and not the index.
+
+(It's unknown why forward and backwards settings are needed here. They're always set to the same values.)
 
 
 ### Write Node Map
