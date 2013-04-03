@@ -249,49 +249,59 @@ In our example, there are no duplicate edges, so the edge list contains the same
  
 
 ### Create edge-expanded graph
-EdgeBasedGraphFactory() now transforms the data into an edge-expanded graph. (See [Graph Representation](https://github.com/DennisOSRM/Project-OSRM/wiki/Graph-representation))
+(See [Graph Representation](https://github.com/DennisOSRM/Project-OSRM/wiki/Graph-representation))
 
-The EdgeBasedGraphFactory constructor first converts all edges to unidirectional _NodeBasedEdges. Each bidirectional edge is converted to two unidirectional edges. Edges are then sorted.
+The EdgeBasedGraphFactory constructor first converts all edges to unidirectional _NodeBasedEdges. Each bidirectional edge is converted to two unidirectional edges. Edges are then sorted according to source, then target.
 
 In our example, we get 9 unidirectional edges:
 
 ```
- | index | source | target | forward | backward |
- | ----- | ------ | ------ | ------- | -------- |
- | 0     | 3      | 0      | true    | false    | # cd
- | 1     | 0      | 4      | true    | true     | # de
- | 2     | 4      | 0      | true    | true     | # ed
- | 3     | 1      | 2      | true    | true     | # ab
- | 4     | 2      | 1      | true    | true     | # ba
- | 5     | 2      | 3      | true    | true     | # bc
- | 6     | 3      | 2      | true    | true     | # cb
- | 7     | 3      | 4      | true    | false    | # ce
+ | index | source | target | forward | backward |     
+ | ----- | ------ | ------ | ------- | -------- |     
+ | 0     | 0      | 4      | true    | true     | # de
+ | 1     | 1      | 2      | true    | true     | # ab
+ | 2     | 2      | 1      | true    | true     | # ba
+ | 3     | 2      | 3      | true    | true     | # bc
+ | 4     | 3      | 0      | true    | false    | # cd
+ | 5     | 3      | 2      | true    | true     | # cb
+ | 6     | 3      | 4      | true    | false    | # ce
+ | 7     | 4      | 0      | true    | true     | # ed
  | 8     | 4      | 3      | true    | false    | # ec
 ```
 
-Note that dc is not included, since cd is oneway in our original input data.
+Note that dc is not in the table, since cd is oneway in our original input data. (It's unclear why the forward/backward fields ar needed in unidirectional edges..?)
 
-(It's unclear why the forward/backward fields ar needed in unidirectional edges..?)
-
-The number of nodes, and the edges are passed to a _NodeBasedDynamicGraph. In the _NodeBasedDynamicGraph constructor, a vector of DynamicGraph::Nodes is build. Each Node stores the first edge of the node and the number of edges related to the node. An extra Node is added to the table.
-
-We get the following Node vector:
+An _NodeBasedDynamicGraph is then created, passing the edges to it's constructor. A map is build that allows easy listing of edges connected to a specific node. The map consists of a vector of DynamicGraph::Nodes, each storing the index of the first edge, plus the number of edges related to the node, ie. a range of edges from the unidirectional edge table. An extra Node is added to the table with dummy values, and we get:
 
 ```
  | index | firstEdge | edges |
  | 0     | 0         | 1     |
  | 1     | 1         | 1     |
- | 2     | 2         | 2     |
+ | 2     | 2         | 2     | 
  | 3     | 4         | 3     |
- | 4     | 7         | 2     |
+ | 4     | 7         | 2     | # ex: outgoing edges from node 4 are edges 7,8 
  | 5     | 9         | 0     |
 ```
 
-A DeallocatingVector of DynamicGraph::Edges is also build. Each Edge contains a target node index, and some edge data.
+Also in the _NodeBasedDynamicGraph constructor, each edge is copied to a DeallocatingVector of Edges, which preserves the target and data, but not the source:
 
-EdgeBasedGraphFactory::Run() now generates an EdgeBasedEdge object for each possible movement/turn in the network, whether it's turning, going straight, doing an u-turn, etc. Each turn is (optionally) passed to the LUA script, which calculates the penalty depending on the angle. Turn restrictions are used filter out some of the possible turns (edge based edges).
+ ```
+  | index | target | forward | backward |     
+  | ----- | ------ | ------- | -------- |     
+  | 0     | 4      | true    | true     | # de
+  | 1     | 2      | true    | true     | # ab
+  | 2     | 1      | true    | true     | # ba
+  | 3     | 3      | true    | true     | # bc
+  | 4     | 0      | true    | false    | # cd
+  | 5     | 2      | true    | true     | # cb
+  | 6     | 4      | true    | false    | # ce
+  | 7     | 0      | true    | true     | # ed
+  | 8     | 3      | true    | false    | # ec
+ ```
 
-The resulting edge based edges (turns) are written to an .edges file.
+EdgeBasedGraphFactory::Run() now does the main edge expansion, by generating an EdgeBasedEdge object (hereafter called "move") for each possible movement/turn in the network, whether it's turning, going straight, doing an u-turn, etc. Each move is (optionally) passed to the LUA script, which calculates the penalty depending on the angle. Turn restrictions are used to filter out restricted moves.
+
+The resulting moves are written to an .edges file.
 
 For each edge, a EdgeBasedEdge is also created and added to an DeallocatingVector, which is later accessed from when running the contraction algorithm. 
 
