@@ -377,7 +377,36 @@ WritableGrid::ConstructGrid() creates a datastructure that enables fast lookup o
 The result is written to a .ramIndex and a .fileIndex file.
 
 ### Contract Edges
-First the Contractor constructor converts all the edges to _ContractorEdge objects and does some merging.
+First the Contractor constructor converts each edges to two _ContractorEdge objects, one forward, and one backward. It's then sorted according to srouce and target:
+
+```
+ | index | source | target | edge | forward | backward |
+ | 0     | 0      | 1      | 5    | true    | false    |
+ | 1     | 0      | 5      | 3    | false   | true     |
+ | 2     | 0      | 8      | 9    | false   | true     |
+ | 3     | 1      | 0      | 5    | false   | true     |
+ | 4     | 1      | 2      | 8    | false   | true     |
+ | 5     | 1      | 8      | 0    | true    | false    |
+ | 6     | 2      | 1      | 8    | true    | false    |
+ | 7     | 2      | 7      | 7    | false   | true     |
+ | 8     | 3      | 4      | 2    | false   | true     |
+ | 9     | 3      | 5      | 1    | true    | false    |
+ | 10    | 4      | 3      | 2    | true    | false    |
+ | 11    | 4      | 6      | 6    | false   | true     |
+ | 12    | 5      | 0      | 3    | true    | false    |
+ | 13    | 5      | 3      | 1    | false   | true     |
+ | 14    | 5      | 7      | 4    | true    | false    |
+ | 15    | 6      | 4      | 6    | true    | false    |
+ | 16    | 6      | 8      | 10   | false   | true     |
+ | 17    | 7      | 2      | 7    | true    | false    |
+ | 18    | 7      | 5      | 4    | false   | true     |
+ | 19    | 8      | 0      | 9    | true    | false    |
+ | 20    | 8      | 1      | 0    | false   | true     |
+ | 21    | 8      | 6      | 10   | true    | false    |
+```
+
+Some procesing is done including removing af parallel edges, merging into bidirectional edges, inserting separete edges. In our example, no change happens.
+
 
 Contractor::Run() now performs the core contraction hierachy algorithm.
 
