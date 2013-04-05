@@ -250,33 +250,33 @@ In our example, there are no duplicate edges, so the edge list contains the same
 The EdgeBasedGraphFactory constructor first converts all edges to unidirectional _NodeBasedEdges. Each bidirectional edge is converted to two unidirectional edges:
 
 ```
- | index | source | target | data.edgeBasedNodeID |     
- | ----- | ------ | ------ | -------------------- |     
- | 0     | 3      | 0      | 0                    | # cd
- | 1     | 0      | 4      | 1                    | # de
- | 2     | 4      | 0      | 2                    | # ed
- | 3     | 1      | 2      | 3                    | # ab
- | 4     | 2      | 1      | 4                    | # ba
- | 5     | 2      | 3      | 5                    | # bc
- | 6     | 3      | 2      | 6                    | # cb
- | 7     | 3      | 4      | 7                    | # ce
- | 8     | 4      | 3      | 8                    | # ec
+ | index | source node | target node | data.edgeBasedNodeID | forward | backward |      |
+ | ----- | ----------- | ----------- | -------------------- | ------- | -------- |      |
+ | 0     | 3           | 0           | 0                    | true    | false    | # cd |
+ | 1     | 0           | 4           | 1                    | true    | true     | # de |
+ | 2     | 4           | 0           | 2                    | true    | true     | # ed |
+ | 3     | 1           | 2           | 3                    | true    | true     | # ab |
+ | 4     | 2           | 1           | 4                    | true    | true     | # ba |
+ | 5     | 2           | 3           | 5                    | true    | true     | # bc |
+ | 6     | 3           | 2           | 6                    | true    | true     | # cb |
+ | 7     | 3           | 4           | 7                    | true    | false    | # ce |
+ | 8     | 4           | 3           | 8                    | true    | false    | # ec |
 ```
 
 data.edgeBasedNodeID simply follow the index. Edges are then sorted according to source, then target:
 
 ```
- | index | source | target | forward | backward |     
- | ----- | ------ | ------ | ------- | -------- |     
- | 0     | 0      | 4      | true    | true     | # de
- | 1     | 1      | 2      | true    | true     | # ab
- | 2     | 2      | 1      | true    | true     | # ba
- | 3     | 2      | 3      | true    | true     | # bc
- | 4     | 3      | 0      | true    | false    | # cd
- | 5     | 3      | 2      | true    | true     | # cb
- | 6     | 3      | 4      | true    | false    | # ce
- | 7     | 4      | 0      | true    | true     | # ed
- | 8     | 4      | 3      | true    | false    | # ec
+ | index | source node | target node | data.edgeBasedNodeID | forward | backward |      |
+ | ----- | ----------- | ----------- | -------------------- | ------- | -------- |      |
+ | 0     | 0           | 4           | 1                    | true    | true     | # de |
+ | 1     | 1           | 2           | 3                    | true    | true     | # ab |
+ | 2     | 2           | 1           | 4                    | true    | true     | # ba |
+ | 3     | 2           | 3           | 5                    | true    | true     | # bc |
+ | 4     | 3           | 0           | 0                    | true    | false    | # cd |
+ | 5     | 3           | 2           | 6                    | true    | true     | # cb |
+ | 6     | 3           | 4           | 7                    | true    | false    | # ce |
+ | 7     | 4           | 0           | 2                    | true    | true     | # ed |
+ | 8     | 4           | 3           | 8                    | true    | false    | # ec |
 ```
 
 Note that dc is not in the table, since cd is oneway in our original input data. (It's unclear why the forward/backward fields ar needed in unidirectional edges..?)
