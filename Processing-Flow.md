@@ -247,9 +247,23 @@ In our example, there are no duplicate edges, so the edge list contains the same
 ### Create edge-expanded graph
 (See [Graph Representation](https://github.com/DennisOSRM/Project-OSRM/wiki/Graph-representation))
 
-The EdgeBasedGraphFactory constructor first converts all edges to unidirectional _NodeBasedEdges. Each bidirectional edge is converted to two unidirectional edges. Edges are then sorted according to source, then target.
+The EdgeBasedGraphFactory constructor first converts all edges to unidirectional _NodeBasedEdges. Each bidirectional edge is converted to two unidirectional edges:
 
-In our example, we get 9 unidirectional edges:
+```
+ | index | source | target | data.edgeBasedNodeID |     
+ | ----- | ------ | ------ | -------------------- |     
+ | 0     | 3      | 0      | 0                    | # cd
+ | 1     | 0      | 4      | 1                    | # de
+ | 2     | 4      | 0      | 2                    | # ed
+ | 3     | 1      | 2      | 3                    | # ab
+ | 4     | 2      | 1      | 4                    | # ba
+ | 5     | 2      | 3      | 5                    | # bc
+ | 6     | 3      | 2      | 6                    | # cb
+ | 7     | 3      | 4      | 7                    | # ce
+ | 8     | 4      | 3      | 8                    | # ec
+```
+
+data.edgeBasedNodeID simply follow the index. Edges are then sorted according to source, then target:
 
 ```
  | index | source | target | forward | backward |     
