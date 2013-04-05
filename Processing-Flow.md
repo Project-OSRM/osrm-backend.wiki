@@ -333,15 +333,15 @@ A list of OriginalEdgeData is written to an .edges file (in blocks of 10000 edge
  | ----- | ----------------------| ---------------- |               
  | 0     | 4                     | 4                | # sharp right 
  | 1     | 2                     | 0                | # no turn     
- | 3     | 1                     | 5                | # u-turn      
- | 4     | 3                     | 8                | # slight left 
- | 5     | 3                     | 2                | # slight right
- | 0     | 0                     | 4                | # sharp right 
+ | 2     | 1                     | 5                | # u-turn      
+ | 3     | 3                     | 8                | # slight left 
+ | 4     | 3                     | 2                | # slight right
+ | 5     | 0                     | 4                | # sharp right 
  | 6     | 2                     | 0                | # no turn     
  | 7     | 4                     | 6                | # sharp left  
- | 2     | 0                     | 5                | # u-turn      
- | 8     | 3                     | 3                | # right       
- | 9     | 3                     | 8                | # slight left 
+ | 8     | 0                     | 5                | # u-turn      
+ | 9     | 3                     | 3                | # right       
+ | 10     | 3                     | 8                | # slight left 
 ```
 
 The turn instructions are enums defined in TurnInstruction.h.
