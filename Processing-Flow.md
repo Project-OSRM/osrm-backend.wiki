@@ -493,6 +493,43 @@ JSONDescriptor::Run() pass data on to DescriptionFactory, then call DescriptionF
 
 JSONDescriptor then calls DescriptionFactory::BuildRouteSummary() to compute total length and distance.
 
-JSONDescriptor manually formats the results as JSON by concatenating strings.
+JSONDescriptor manually formats the results as JSON by concatenating strings:
 
-ViaRoutePlugin formats the HTTP reply, which includes the JSON as well as http headers.
+```json
+{
+    "version": 0.3,
+    "status": 0,
+    "status_message": "Found route between points",
+    "route_geometry": "_ibEyybEfJ?sDrD?rD?pD",
+    "route_instructions": [
+        ["10", "de", 200, 0, 20, "200m", "S", 180],
+        ["4", "ce", 141, 1, 14, "141m", "NW", 315],
+        ["8", "abc", 199, 2, 10, "199m", "W", 270],
+        ["15", "", 0, 4, 0, "", "N", 0.0]
+    ],
+    "route_summary": {
+        "total_distance": 541,
+        "total_time": 55,
+        "start_point": "cd",
+        "end_point": "abc"
+    },
+    "alternative_geometries": [],
+    "alternative_instructions": [],
+    "alternative_summaries": [],
+    "route_name": ["de", "abc"],
+    "alternative_names": [
+        ["", ""]
+    ],
+    "via_points": [
+        [1.00000, 1.00269],
+        [0.99910, 1.00000]
+    ],
+    "hint_data": {
+        "checksum": 392941890,
+        "locations": ["AAAAAAIAAACOAAAA____fwAAAAAAAPA_oIYBAK2HAQA", "AwAAAAEAAAAAAAAAYwAAAAAAAAAAAAAARoYBAKCGAQD"]
+    },
+    "transactionId": "OSRM Routing Engine JSON Descriptor (v0.3)"
+}
+```
+
+ViaRoutePlugin formats the HTTP reply, which includes the JSON as well as http headers
