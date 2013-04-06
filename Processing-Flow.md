@@ -457,6 +457,12 @@ Connection, RequestHandler and various Plugin subclass objects are involved in h
 ### Parse incoming request
 The typical routing request is handled in ViaRoutePlugin::HandleRequest().
 
+Assume a route is requested from node d to node a. The following request is send:
+
+```
+/viaroute?loc=1.0,1.0026972038088113&loc=0.9991009320637295,1.0&instructions=true&output=json
+```
+
 A RawRouteData object is created, which will store both incoming parameters and computed output path.
 
 Incoming locations points are extracted from the request and stored in rawRoute.rawViaNodeCoordinates.
@@ -466,10 +472,20 @@ SearchEngine::FindPhantomNodeForCoordinate() is then used to construct a phantom
 ### Compute Path
 If an altarnative path was requested, SearchEngine::alternativePaths() is now called, otherwise, SearchEngine::shortestPath() is called. The actual routing is defined as an "()" operator. The routing algorithm uses a few inherited methods in BasicRoutingInterface, including RoutingStep().
 
-After running the contraction hierachy search algorithm, the computed route is available in a packed format consisting of a vector of NodeID's. BasicRoutingInterface::UnpackPath() is called to convert this to to a vector of _PathData. This includes fetching data for each edge of the route, including the street name, turn instruction, etc.
+After running the contraction hierachy search algorithm, the computed route is available in a packed format consisting of a vector of NodeID's.
+
+BasicRoutingInterface::UnpackPath() is called to convert this to to a vector of _PathData. This includes fetching data for each edge of the route, including the street name, turn instruction, etc:
+
+```
+ | edge id | name id | instruction     |        
+ | 5       | 4       | 4 (sharp right) | # cd-de
+ | 0       | 3       | 4 (sharp right) | # ce-ec
+ | 10      | 1       | 8 (slight left) | # ec-cb
+ | 6       | 1       | 0 (no turn)     | # cb-ba
+```
 
 ### Format reply
-The final step is to construct a http reply. Depdning on the requested format, either a JSONDescriptor or GPXDescriptor is created.
+The final step is to construct a http reply. Depending on the requested format, either a JSONDescriptor or GPXDescriptor is created.
 
 JSONDescriptor contains two DescriptionFactories: descriptionFactory and alternateDescriptionFactory.
 
