@@ -378,7 +378,7 @@ A list of EdgeBasedEdges is build, representing all the possible moves in the ne
  | 10    | 8      | 6      | 10   | true    | false     | # ec-cb
 ```
 
-Note that the source and target fields references data.edgeBasedNodeID in the edge list created earlier, and not the index.
+Note that the source and target fields references data.edgeBasedNodeID in the edge list created earlier, and not the index. When later unpacking a computed path, the ids returned match the ids in this table. 
 
 (It's unknown why forward and backwards settings are needed here. They're always set to the same values.)
 
