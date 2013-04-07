@@ -387,8 +387,7 @@ Note that the source and target fields references data.edgeBasedNodeID in the ed
 A vector of NodeInfos are written to to an .nodes file.
 
 ### Build Grid
-WritableGrid::ConstructGrid() creates a datastructure that enables fast lookup of nearest node from a location.
-The result is written to a .ramIndex and a .fileIndex file.
+WritableGrid::ConstructGrid() creates a datastructure that enables fast lookup of nearest node from a location. (a type of Location Sensitive Hashing?) The result is written to a .ramIndex and a .fileIndex. The .ramIndex file has a fixed size of 8MB.
 
 ### Contract Edges
 First the Contractor constructor converts each edges to two _ContractorEdge objects, one forward, and one backward. It's then sorted according to srouce and target:
