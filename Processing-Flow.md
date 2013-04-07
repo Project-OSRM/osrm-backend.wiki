@@ -441,14 +441,38 @@ The QueryObjectsStorage constructor then creates a NodeInformationHelpDesk objec
 
 The NodeInformationHelpDesk constructor in turn creates a ReadOnlyGrid, which is a subclass of NNGrid.
 
-NodeInformationHelpDesk::initNNGrid() now reads the .nodes and .edges files, and stores them in std::vector member variables.
+NodeInformationHelpDesk::initNNGrid() first read node locations from the .nodes file into a list of _Coordinates:
+
+```
+ | index | lat    | lon    |
+ | ----- | ---    | ---    |
+ | 0     | 100000 | 100269 | # d
+ | 1     | 99910  | 100000 | # a
+ | 2     | 99910  | 100089 | # b
+ | 3     | 99910  | 100179 | # c
+ | 4     | 99820  | 100269 | # e
+ | 5     | 99820  | 100269 | # it seems the last node is duplicated?
+```
+
+The.edges files is now read, and the via node, name id and turn instruction stored in three separate lists (here shown in one table):
+
+```
+ | index | via node | name id | turn |
+ | ----- | -------- | ------- | ---- |
+ | 0     | 4        | 3       | 4    | # e, sharp right
+ | 1     | 2        | 1       | 0    | # b, no turn
+ | 2     | 1        | 1       | 5    | # a, u-turn
+ | 3     | 3        | 2       | 8    | # c, slight left
+ | 4     | 3        | 3       | 2    | # c, slight right
+ | 5     | 0        | 4       | 4    | # d, sharp right
+```
 
 NNGrid::OpenIndexFiles() then reads the ram file into RAM.
 
 Finally the .names file is read.
 
 ### Starting the server
-Various "plugins" are now registered, althought they just internal code. The ViaRoutePlugin constructor creates a SearchEngine, which in turns creates a AlternativeRouting and a ShortestPathRouting (both of which are subclasses of BasicRoutingInterface).
+Various "plugins" are now registered, however they're just internal code. Each plugin object listens to a sepcific http path. The ViaRoutePlugin constructor creates a SearchEngine, which in turns creates a AlternativeRouting and a ShortestPathRouting (both of which are subclasses of BasicRoutingInterface).
 
 Server::Run() is then called, which will keep running and handle request until the process is stopped.
 
