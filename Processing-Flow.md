@@ -1,5 +1,10 @@
 A description of the OSRM processing flow, from importing raw OSM data, to computing routes and serving requests.
 
+The description was created based on the following revision:
+
+commit f557e1efb4db5009b71e20e203a99ec52e61b85d
+Date:   Sat Apr 6 17:49:37 2013 +0200
+
 # Extraction
 The osrm-extract binary parses the raw OSM data, and stores it in an intermediate format.
 
