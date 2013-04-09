@@ -516,20 +516,24 @@ Incoming locations points are extracted from the request and stored in rawRoute.
 
 If via points are included in the request, the list contains more than 2 locations.
 
-A a "phantom node" is now generated for each of the locations in rawRoute.rawViaNodeCoordinates. A phantom node is simply a point on a segment where the route starts or ends. 
+Because a route might start or anywhere on the map, a a "phantom node" is now generated for each of the locations in rawRoute.rawViaNodeCoordinates. A phantom node is a point on the closest edge based node, where the route starts or ends. 
 
 SearchEngine::FindPhantomNodeForCoordinate() is called, which passed on the call to NNGrid::FindPhantomNodeForCoordinate().
+
+To find the closest edge based node (a segment), GetFileIndexForLatLon() is used to find a file bucket, and GetContentsOfFileBucketEnumerated() is then used to load all the edges in the bucket. ComputeDistance() is then used to find which of the edges in the bucket is closest to the location. Edge based nodes belonging to tiny components are ignored.
 
 Each phantom node returned is pushed to rawRoute.segmentEndCoordinates:
 
 ```
- | index | edgeBasedNode | name id | lat    | lon    |      
- | ----- | ------------- | ------- | ------ | ------ |      
- | 0     | 0             | 2       | 100000 | 100269 | # cd 
- | 1     | 3             | 1       | 99910  | 100000 | # abc
+ | index | edgeBasedNode | name id | lat    | lon    | ratio |      
+ | ----- | ------------- | ------- | ------ | ------ | ----- |      
+ | 0     | 0             | 2       | 100000 | 100269 | 1.0   | # end of cd 
+ | 1     | 3             | 1       | 99910  | 100000 | 0.0   | # start of ab
 ```
 
-In our example, the start and end point are right on top of an OSM node. In this case the phantom node is not really needed. Also, since many edges might touch the node, which edge is selected is somewhat random, depending on the ordering of edges.
+Ratio indicates where on the segment the route starts; 0 is at the beginning, 1 at the end.
+
+In our example, the start and end point are right on top of an OSM node (and the ratio is therefore 0 or 1). Since many edges might touch a node, which edge is selected is somewhat random, and depends on the ordering of edges.
 
 ### Compute Path
 If an altarnative path was requested, SearchEngine::alternativePaths() is now called, otherwise, SearchEngine::shortestPath() is called. The actual routing is defined as an "()" operator. The routing algorithm uses a few inherited methods in BasicRoutingInterface, including RoutingStep().
