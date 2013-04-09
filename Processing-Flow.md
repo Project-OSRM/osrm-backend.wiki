@@ -535,6 +535,16 @@ Ratio indicates where on the segment the route starts; 0 is at the beginning, 1 
 
 In our example, the start and end point are right on top of an OSM node (and the ratio is therefore 0 or 1). Since many edges might touch a node, which edge is selected is somewhat random, and depends on the ordering of edges.
 
+Phantom nodes are now copied to a list of phantom pairs, one for each leg of the trip (section between start/via/end points:
+
+```
+ | index | start edge | target edge | .. | 
+ | ----- | ---------- | ----------- | -- |
+ | 0     | 0          | 3           |    |
+```
+
+Each item contains two phantom nodes, but now all he data is shown in the table above. In the example, the first (and only) item simply contains the two phantom nodes found above.
+
 ### Compute Path
 If an altarnative path was requested, SearchEngine::alternativePaths() is now called, otherwise, SearchEngine::shortestPath() is called. The actual routing is defined as an "()" operator. The routing algorithm uses a few inherited methods in BasicRoutingInterface, including RoutingStep().
 
