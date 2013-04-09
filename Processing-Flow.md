@@ -461,15 +461,17 @@ NodeInformationHelpDesk::initNNGrid() first read node locations from the .nodes 
 The.edges files is now read, and the via node, name id and turn instruction stored in three separate lists (here shown in one table):
 
 ```
- | index | via node | name id | turn |
- | ----- | -------- | ------- | ---- |
- | 0     | 4        | 3       | 4    | # e, sharp right
- | 1     | 2        | 1       | 0    | # b, no turn
- | 2     | 1        | 1       | 5    | # a, u-turn
- | 3     | 3        | 2       | 8    | # c, slight left
- | 4     | 3        | 3       | 2    | # c, slight right
- | 5     | 0        | 4       | 4    | # d, sharp right
+ | index | via node id | name id | turn |
+ | ----- | ----------- | ------- | ---- |
+ | 0     | 4          | 3       | 4    | # e, sharp right
+ | 1     | 2          | 1       | 0    | # b, no turn
+ | 2     | 1          | 1       | 5    | # a, u-turn
+ | 3     | 3          | 2       | 8    | # c, slight left
+ | 4     | 3          | 3       | 2    | # c, slight right
+ | 5     | 0          | 4       | 4    | # d, sharp right
 ```
+
+The via node id is the original id of the OSM node that the turn happens at.
 
 NNGrid::OpenIndexFiles() then reads the ram file into RAM.
 
