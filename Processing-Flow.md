@@ -522,7 +522,9 @@ Because a route might start or anywhere on the map, a a "phantom node" is now ge
 
 SearchEngine::FindPhantomNodeForCoordinate() is called, which passed on the call to NNGrid::FindPhantomNodeForCoordinate().
 
-To find the closest edge based node (a segment), GetFileIndexForLatLon() is used to find a file bucket, and GetContentsOfFileBucketEnumerated() is then used to load all the edges in the bucket. ComputeDistance() is then used to find which of the edges in the bucket is closest to the location. Edge based nodes belonging to tiny components are ignored.
+To find the closest edge based node (a segment), GetFileIndexForLatLon() is used to find a file bucket, and GetContentsOfFileBucketEnumerated() is then used to load all the edges in the bucket. ComputeDistance() is then used to find which of the edges in the bucket is closest to the location. If two bidirectional edges are on top of each other, two one with the lowest index is selected. This makes it easy to later look at the opposite edge.
+
+Edge based nodes belonging to tiny components are ignored.
 
 Each phantom node returned is pushed to rawRoute.segmentEndCoordinates:
 
