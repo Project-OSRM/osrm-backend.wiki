@@ -569,7 +569,31 @@ The final step is to construct a http reply. Depending on the requested format, 
 
 JSONDescriptor contains two DescriptionFactories: descriptionFactory and alternateDescriptionFactory.
 
-JSONDescriptor::Run() pass data on to DescriptionFactory, then call DescriptionFactory::Run() which filters the instructions steps.
+JSONDescriptor::Run() adds segments to the DescriptionFactory, using SearchEngine::GetCoordinatesForNodeID() to get coordinates for the start of each edge based node. First the start phantom is inserted, then the edges of the computed route, and then the end phantom node:
+
+```
+ | index | lat    | lon    | name id | duration | bearing | turn | necessary |
+ | ----- | ------ | ------ | ------- | -------- | ------- | ---- | --------- |
+ | 0     | 100000 | 100269 | 4       | 0        | 0       | 10   | true      | # d on de
+ | 1     | 99820  | 100269 | 3       | 0        | 0       | 4    | true      | # e on ce
+ | 2     | 99910  | 100179 | 1       | 0        | 0       | 8    | true      | # c on abc
+ | 3     | 99910  | 100089 | 1       | 0        | 0       | 0    | false     | # b on abc
+ | 4     | 99910  | 100000 | 1       | 0        | 0       | 0    | true      | # a on abc
+```
+
+JSONDescriptor::Run() then call DescriptionFactory::Run() which does some post-processing and filtering of the instructions list. First durations at calculated, then very short segments are filtered out, and then bearings are calculated, and we arrive at:
+
+```
+ | index | lat        | lon         | name id | duration | bearing | turn | necessary |
+ | ----- | ---------- | ----------- | ------- | -------- | ------- | ---- | --------- |
+ | 0     | 100000     | 100269      | 4       | 200.207  | 180     | 10   | true      | # d on de
+ | 1     | 99820      | 100269      | 3       | 141.557  | 315.004 | 4    | true      | # e on ce
+ | 2     | 99910      | 100179      | 1       | 199.065  | 270     | 8    | true      | # c on abc
+ | 3     | 99910      | 100089      | 1       | 100.088  | 270     | 0    | true      | # b on abc
+ | 4     | 99910      | 100000      | 1       | 98.9764  | 0       | 0    | true      | # a on abc
+```
+The series of of locations represent a polyline, covering all the nodes we pass on the computed route. A Douglas-Peucker algorithm is run to build a generalized (simplified) geometry, taking the zoom level into account.
+
 
 JSONDescriptor then calls DescriptionFactory::BuildRouteSummary() to compute total length and distance.
 
