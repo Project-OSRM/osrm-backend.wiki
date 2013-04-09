@@ -569,16 +569,16 @@ The final step is to construct a http reply. Depending on the requested format, 
 
 JSONDescriptor contains two DescriptionFactories: descriptionFactory and alternateDescriptionFactory.
 
-JSONDescriptor::Run() adds segments to the DescriptionFactory, using SearchEngine::GetCoordinatesForNodeID() to get coordinates for the start of each edge based node. First the start phantom is inserted, then the edges of the computed route, and then the end phantom node:
+JSONDescriptor::Run() adds segments to the DescriptionFactory, using SearchEngine::GetCoordinatesForNodeID() to get coordinates for the start of each edge based node. First the start phantom is inserted, then the edges of the computed route, and then the end phantom node. The 1st item is deleted if the 2nd has the same coordinate, which is the case in our example. For this reason, the start phantom is not present in our example:
 
 ```
  | index | lat    | lon    | name id | duration | bearing | turn | necessary |
  | ----- | ------ | ------ | ------- | -------- | ------- | ---- | --------- |
- | 0     | 100000 | 100269 | 4       | 0        | 0       | 10   | true      | # d on de
- | 1     | 99820  | 100269 | 3       | 0        | 0       | 4    | true      | # e on ce
- | 2     | 99910  | 100179 | 1       | 0        | 0       | 8    | true      | # c on abc
- | 3     | 99910  | 100089 | 1       | 0        | 0       | 0    | false     | # b on abc
- | 4     | 99910  | 100000 | 1       | 0        | 0       | 0    | true      | # a on abc
+ | 0     | 100000 | 100269 | 4       | 0        | 0       | 10   | true      | # d on de (from route)
+ | 1     | 99820  | 100269 | 3       | 0        | 0       | 4    | true      | # e on ce (from route)
+ | 2     | 99910  | 100179 | 1       | 0        | 0       | 8    | true      | # c on abc (from route)
+ | 3     | 99910  | 100089 | 1       | 0        | 0       | 0    | false     | # b on abc (from route)
+ | 4     | 99910  | 100000 | 1       | 0        | 0       | 0    | true      | # a on abc (from phantom node)
 ```
 
 JSONDescriptor::Run() then call DescriptionFactory::Run() which does some post-processing and filtering of the instructions list. First durations at calculated, then very short segments are filtered out, and then bearings are calculated, and we arrive at:
