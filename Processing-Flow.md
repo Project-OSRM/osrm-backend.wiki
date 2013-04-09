@@ -495,7 +495,16 @@ Assume a route is requested from node d to node a. The following request is send
 
 A RawRouteData object is created, which will store both incoming parameters and computed output path.
 
-Incoming locations points are extracted from the request and stored in rawRoute.rawViaNodeCoordinates.
+Incoming locations points are extracted from the request and stored in rawRoute.rawViaNodeCoordinates:
+
+```
+ | index | lat    | lon    |
+ | ----- | ------ | ------ |
+ | 0     | 100000 | 100269 | # from
+ | 1     | 99910  | 100000 | # to
+```
+
+If via points are included in the request, the list contains more than 2 locations.
 
 SearchEngine::FindPhantomNodeForCoordinate() is then used to construct a phantom node for each of the locations in rawRoute.rawViaNodeCoordinates. The call is passed on to NNGrid::FindPhantomNodeForCoordinate(). Each phantom node returned is pushed to rawRoute.segmentEndCoordinates.
 
