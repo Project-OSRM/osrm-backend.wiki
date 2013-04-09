@@ -188,7 +188,17 @@ ExtractionContainers::PrepareData() now does various internal sorting and prepro
  | 5     | 4             |  5             | 1         |     | # ce     
 ```
 
-* Write strings to a .names file.
+* Write strings to a .names file:
+
+```
+ | index | str |
+ | ----- | --- |
+ | 0     |     | # first item is always an empty string
+ | 1     | abc |
+ | 2     | cd  |
+ | 3     | ce  |
+ | 4     | de  |
+```
 
 ### Cleaning up
 The temporary STXXL disk vector files are deleted.
@@ -360,7 +370,7 @@ A list of OriginalEdgeData is written to an .edges file (in blocks of 10000 edge
  | 7     | 4                     | 6                | # sharp left  
  | 8     | 0                     | 5                | # u-turn      
  | 9     | 3                     | 3                | # right       
- | 10     | 3                     | 8                | # slight left 
+ | 10    | 3                     | 8                | # slight left 
 ```
 
 The turn instructions are enums defined in TurnInstruction.h.
@@ -463,12 +473,12 @@ The.edges files is now read, and the via node, name id and turn instruction stor
 ```
  | index | via node id | name id | turn |
  | ----- | ----------- | ------- | ---- |
- | 0     | 4          | 3       | 4    | # e, sharp right
- | 1     | 2          | 1       | 0    | # b, no turn
- | 2     | 1          | 1       | 5    | # a, u-turn
- | 3     | 3          | 2       | 8    | # c, slight left
- | 4     | 3          | 3       | 2    | # c, slight right
- | 5     | 0          | 4       | 4    | # d, sharp right
+ | 0     | 4           | 3       | 4    | # e, sharp right
+ | 1     | 2           | 1       | 0    | # b, no turn
+ | 2     | 1           | 1       | 5    | # a, u-turn
+ | 3     | 3           | 2       | 8    | # c, slight left
+ | 4     | 3           | 3       | 2    | # c, slight right
+ | 5     | 0           | 4       | 4    | # d, sharp right
 ```
 
 The via node id is the original id of the OSM node that the turn happens at.
@@ -506,7 +516,20 @@ Incoming locations points are extracted from the request and stored in rawRoute.
 
 If via points are included in the request, the list contains more than 2 locations.
 
-SearchEngine::FindPhantomNodeForCoordinate() is then used to construct a phantom node for each of the locations in rawRoute.rawViaNodeCoordinates. The call is passed on to NNGrid::FindPhantomNodeForCoordinate(). Each phantom node returned is pushed to rawRoute.segmentEndCoordinates.
+A a "phantom node" is now generated for each of the locations in rawRoute.rawViaNodeCoordinates. A phantom node is simply a point on a segment where the route starts or ends. 
+
+SearchEngine::FindPhantomNodeForCoordinate() is called, which passed on the call to NNGrid::FindPhantomNodeForCoordinate().
+
+Each phantom node returned is pushed to rawRoute.segmentEndCoordinates:
+
+```
+ | index | edgeBasedNode | name id | lat    | lon    |      
+ | ----- | ------------- | ------- | ------ | ------ |      
+ | 0     | 0             | 2       | 100000 | 100269 | # cd 
+ | 1     | 3             | 1       | 99910  | 100000 | # abc
+```
+
+In our example, the start and end point are right on top of an OSM node. In this case the phantom node is not really needed. Also, since many edges might touch the node, which edge is selected is somewhat random, depending on the ordering of edges.
 
 ### Compute Path
 If an altarnative path was requested, SearchEngine::alternativePaths() is now called, otherwise, SearchEngine::shortestPath() is called. The actual routing is defined as an "()" operator. The routing algorithm uses a few inherited methods in BasicRoutingInterface, including RoutingStep().
