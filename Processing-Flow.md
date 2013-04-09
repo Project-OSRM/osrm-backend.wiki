@@ -516,6 +516,8 @@ Incoming locations points are extracted from the request and stored in rawRoute.
 
 If via points are included in the request, the list contains more than 2 locations.
 
+### Create Phantom Nodes
+
 Because a route might start or anywhere on the map, a a "phantom node" is now generated for each of the locations in rawRoute.rawViaNodeCoordinates. A phantom node is a point on the closest edge based node, where the route starts or ends. 
 
 SearchEngine::FindPhantomNodeForCoordinate() is called, which passed on the call to NNGrid::FindPhantomNodeForCoordinate().
