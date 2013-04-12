@@ -227,15 +227,15 @@ The above reply has a section _hint_data_. This gives (encoded) information abou
 ### Additional parameters
 A number of additional parameters can be appended to the query:
 
-* &z={0,...,18} specifies the zoom level and compresses the route geometry accordingly. Low zoom levels will also cause OSRM to ignore small isolated islands when picking the start/end location.
+* `&z={0,...,18}` specifies the zoom level and compresses the route geometry accordingly. Low zoom levels will also cause OSRM to ignore small isolated islands when picking the start/end location.
 
-* &output={json, gpx} format the output as JSON or GPX. [Default: JSON]
+* `&output={json, gpx}` format the output as JSON or GPX. [Default: JSON]
 
-* &jsonp=_function_
+* `&jsonp=_function_`
 
-* &instructions={true, false} Return route instructions for each route  [Default: false]
+* `&instructions={true, false}` Return route instructions for each route  [Default: false]
 
-* &alt={true, false} Return an alternative route [Default: true]
+* `&alt={true, false}` Return an alternative route [Default: true]
 
 # API Usage Policy
 
