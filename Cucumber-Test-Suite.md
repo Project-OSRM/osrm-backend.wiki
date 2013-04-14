@@ -74,7 +74,7 @@ The 'node' column identifies the node, while additional columns are added as tag
 In addition to the nodes specified with a-z, you can add locations specified with numbers 0-9. Locations can be used as start/end/via points when requesting routes, but are not included in the OSM file, meaning you add/move them without affecting the OSM input data.
 
 For example, this map results in the same OSM input as the example above, but you can test a route from 1 to 2. 
-```
+```gherkin
 	Given the node map
 	 | a |   | c |
 	 | 1 | b | 2 |
