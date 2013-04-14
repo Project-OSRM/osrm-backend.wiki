@@ -56,8 +56,8 @@ Scenario: Zig Zag
 	 | c    | a  | bc,ab |
 ```
 
-### Specifying nodes
-Under 'Given the node map', the node map is constructed using the pipe character '|' to space nodes. The node map can have any size you want, but must be rectangular. Each node must be specified by a letter a-z or a number 0-9. By convention, ways can only be constructed between nodes specified with letters, while nodes with numbers can only be used as start/end points in the route tests. Only one node can exists at each location, and a node can only be present once on the map.
+### Nodes
+Under 'Given the node map', the node map is constructed using the pipe character '|' to space nodes. The node map can have any size you want, but must be rectangular. Each node must be specified by a letter a-z. Only one node can exists at each location, and a node can only be present once on the map.
 
 You can add OSM tags to nodes by adding using a 'And the nodes' table:
 
@@ -69,6 +69,16 @@ You can add OSM tags to nodes by adding using a 'And the nodes' table:
 ```
 
 The 'node' column identifies the node, while additional columns are added as tags to the corresponding node.
+
+### Locations
+In addition to the nodes specified with a-z, you can add locations specified with numbers 0-9. Locations can be used as start/end/via points when requesting routes, but are not included in the OSM file, meaning you add/move them without affecting the OSM input data.
+
+For example, this map results in the same OSM input as the example above, but you can test a route from 1 to 2. 
+```
+	Given the node map
+	 | a |   | c |
+	 | 1 | b | 2 |
+```
 
 ### Specifying ways
 Under 'And the ways', you create ways by stringing together nodes in the node map. For example, 'ab' is a way starting at a and ending at b, while 'abc' is a way starting at a, passing b, and ending at c. A ways can have two or more nodes. All nodes of the way must exist in the node map.
