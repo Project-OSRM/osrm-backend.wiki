@@ -56,6 +56,14 @@ I added the lines right before this line:
 
         env.Append(CPPPATH = ['/usr/include', '/usr/include/include', '/usr/include/libxml2/'])
 
+In order to run the binaries I specify the LD_LIBRARY_PATH.
+Example:
+
+        LD_LIBRARY_PATH=/home/miguel/boost/boost-1.53/lib/ ./osrm-extract  ~/data/osm/germany.osm 
+
+
+
+
 ### Debian Wheezy
 There have been reports that compilation has worked on debian "Wheezy". 
 
