@@ -39,6 +39,22 @@ stxxl-devel is not available in the repositories for these distributions a the t
 
 OSRM cannot be compiled on RHEL 5 / CentOS 5 without manually compiling a recent version of libboost.
 
+### Debian Squeeze
+
+Debian Squeeze ships with boost 1.42 but 1.44+ is required by OSRM.
+
+I just managed to build OSRM successfully on Debian Squeeze compiling boost-1.53 myself first.
+
+Use g++-4.3 (g++-4.4 caused some problems with luabindings as reported here https://svn.boost.org/trac/boost/ticket/6631)
+
+I added this two lines to my SConstruct file. You will have to adapt this to your boost location.
+
+        env.Append(CPPPATH = ['/home/miguel/boost/boost-1.53/include/'])
+        env.Append(LIBPATH = ['/home/miguel/boost/boost-1.53/lib/'])
+
+I added the lines right before this line:
+
+        env.Append(CPPPATH = ['/usr/include', '/usr/include/include', '/usr/include/libxml2/'])
 
 ### Debian Wheezy
 There have been reports that compilation has worked on debian "Wheezy". 
@@ -49,23 +65,6 @@ To compile on Debian you will probably need to install the following dependencie
     libxml2-dev libsparsehash-dev  libbz2-dev zlib1g-dev libzip-dev libboost-filesystem-dev \
     libboost-thread-dev libboost-system-dev libboost-regex-dev libgomp1 libpng-dev \
     libprotoc7 libprotobuf-dev protobuf-compiler liblua5.1-0-dev libluabind-dev pkg-config libosmpbf-dev
-
-### Debian Squeeze
-
-Debian Squeeze ships with boost 1.42 but 1.44+ is required by OSRM.
-
-I just managed to build OSRM successfully on Debian Squeeze building boost-1.53 myself first.
-
-Use g++-4.3 (g++-4.4 caused some problems with luabindings as reported here https://svn.boost.org/trac/boost/ticket/6631)
-
-I added this two lines to my SConstruct file. You will have to adapt this to your boost location.
-
-        env.Append(CPPPATH = ['/home/miguel/boost/boost-1.53/include/'])
-        env.Append(LIBPATH = ['/home/miguel/boost/boost-1.53/lib/'])
-
-I added this right before the:
-
-        env.Append(CPPPATH = ['/usr/include', '/usr/include/include', '/usr/include/libxml2/'])
 
 ### Ubuntu 11.10
     sudo apt-get install build-essential git scons libprotoc-dev libprotobuf7 \
