@@ -9,6 +9,20 @@ See also: http://developers.cloudmade.com/wiki/navengine/JSON_format
 
 ## status
 
+*  0 - SUCCESSFUL
+*  1 - UNKNOWN_SERVER_ERROR
+*  2 - INVALID_PARAMETER
+*  3 - PARAMETER_OUT_OF_RANGE
+*  4 - REQUIRED_PARAMETER_MISSING
+*  5 - SERVICE_UNAVAILABLE
+* 202 - ROUTE_IS_BLOCKED
+* 205 - DB_CORRUPTED
+* 206 - DB_IS_NOT_OPEN
+* 207 - NO_ROUTE
+* 208 - INVALID_START_POINT
+* 209 - INVALID_END_POINT
+* 210 - START_AND_END_POINTS_ARE_EQUAL
+
 ## status_message
 
 ## route_geometry
