@@ -442,7 +442,7 @@ GetEdges::GetEdges() is then called to get a list of the contracted edges, which
 
 
 # Route Server
-osrm-routed is the routing server that handles HTTP reuqest, and returns computed paths. It reads the prepared data produced by osrm-prepare.
+osrm-routed is the routing server that handles HTTP request, and returns computed paths. It reads the prepared data produced by osrm-prepare.
 
 * Settings: server.ini file.
 * Input: OSRM server data (.hgsr, .edges, .nodes, .ramIndex, .ramFiles files), incoming HTTP requests.
