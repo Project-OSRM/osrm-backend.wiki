@@ -1,4 +1,4 @@
-Below is a table that lists working platforms for OSRM:
+Below is a table that lists working platforms for OSRM using cmake as build tool:
 
 | OS           | Compiler    | Boost   | Result        | Note  |
 |:-------------|------------:|:-------:|:-------------:|------:|
