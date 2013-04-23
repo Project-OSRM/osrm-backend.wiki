@@ -4,7 +4,9 @@ Fetch the source code form GitHub repository
 
 `git clone https://github.com/DennisOSRM/Project-OSRM.git`
 
-Compilation of the source is usually done through scons. The source comes with a SConstruct that takes care of dependency checking. The SConstruct accepts several optional parameters. 
+### Master branch
+
+Compilation of the master branch source is usually done through scons. The source comes with a SConstruct that takes care of dependency checking. The SConstruct accepts several optional parameters. 
 
 * `--stxxl=/path/to/root_of_stxxl` sets the root directory of stxxl when it resides in a non-default path.
 * `--cxx=/path/to/compiler/g++` sets the C++ compiler. GCC and LLVM/Clang work, but Clang has no OpenMP support.
@@ -17,6 +19,16 @@ To launch compilation process just do
 `$ scons`
 
 If you need to clean your build directory (such as when switching branches etc and want to be sure that all is clean), use `$ scons -c`.
+
+### Develop branch
+Compilation of the develop branch source is done through cmake. The following commands will build OSRM:
+
+`mkdir -p build;
+cd build;
+cmake ..;
+make`
+
+If you have multiple cores available to build you can also pass '-j x' to the make command where x is the number of cores to use.
 
 On Ubuntu or Mac with dependencies installed, there is no need to set any parameters.
 
