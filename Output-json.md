@@ -3,7 +3,7 @@ Describe output in json format
 # Viaroute Plugin
 
 Described in [Descriptors/JSONDescriptor.h](https://github.com/DennisOSRM/Project-OSRM/blob/master/Descriptors/JSONDescriptor.h).
-See also: http://developers.cloudmade.com/wiki/navengine/JSON_format
+See also: ~~http://developers.cloudmade.com/wiki/navengine/JSON_format~~ / http://developers.cloudmade.com/projects/routing-http-api/examples/js-response and http://developers.cloudmade.com/wiki/routing-http-api/Response_structure
 
 ## version
 
