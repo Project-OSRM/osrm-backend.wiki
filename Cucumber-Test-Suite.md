@@ -103,7 +103,19 @@ An OSM file is constructed based on the given nodes, ways and relations, and the
 	 | a    | c  | ab,bc |
 	 | c    | a  | bc,ab |
 ```
-Note that you cannot specify nodes to be visited, only the ways to be follow. This is because OSRM does not return nodes in query results, only ways.
+
+An alternative syntax uses a single 'waypoints' column to specify the nodes you want to follow:
+
+```gherkin
+	When I route I should get
+	 | waypoints | route |
+	 | a,c       | ab,bc | # from a, to b
+	 | a,b,c     | ab,bc | # from a, via b, to c
+```
+
+If you specify more than two waypoints, via points are used.
+
+Note that you cannot specify the nodes you expect the computed route to follow, only the ways. This is because OSRM does not return nodes in query results, only ways.
 For each row, osrm-routed is queried on port 5000, and the result parsed and compared to the expected route.
 
 ### Testing Distance and Travel Time
