@@ -108,7 +108,7 @@ In header files, adding a 'using namespace XXX' directive pollutes the namespace
 
 ## Integer types
 
-Of the built-in C++ integer types, the only one used is int. If a program needs a variable of a different size, use a precise-width integer type from <boost/integer.hpp>, such as int16_t. If your variable represents a value that could ever be greater than or equal to 2^31 (2GiB), use a 64-bit type such as int64_t.
+Of the built-in C++ integer types, the only one used is int, i.e. 32 bits wide. If you need a variable of a different size, use a precise-width integer type from `<boost/integer.hpp>` to ensure maximum compatibility across different platforms and compilers, such as int16_t. If your variable represents a value that could ever be greater than or equal to 2^31 (2GiB), use a 64-bit type such as int64_t.
 
 ***
 Note: This is partially copied from the page of [LLVM Coding Standards](http://llvm.org/docs/CodingStandards.html). Thanks, LLVM!
