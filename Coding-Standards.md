@@ -6,7 +6,7 @@ There are some conventions that are not uniformly followed in the code base (e.g
 
 The ultimate goal of these guidelines is the increase readability and maintainability of our common source base.
 
-# Source Code Formatting
+# C++ Source Code Formatting
 
 Comments are one critical part of readability and maintainability. Everyone knows they should comment their code, and so should you. When writing comments, write them as English prose, which means they should use proper capitalization, punctuation, etc. Aim to describe what the code is trying to do and why, not how it does it at a micro level. Here are a few critical things to document:
 
