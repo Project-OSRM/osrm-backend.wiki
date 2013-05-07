@@ -61,9 +61,7 @@ The Main Module Header file applies to .cpp files which implement an interface d
 Write your code to fit within 80 columns of text.
 
 ## Indentation
-In all cases, prefer spaces to tabs in source files. People have different preferred indentation levels, and different styles of indentation that they like; this is fine. What isn’t fine is that different editors/viewers expand tabs out to different tab stops. This can cause your code to look completely unreadable, and it is not worth dealing with.
-
-As always, follow the Golden Rule above: follow the style of existing code if you are modifying and extending it. If you like four spaces of indentation, DO NOT do that in the middle of a chunk of code with two spaces of indentation. Also, do not reindent a whole source file: it makes for incredible diffs that are absolutely worthless.
+In all cases, indent by four spaces.
 
 # Compiler Issues
 
