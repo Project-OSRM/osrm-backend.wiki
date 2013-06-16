@@ -33,6 +33,8 @@ If you have multiple cores available to build you can also pass '-j x' to the ma
 On Ubuntu or Mac with dependencies installed, there is no need to set any parameters.
 
 ### Red Hat Enterprise Linux, Fedora, or CentOS
+--> See [this](https://github.com/DennisOSRM/Project-OSRM/issues/437) issue about CentOS/RHEL 6 compiler versions.
+
 If compiling on Red Hat Enterprise Linux, Fedora, or CentOS then you will need to enable the EPEL repositories in order to satisfy dependencies.
 
 To compile on Fedora 14 you will need to first install at least the following dependencies:
