@@ -11,7 +11,7 @@ cd build;
 cmake ..;
 make`
 
-This will setup cmake, and run the actual compilation. If you later want to recompile, you can just run 'make'.
+This will setup cmake, and run the actual compilation. If you later want to recompile, you can just run 'make' from the build folder.
 
 If you have multiple cores available to build you can also pass '-j x' to the make command where x is the number of cores to use.
 
