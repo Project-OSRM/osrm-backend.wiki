@@ -8,13 +8,15 @@ Instructions for compiling and running OSRM on a Amazon EC2 Micro Instance [here
 
 Exported OSM data files can be obtained from providers such as [Geofabrik](http://download.geofabrik.de/). OSM data comes in a variety of formats including XML and PBF, and contain a plethora of data. The data includes information which is irrelevant to routing, such as positions of public waste baskets. Also, the data does not conform to a hard standard and important information can be described in various ways. Thus it is necessary to extract the routing data into a normalized format. The is done by the OSRM tool named extractor. It parses the contents of the exported OSM file and writes out a file with the suffix .osrm which contains the routing data, a file with the suffix .osrm.restrictions which contains restrictions to make certain turns during navigation, and, a file with the suffix .osrm.names which contains the names of all the roads.
 
-The speed profile (profile.lua) is used during this process to determine what can be routed along, and what cannot (private roads, ...). 
+The speed profile (profile.lua) is used during this process to determine what can be routed along, and what cannot (private roads, ...). In order to get a proper **profile.lua**, make a symbolic link being inside your build directory:
 
-Imagine that you download an OSM data file with the name map.osm (an XML file with an .osm extension). You would extract this file using OSRM with the following command: 
+    ln -s ../profiles/car.lua default.lua
+
+Suppose that you download an OSM data file with the name map.osm (an XML file with an .osm extension). You would extract this file using OSRM with the following command: 
 
     ./osrm-extract map.osm
 
-Extracting an file which contains data pertaining to the entire planet will take a few hours, mostly depending on the speed of the harddisks. On a Core i7 with 8GB RAM and (slow) 5400 RPM Samsung SATA hard disks it took about 65 minutes to do so from a PBF formatted planet. Please note that your mileage may vary and the faster your disks and processory the faster it will be. SSDs are certainly an advantage here. Most of the data is kept on disk, because RAM is scarce and extracting the data of a planet file will take up dozens of gigabytes of RAM. Currently about 35 GB or so. The tool is also able to handle bzip2 compressed files as well as PBF files: `./osrm-extract map.osm.bz2` and `./osrm-extract map.osm.pbf` will work fine. PBF is the generally the better choice. Note that preprocessing the planet, i.e. the next step, is much more resource-hungry.
+Extracting a file which contains data pertaining to the entire planet will take a few hours, mostly depending on the speed of the harddisks. On a Core i7 with 8GB RAM and (slow) 5400 RPM Samsung SATA hard disks it took about 65 minutes to do so from a PBF formatted planet. Please note that your mileage may vary and the faster your disks and processory the faster it will be. SSDs are certainly an advantage here. Most of the data is kept on disk, because RAM is scarce and extracting the data of a planet file will take up dozens of gigabytes of RAM. Currently about 35 GB or so. The tool is also able to handle bzip2 compressed files as well as PBF files: `./osrm-extract map.osm.bz2` and `./osrm-extract map.osm.pbf` will work fine. PBF is the generally the better choice. Note that preprocessing the planet, i.e. the next step, is much more resource-hungry.
 
 External memory accesses are handles by the stxxl library. Although you can run the code without any special configuration you might see a warning similar to `[STXXL-ERRMSG] Warning: no config file found`. Given you have enough free disk space, you can happily ignore the warning or create a config file called .stxxl in the same directory where the extractor tool sits. The following is taken from the stxxl manual:
 
@@ -22,7 +24,7 @@ You must define the disk configuration for an STXXL program in a file named '.st
 
 Each line of the configuration file describes a disk. A disk description uses the following format: disk=full_disk_filename,capacity,access_method
 
-### Description of the parameters
+### Parameters Description
 
 *     full_disk_filename : full disk filename. In order to access disks STXXL uses file access methods. Each disk is respresented as a file. If you have a disk that is mapped in unix to the path /mnt/disk0/, then the correct value for the full_disk_filename would be /mnt/disk0/some_file_name ,
 *     capacity : maximum capacity of the disk in megabytes
