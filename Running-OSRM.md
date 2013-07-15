@@ -10,7 +10,7 @@ Exported OSM data files can be obtained from providers such as [Geofabrik](http:
 
 The speed profile (profile.lua) is used during this process to determine what can be routed along, and what cannot (private roads, ...). In order to get a proper **profile.lua**, make a symbolic link being inside your build directory:
 
-    ln -s ../profiles/car.lua default.lua
+    ln -s ../profiles/car.lua profile.lua
 
 Suppose that you download an OSM data file with the name map.osm (an XML file with an .osm extension). You would extract this file using OSRM with the following command: 
 
