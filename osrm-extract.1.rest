@@ -1,0 +1,37 @@
+OSRM-EXTRACT(1)           Open Source Routing Machine          OSRM-EXTRACT(1)
+
+
+
+NAME
+       osrm-extract - generate OSRM routing data from OSM data
+
+SYNOPSIS
+       osrm-extract data [profile.lua]
+
+DESCRIPTION
+       osrm-extract  takes  OSM  data, ether in a xml file, a bzipped xml or a
+       pbf encoded file. Along with a profile (written in lua). It  then  cre-
+       ates  three files, .osrm which contains the routing data, osrm.restric-
+       tions which contains turn restrictions, and .osrm.names which  contains
+       the names of the road.
+
+PROFILES
+       Profiles  are  written  in  lua,  and  describe how the osm data can be
+       routed across. Several profiles are available in /etc/osrm/profiles
+
+EXAMPLES
+       Using  the   data   file   planet-latest.osm.pbf,   and   the   profile
+       /etc/osrm/profiles/car.lua, you would run:
+
+             osrm-extract planet-latest.osm.pbf /etc/osrm/profiles/car.lua
+
+       This    should    then    generate:    planet-latest.osrm   planet-lat-
+       est.osrm.restrictions planet-latest.osrm.names The next step is to  run
+       the osrm-prepare tool.
+
+SEE ALSO
+       osrm(7), osrm-prepare(1), osrm-routed(1)
+
+
+
+osrm-extract                     July  4, 2013                 OSRM-EXTRACT(1)
