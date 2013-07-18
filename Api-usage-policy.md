@@ -42,6 +42,19 @@ The following IPs have been black listed for repeated violation of the usage pol
 * 62.193.53.107
 * 82.109.252.34
 * 77.186.53.244
+* 178.134.34.29
+* 82.82.166.126
+* 87.148.117.54
+* 46.214.126.41
+* 94.43.21.87
+* 93.211.85.132
+* 37.24.145.15
+* 82.82.160.6
+* 84.136.121.25
+* 217.251.133.181
+* 188.169.60.3
+* 86.106.49.124
+* 87.184.153.159
 
 # Credits
 We thank the [OSM Tile Usage Policy](http://wiki.openstreetmap.org/wiki/Tile_usage_policy) that served as a skeleton for this page.
