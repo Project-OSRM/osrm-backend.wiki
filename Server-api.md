@@ -237,8 +237,6 @@ A number of additional parameters can be appended to the query:
 
 * `&alt={true, false}` Return an alternative route [Default: true]
 
-* `&compression={true, false}` Return the Route-Geometry as uncompressed array of coordinates
-
 # API Usage Policy
 
 You are welcome to query our server for routes, if you adhere to the [API Usage Policy](API Usage Policy).
