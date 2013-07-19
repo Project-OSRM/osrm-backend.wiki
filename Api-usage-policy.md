@@ -33,6 +33,7 @@ This policy may change at any time subject to the needs and constraints of the p
 The following IPs and subnets have been black listed for repeated violation of the usage policy
 
 * 150.70.97.0/24
+* 150.70.172.0/24
 * 150.70.173.0/24
 
 * 109.91.194.250
