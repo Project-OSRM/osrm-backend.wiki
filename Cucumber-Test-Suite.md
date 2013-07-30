@@ -7,7 +7,7 @@ Tests are run automatically on http://ci.osm.org whenever commits are pushed to 
 # Prerequisites
 - [osmosis](http://wiki.openstreetmap.org/wiki/Osmosis)
 - ruby 1.9+: Some system come with 1.8, so you might need to update.
-- gems: cucumber, rake, osmlib-base, sys-proctable, rspec-expectations. The easiest is to first install the bundler gem using `gem install bundler, then run `bundle install` from the project folder. This will automatically install the needed gems.
+- gems: cucumber, rake, osmlib-base, sys-proctable, rspec-expectations. The easiest is to first install the bundler gem using `gem install bundler`, then run `bundle install` from the project folder. This will automatically install the needed gems.
 
 
 ```
