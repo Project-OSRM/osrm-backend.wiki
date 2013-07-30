@@ -132,6 +132,39 @@ Time is specified in seconds, while length is specified in meters. (Note that OS
 
 OSRM uses spherical coordinates. Distances in node maps deviate from the naive flat geometry when you move away from the equator. 
 
+### Testing Turn Instructions
+You can test the turn instructions by adding a "turns" columns to the test table:
+
+```gherkin
+	When I route I should get
+	 | from | to | route | turns                  |
+	 | a    | c  | ab,bc | head,left,destination  |
+	 | c    | a  | bc,ab | head,right,destination |
+```
+
+The expected turns are specified using words that correspond to the integer codes that are returned by OSRM:
+
+0:  none
+1:  straight
+2:  slight_right
+3:  right
+4:  sharp_right
+5:  u_turn
+6:  sharp_left
+7:  left
+8:  slight_left
+9:  via
+10: head
+11: enter_roundabout
+12: leave_roundabout
+13: stay_roundabout
+14: start_end_of_street
+15: destination
+16: enter_contraflow
+17: leave_contraflow
+
+Enter_roundabout is special, since OSRM returns a instruction string in the form of "11-2", where 11 is the actual instruction, and 2 is the exit nr. Use a string in the in form "enter_roundabout-2" to test this. OSRM doesn't currently use leave_roundabout.
+ 
 ### Fuzzy ranges
 Fuzzy ranges for expected numerical values can be specified using either a percentage range, or an absolute +- range:
 
