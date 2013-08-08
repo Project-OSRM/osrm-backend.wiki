@@ -73,6 +73,15 @@ To compile on Debian you will probably need to install the following dependencie
     libboost-thread-dev libboost-system-dev libboost-regex-dev libgomp1 libpng-dev \
     libprotoc7 libprotobuf-dev protobuf-compiler liblua5.1-0-dev libluabind-dev pkg-config libosmpbf-dev
 
+### Debian Jessie
+Use the following command to install the dependencies (git is used to fetch the source):
+
+    sudo apt-get install git g++ cmake libboost-dev libboost-filesystem-dev libboost-thread-dev \
+    libboost-system-dev libboost-regex-dev libstxxl-dev libxml2-dev libsparsehash-dev libbz2-dev \
+    zlib1g-dev libzip-dev libgomp1 libpng-dev libprotoc7 libprotobuf-dev protobuf-compiler liblua5.1-0-dev \
+    libluabind-dev pkg-config libosmpbf-dev libgdal-dev
+
+
 ### Ubuntu 11.10
     sudo apt-get install build-essential git cmake libprotoc-dev libprotobuf7 \
     protobuf-compiler libprotobuf-dev libpng-dev libbz2-dev libstxxl-dev libstxxl-doc \
