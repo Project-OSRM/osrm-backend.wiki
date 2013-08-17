@@ -111,7 +111,7 @@ To compile the source on a Mac, please install the [homebrew](http://mxcl.github
 
 `brew install boost git cmake protobuf libzip libstxxl libxml2 osm-pbf lua luajit luabind`
 
-If you're using Homebrew via [Boxen](https://github.com/boxen/), you'll need to install `cmake` and `protobuf` through Boxen to account for Homebrew's non-standard install location, as well as run cmake with the following options:
+If you're using Homebrew via [Boxen](https://github.com/boxen/), you'll need to run cmake with the following options:
 
 `cmake .. -DBOOST_ROOT=/opt/boxen/homebrew -DPROTOBUF_LIBRARY=/opt/boxen/homebrew/lib/libprotobuf.dylib`
 
