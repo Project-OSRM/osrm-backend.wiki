@@ -10,7 +10,7 @@ We are in principle happy for our demo server to be queried from external users.
 We expect all external users to [implement the API](https://github.com/DennisOSRM/Project-OSRM/wiki/Server-api) as efficiently as possible. The following is a must:
 
 * the coordinate hinting mechanism needs to be implemented.
-* The route geometry must be queried by &geomformat=cmp, which is an implementation of [Googles Polyline Algorithm Format](http://code.google.com/apis/maps/documentation/utilities/polylinealgorithm.html).
+* The route geometry is compressed by an implementation of [Googles Polyline Algorithm Format](http://code.google.com/apis/maps/documentation/utilities/polylinealgorithm.html) with a precision of six digits. See [here](https://github.com/DennisSchiefer/Project-OSRM-Web/blob/develop/WebContent/routing/OSRM.RoutingGeometry.js) for a proper JavaScript implementation.
 
 # Distance Tables
 
@@ -90,7 +90,6 @@ The following IPs and subnets have been black listed for repeated violation of t
 * 93.129.96.106
 * 93.211.85.132
 * 94.43.21.87
-
 
 # Credits
 We thank the [OSM Tile Usage Policy](http://wiki.openstreetmap.org/wiki/Tile_usage_policy) that served as a skeleton for this page.
