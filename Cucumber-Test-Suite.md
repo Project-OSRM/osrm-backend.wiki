@@ -248,6 +248,14 @@ For both types of tests, nodes are by default spaced on grid with origin at 1,1 
 	Given a grid size of 500 meters
 ```
 
+The origin can be changed by:
+
+```gherkin
+	Given the origin 55.5,12.2
+```
+
+Note that grid spacing uses fixed lat/lon increments (ignoring the latitude), and will therefore be distorted when you move away from the equator. For this reason, nodes far ways from the equator are often better placed using absolute node locations.
+
 By default, tests use the "bicycle" profile in profiles/bicycle.lua, but this can be changed for each scenario by adding:
 
 ```gherkin
