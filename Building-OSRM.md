@@ -98,7 +98,7 @@ _**On Ubuntu 12.04 LTS you may run into this issue: https://github.com/DennisOSR
     protobuf-compiler libprotobuf-dev libosmpbf-dev libpng12-dev \
     libbz2-dev libstxxl-dev libstxxl-doc libstxxl1 libxml2-dev \
     libzip-dev libboost-thread-dev libboost-system-dev libboost-regex-dev \
-    libboost-filesystem-dev lua5.1 liblua5.1-0-dev libluabind-dev
+    libboost-filesystem-dev lua5.1 liblua5.1-0-dev libluabind-dev libluajit-5.1-dev
 
 To be able to run cucumber tests, run these as well:
 
