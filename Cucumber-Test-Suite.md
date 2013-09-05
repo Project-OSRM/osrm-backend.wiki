@@ -271,19 +271,30 @@ Note that you can use a 'Background:' section if you need to specify things for 
 ```
 
 #Running Tests
-You can run all tests, or specific sets or scenarios.
-
-- To run all test: cucumber
-- To run test with a specific tag, use: cucumber --tags @restrictions
-- To exclude tests withs a specific tag, use: cucumber --tags ~@restrictions
-- To run a specific scenario: cucumber features/bicycle/restrictions.feature:6
-- To run all scenario in a specific folder: cucumber features/foot
-
-To verify that a change did not introduce regression errors, it's recommended to run all tests, except @todo and @stress:
+To verify that a change did not introduce regression errors, it's recommended to run all that should pass. A few profiles are setup for common workflows:
 
 ```bash
-cucumber -t ~@todo -t ~@stress
+cucumber              # default profile, runs all tests that should pass (exclude @todo and @bug)
+cucumber -p verify    # same as above, but with minimal output format
+cucumber -p bugs      # run all tests covering known bugs (@bug)
+cucumber -p todo      # run all tests covering unimplemented features (@todo)
+cucumber -p all       # run all tests, including @todo and @bug
 ```
+
+You can also run specific tests or groups of tests:
+
+- To run tests with a specific tag, use: cucumber --tags @restrictions
+- To exclude tests withs a specific tag, use: cucumber --tags ~@restrictions
+- To run a specific scenario: cucumber features/bicycle/restrictions.feature:6
+- To run a named scenario: cucumber --name "A single way with two nodes"
+- To run all scenario in a specific folder: cucumber features/foot
+
+Note that the default profile excludes tests tagged with @todo and @bug, so if you want to run a test with one of those tags, you need to use the 'all' profile:
+
+```bash
+cucumber -p all -t @weird_bug_7
+```
+
 
 ###Output
 Tests are evaluated by parsing the instructions hash returned by osrm-routed. Results are shown in the terminal. A passed routed will be shown using a green row. A failed row will be shown with two rows: The expected result in a yellow row, followed by the actual result in a grey row.
