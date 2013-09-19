@@ -1,4 +1,5 @@
-There's a [osrm cookbook](http://community.opscode.com/cookbooks/osrm) maintained by [chr4](https://github.com/chr4) that you can use to deploy osrm-routed as well as download, prepare and extract OSRM maps.
+[I](https://github.com/chr4)'ve created an [osrm cookbook](http://community.opscode.com/cookbooks/osrm) that we're using at the dynamic ridesharing service [flinc](https://flinc.org).
+It can be used to deploy osrm-routed as well as download, prepare and extract OSRM maps.
 
 For example, to download, extract and prepare the OSRM map for Europe, use this in your recipe:
 
