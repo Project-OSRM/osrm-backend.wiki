@@ -1,37 +1,44 @@
 OSRM-EXTRACT(1)           Open Source Routing Machine          OSRM-EXTRACT(1)
 
-
-
 NAME
-       osrm-extract - generate OSRM routing data from OSM data
+  osrm-extract - extract road network from OpenStreetMap data file
 
 SYNOPSIS
-       osrm-extract data [profile.lua]
+  osrm-extract <input.osm/.osm.bz2/.osm.pbf> [<profile.lua>]
+
+OPTIONS
+  -v [ --version ]                      Show version
+  -h [ --help ]                         Show this help message
+  -c [ --config ] arg (="extractor.ini")
+                                        Path to a configuration file.
+CONFIGURATION
+  -p [ --profile ] arg (="profile.lua") Path to LUA routing profile
+  -t [ --threads ] arg (=8)             Number of threads to use
+  -i [ --input ] arg                    Input file
 
 DESCRIPTION
-       osrm-extract  takes  OSM  data, ether in a xml file, a bzipped xml or a
-       pbf encoded file. Along with a profile (written in lua). It  then  cre-
-       ates  three files, .osrm which contains the routing data, osrm.restric-
-       tions which contains turn restrictions, and .osrm.names which  contains
-       the names of the road.
+  osrm-extract reads OpenStreetMap (OSM) data and generates an .osrm
+  and an .osrm.restricions file which can be passed to osrm-prepare.
+  The OSM input data can be in either XML, bzipped XML or PBF format.
+  The extraction is controlled by an OSRM profile written in the LUA
+  scripting language. The profile determines what types of ways are
+  routable, at what speeds, etc. Standard profiles are include for 
+  car, bicycle and foot, but you can modify them or write your own.
+  The input file can either be passed on the command line, or specified
+  in the configuration file (see below).
 
-PROFILES
-       Profiles  are  written  in  lua,  and  describe how the osm data can be
-       routed across. Several profiles are available in /etc/osrm/profiles
-
-EXAMPLES
-       Using  the   data   file   planet-latest.osm.pbf,   and   the   profile
-       /etc/osrm/profiles/car.lua, you would run:
-
-             osrm-extract planet-latest.osm.pbf /etc/osrm/profiles/car.lua
-
-       This    should    then    generate:    planet-latest.osrm   planet-lat-
-       est.osrm.restrictions planet-latest.osrm.names The next step is to  run
-       the osrm-prepare tool.
+CONFIGURATION FILE
+  Configurations can be read from a .ini configuration file. By default
+  osrm-extract will look for a config file named 'extractor.ini' located in
+  the current working directory, but you can pass a different path using
+  the --config option.
+  Config files use a simple key/value syntax. The keys are the long option
+  name described above, and are case insensitive. Example config file:
+     # osrm-extract configuration file
+     threads = 8                             # eight parallel threads
+     profile = /osrm/profiles/bicycle.lua    # bicycle routing
 
 SEE ALSO
        osrm(7), osrm-prepare(1), osrm-routed(1)
 
-
-
-osrm-extract                     July  4, 2013                 OSRM-EXTRACT(1)
+osrm-extract                     October 18, 2013                 OSRM-EXTRACT(1)
