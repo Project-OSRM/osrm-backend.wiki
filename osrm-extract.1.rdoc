@@ -34,9 +34,11 @@ CONFIGURATION FILE
   the --config option.
   Config files use a simple key/value syntax. The keys are the long option
   name described above, and are case insensitive. Example config file:
-     # osrm-extract configuration file
-     threads = 8                             # eight parallel threads
-     profile = /osrm/profiles/bicycle.lua    # bicycle routing
+     #
+     # osrm-prepare configuration file
+     #
+     threads = 8                                # eight parallel threads
+     profile = /path/to/profiles/bicycle.lua    # bicycle routing
 
 SEE ALSO
        osrm(7), osrm-prepare(1), osrm-routed(1)
