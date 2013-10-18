@@ -47,9 +47,11 @@ CONFIGURATION FILE
   the --config option.
   Config files use a simple key/value syntax. The keys are the long option
   name described above, and are case insensitive. Example config file:
-     # OSRM configuration file
-     Threads = 8     # eight parallel threads
-     Port = 80       # standard TCP port
+     #
+     # osrm-routed configuration file
+     #
+     threads = 8     # eight parallel threads
+     port = 80       # standard TCP port
 
 SEE ALSO
        osrm(7), osrm-extract(1), osrm-prepare(1)
