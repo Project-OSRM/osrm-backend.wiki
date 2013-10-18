@@ -29,10 +29,25 @@ DESCRIPTION
   only need to pass the .osrm file, and the .osrm.restrictions file will be found
   automatically. If the restrictions file is located elsewhere, you can point to
   it manually using the --restrictions option.
+  Preparation is controlled by an OSRM profile, written in the LUA script
+  language.
   The output files will be placed in the current working directory, and will use
   the same basename as the input file. Output files will be placed in the current
   working directory, and will replace existing files with the same name without
   warning.
+
+CONFIGURATION FILE
+  Configurations can be read from a .ini configuration file. By default
+  osrm-prepare will look for a config file named 'contractor.ini' located in
+  the current working directory, but you can pass a different path using
+  the --config option.
+  Config files use a simple key/value syntax. The keys are the long option
+  name described above, and are case insensitive. Example config file:
+     #
+     # osrm-prepare configuration file
+     #
+     threads = 8                                # eight parallel threads
+     profile = /path/to/profiles/bicycle.lua    # bicycle routing
 
 SEE ALSO
   osrm(7), osrm-extract(1), osrm-routed(1)
