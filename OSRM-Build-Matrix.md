@@ -5,9 +5,13 @@ Below is a table that lists working platforms for OSRM using cmake as build tool
 | Ubuntu 11.10 | GCC 4.6.1   | 1.46    | ![OK](https://github.com/images/icons/emoji/green_heart.png)| Demo server |
 | Ubuntu 12.10 | ICC 13.0.1  | 1.49    | ![OK](https://github.com/images/icons/emoji/green_heart.png)| |
 | Ubuntu 12.10 | GCC 4.7.2   | 1.49    | ![OK](https://github.com/images/icons/emoji/green_heart.png)| |
+| Ubuntu 12.10 | LLVM/clang 3.0    | 1.49    | ![Broken](https://github.com/images/icons/emoji/broken_heart.png) | Luabind issue, osrm-routed builds ok |
 | Ubuntu 13.04 | GCC 4.7.3   | 1.49    | ![OK](https://github.com/images/icons/emoji/green_heart.png)| |
-| Ubuntu 12.10 | LLVM 3.0    | 1.49    | ![Broken](https://github.com/images/icons/emoji/broken_heart.png) | Luabind issue, osrm-routed builds ok |
-| OS X 10.8    | LLVM 3.1    | 1.53    | ![OK](https://github.com/images/icons/emoji/green_heart.png)| |
-| OS X 10.8.4  | LLVM 3.3    | 1.53    | ![OK](https://github.com/images/icons/emoji/green_heart.png)| |
+| Ubuntu 13.10 | GCC 4.8.1   | 1.53    | ![OK](https://github.com/images/icons/emoji/green_heart.png)| |
+| Ubuntu 13.10 | LLVM/clang 3.3   | 1.53    | ![OK](https://github.com/images/icons/emoji/green_heart.png)| |
+| Ubuntu 13.10 | LLVM/clang 3.4 (nightly)   | 1.53    | ![OK](https://github.com/images/icons/emoji/green_heart.png)| |
+| OS X 10.8    | LLVM/clang 3.1    | 1.53    | ![OK](https://github.com/images/icons/emoji/green_heart.png)| |
+| OS X 10.8.4  | LLVM/clang 3.3    | 1.53    | ![OK](https://github.com/images/icons/emoji/green_heart.png)| |
+| OS X 10.9    | LLVM/clang 3.3    | 1.54    | ![OK](https://github.com/images/icons/emoji/green_heart.png)| |
 
 Please note that this does not mean that the code runs without any issues on these platforms.
