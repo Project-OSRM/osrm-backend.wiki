@@ -1,6 +1,6 @@
 # OSRM Server API
 
-OSRM (partially) implements http 1.1 and serves queries much like normal web servers do.
+OSRM (partially) implements _HTTP 1.1_ and serves queries much like normal web servers do.
 
 ## Available Services 
 
