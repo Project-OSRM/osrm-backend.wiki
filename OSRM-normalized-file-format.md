@@ -50,8 +50,8 @@ See the hexdump below. The header is bytes 00000000 - 000000bc and in this range
 
 Next for each usable node ORDERED BY ID:
 
-* [(int32) round(latitude*100000.0)]
-* [(int32) round(longitude*100000.0)]
+* [(int32) round(latitude*1,000,000.0)]
+* [(int32) round(longitude*1,000,000.0)]
 * [(uint32) node_id]
 * [(uint32) flags]
 
