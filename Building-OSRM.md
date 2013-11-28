@@ -114,4 +114,4 @@ To be able to run cucumber tests:
 
     brew install osmosis
     gem install bundler
-    bundle install
+    bundle install     #must be run from the OSRM root folder
