@@ -61,6 +61,28 @@ without any parameters, it is fully controlled by a config file named [server.in
 
 it will display all command-line options to manually specify any files.
 
+## Using Shared Memory
+
+We just released OSRM v0.3.7 with huge improvements for running OSRM in a high-availability production environment. With all these changes, you should load all the shared memory directly into your RAM. It's as easy as:
+
+```
+./osrm-datastore /path/to/data.osrm
+```
+
+If there is insufficient available RAM (or not enough space configured), you will receive the following warning when loading data with osrm-datastore:
+
+```
+[warning] could not lock shared memory to RAM
+```
+
+In this case, data will be swapped to a cache on disk, and you will still be able to run queries. But note that caching comes at the price of disk latency. Again, consult the Wiki for instructions on how to configure your production environment. Starting the routing process and pointing it to shared memory is also very, very easy:
+
+```
+./osrm-routed --sharedmemory=yes
+```
+
+See this for [more information](https://www.mapbox.com/blog/osrm-shared-memory/).
+
 ## Run the test suite
 
 OSRM comes with a number of tests using the cucumber framework. Further information on how to run the tests can be found [here](Cucumber-Test-Suite).
