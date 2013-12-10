@@ -11,6 +11,10 @@ http://ibikecph.dk/en
 Bike routing for Denmark.
 It's a Rails app using jQuery, Coffeescript and Backbone.js. OSRM runs on a separate Ubuntu 12 virtual machine. There's a custom tile server (choose ibikecph as the layer), although the actual map design is not done yet.
 
+### cycle.travel bicycle route
+http://cycle.travel/map
+Cycle routing for the UK. Custom OSRM installation with elevation and route relation support, bespoke cartography, and ability to export routes as PDF or GPX. Integrated into the wider site for city guide and leisure route guide support.
+
 ### Identifying isolated "islands" in the OSM car network.
 http://www.openstreetmap.org/user/DennisL/diary
 OSRM is used to identify isolated "islands" in the OSM car network. The layer can be viewed in GeoFabrik's OSM Inspector tool, as well as on the OSRM map page.
