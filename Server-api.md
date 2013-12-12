@@ -92,7 +92,7 @@ Basic point to point queries between the coordinates (_lat1_,_lon1_) and (_lat2_
 
 > http://server:5000/viaroute?loc=_lat1_,_lon1_&loc=_lat2_,_lon2_
 
-To route via certain coordinates list them in the query string in the order of appearance:
+To route via certain coordinates list them in the query string in the order of appearance (currently limited to 25 max points):
 
 > http://server:5000/viaroute?loc=_lat1_,_lon1_&loc=_lat2_,_lon2_&loc=_lat3_,_lon3_&loc=_lat4_,_lon4_&...&_latX_,_lonX_
 
