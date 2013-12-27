@@ -2,6 +2,8 @@ Below is a table that lists working platforms for OSRM using cmake as build tool
 
 | OS           | Compiler    | Boost   | Result        | Note  |
 |:-------------|------------:|:-------:|:-------------:|------:|
+| Debian Wheezy| LLVM/clang 3.4 | 1.49 |  ![OK](https://github.com/images/icons/emoji/green_heart.png) |
+| Debian Wheezy| GCC 4.7.2 | 1.49 |  ![OK](https://github.com/images/icons/emoji/green_heart.png) |
 | Ubuntu 11.10 | GCC 4.6.1   | 1.46    | ![OK](https://github.com/images/icons/emoji/green_heart.png)| Demo server |
 | Ubuntu 12.10 | ICC 13.0.1  | 1.49    | ![OK](https://github.com/images/icons/emoji/green_heart.png)| |
 | Ubuntu 12.10 | GCC 4.7.2   | 1.49    | ![OK](https://github.com/images/icons/emoji/green_heart.png)| |
@@ -12,6 +14,6 @@ Below is a table that lists working platforms for OSRM using cmake as build tool
 | Ubuntu 13.10 | LLVM/clang 3.4 (nightly)   | 1.53    | ![OK](https://github.com/images/icons/emoji/green_heart.png)| |
 | OS X 10.8    | LLVM/clang 3.1    | 1.53    | ![OK](https://github.com/images/icons/emoji/green_heart.png)| |
 | OS X 10.8.4  | LLVM/clang 3.3    | 1.53    | ![OK](https://github.com/images/icons/emoji/green_heart.png)| |
-| OS X 10.9    | LLVM/clang 3.3    | 1.54    | ![OK](https://github.com/images/icons/emoji/green_heart.png)| |
+| OS X 10.9    | LLVM/clang 3.3    | 1.55    | ![OK](https://github.com/images/icons/emoji/green_heart.png)| |
 
 Please note that this does not mean that the code runs without any issues on these platforms.
