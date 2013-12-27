@@ -14,6 +14,6 @@ Below is a table that lists working platforms for OSRM using cmake as build tool
 | Ubuntu 13.10 | LLVM/clang 3.4 (nightly)   | 1.53    | ![OK](https://github.com/images/icons/emoji/green_heart.png)| |
 | OS X 10.8    | LLVM/clang 3.1    | 1.53    | ![OK](https://github.com/images/icons/emoji/green_heart.png)| |
 | OS X 10.8.4  | LLVM/clang 3.3    | 1.53    | ![OK](https://github.com/images/icons/emoji/green_heart.png)| |
-| OS X 10.9    | LLVM/clang 3.3    | 1.55    | ![OK](https://github.com/images/icons/emoji/green_heart.png)| |
+| OS X 10.9    | LLVM/clang 3.3    | 1.55    | ![OK](https://github.com/images/icons/emoji/green_heart.png)| using C++11, libc++ |
 
 Please note that this does not mean that the code runs without any issues on these platforms.
