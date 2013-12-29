@@ -12,6 +12,10 @@ The speed profile (profile.lua) is used during this process to determine what ca
 
     ln -s ../profiles/car.lua profile.lua
 
+It might be also necessary to add a symlink to the profile-lib directory inside your build directory:
+
+    ln -s ../profiles/lib/
+
 Suppose that you download an OSM data file with the name map.osm (an XML file with an .osm extension). You would extract this file using OSRM with the following command: 
 
     ./osrm-extract map.osm
