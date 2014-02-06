@@ -57,7 +57,23 @@ If you run the command
 
     ./osrm-routed
 
-without any parameters, it is fully controlled by a config file named [server.ini](https://github.com/DennisOSRM/Project-OSRM/blob/master/server.ini). See also the config files page for the parameters. If you run
+without any parameters, it is fully controlled by a config file named server.ini. A sample server.ini file is as follows
+
+```
+Threads = 4
+IP = 0.0.0.0
+Port = 5000
+
+hsgrData=./map.osrm.hsgr
+nodesData=./map.osrm.nodes
+edgesData=./map.osrm.edges
+ramIndex=./map.osrm.ramIndex
+fileIndex=./map.osrm.fileIndex
+namesData=./map.osrm.names
+```
+
+
+See also the config files page for the parameters. If you run
 
 ```
 ./osrm-routed --help
