@@ -13,7 +13,7 @@ Below is a table that lists working platforms for OSRM using cmake as build tool
 | Ubuntu 13.10 | LLVM/clang 3.3   | 1.53    | ![OK](https://github.com/images/icons/emoji/green_heart.png)| |
 | Ubuntu 13.10 | LLVM/clang 3.4 (nightly)   | 1.53    | ![OK](https://github.com/images/icons/emoji/green_heart.png)| |
 | CentOS 6.4 | GCC 4.7.2   | 1.54    |  ![Broken](https://github.com/images/icons/emoji/broken_heart.png)| Issue with STXXL 1.3--> GLIB. This can break CentOS.
-| OS X 10.8    | LLVM/clang .1    | 1.53    | ![OK](https://github.com/images/icons/emoji/green_heart.png)|  is requiter. This can break CentOS. |
+| OS X 10.8    | LLVM/clang .1    | 1.53    | ![OK](https://github.com/images/icons/emoji/green_heart.png)|  |
 | OS X 10.8.4  | LLVM/clang 3.3    | 1.53    | ![OK](https://github.com/images/icons/emoji/green_heart.png)| |
 | OS X 10.9    | LLVM/clang 3.3    | 1.55    | ![OK](https://github.com/images/icons/emoji/green_heart.png)| using C++11, libc++ |
 
