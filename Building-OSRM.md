@@ -70,8 +70,9 @@ To compile on Debian you will probably need to install the following dependencie
 
     sudo apt-get install git libboost-dev gcc g++ cmake libstxxl-dev \
     libxml2-dev libbz2-dev zlib1g-dev libzip-dev libboost-filesystem-dev \
-    libboost-thread-dev libboost-system-dev libboost-regex-dev libgomp1 libpng-dev \
-    libprotoc7 libprotobuf-dev protobuf-compiler liblua5.1-0-dev libluabind-dev pkg-config libosmpbf-dev
+    libboost-thread-dev libboost-system-dev libboost-regex-dev libboost-program-options-dev \
+    libboost-iostreams-dev libgomp1 libpng-dev libprotoc7 libprotobuf-dev protobuf-compiler \
+    liblua5.1-0-dev libluabind-dev pkg-config libosmpbf-dev
 
 ### Debian Jessie
 Use the following command to install the dependencies (git is used to fetch the source):
