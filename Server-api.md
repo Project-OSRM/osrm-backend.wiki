@@ -38,13 +38,11 @@ The answer that is returned looks like this:
 
 ```JSON
 {
-    "version": 0.3,
     "status": 0,
     "mapped_coordinate": [
         52.41427,
         13.32626
-    ],
-    "transactionId": "OSRM Routing Engine JSON Locate (v0.3)"
+    ]
 }
 ```
 
@@ -62,14 +60,12 @@ The answer that is returned looks like this:
 
 ```JSON
 {
-    "version": 0.3,
     "status": 0,
     "mapped_coordinate": [
         52.42259,
         13.33383
     ],
-    "name": "Mariannenstraße",
-    "transactionId": "OSRM Routing Engine JSON Nearest (v0.3)"
+    "name": "Mariannenstraße"
 }
 ```
 
@@ -82,7 +78,7 @@ Using the syntax above, the answer comes formatted as JSON, which can be further
 returns the JSON output wrapped by _function()_, which is easily processable by Javascript:
 
 ```JSONP
-function({"version":0.3,"status":0,"result":[52.55567, 13.34252],"transactionId": "OSRM Routing Engine JSON Nearest (v0.3)"})
+function({"status":0,"result":[52.55567, 13.34252]"})
 ```
 The _jsonp_ parameter works for _nearest_, _locate_ and _timestamp_.
 
@@ -104,7 +100,6 @@ The output is formatted as JSON. In this example, the route Germany and has no v
 
 ```JSON
 {
-    "version": 0.3,
     "status": 0,
     "status_message": "Found route between points",
     "route_geometry": "galqHisis@gA}@pBsHuAaB}CgAyI_P@IKa@tDoG",
@@ -193,8 +188,7 @@ The output is formatted as JSON. In this example, the route Germany and has no v
             "CSIsFYgPAAACAAAA____f7-KN3qj0KE_JJpMAEUVDQA",
             "GrSEAHsrAAATAAAAAQAAAFEhcqjIsu4_4JpMAAEYDQB"
         ]
-    },
-    "transactionId": "OSRM Routing Engine JSON Descriptor (v0.3)"
+    }
 }
 ```
 
