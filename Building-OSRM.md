@@ -189,7 +189,6 @@ save following as script and run:
         run "cd $NAME"
         run "./bootstrap.sh --prefix=$PREFIX/$NAME"
         run "./b2 install --prefix=$PREFIX/$NAME"
-        run "mv /tmp/$NAME $PREFIX/"
 
         NAME="stxxl-1.3.1"
         run "cd /tmp"
