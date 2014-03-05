@@ -116,3 +116,129 @@ To be able to run cucumber tests:
     brew install osmosis
     gem install bundler
     bundle install     #must be run from the OSRM root folder
+
+### SLES 11 SP3
+
+save following as script
+#!/bin/bash                                                                                                                                
+                                                                                                                                           
+OS=$(uname)                                                                                                                                
+ARCH=$(uname -m)                                                                                                                           
+PREFIX=/opt/osrm_infrastructure                                                                                                            
+                                                                                                                                                                                                                                                                                    
+mkdir packages 2> /dev/null                                                                                                                
+cd packages                                                                                                                                
+                                                                                                                                           
+wget http://www.cmake.org/files/v2.8/cmake-2.8.12.2.tar.gz                                                                                 
+wget https://protobuf.googlecode.com/files/protobuf-2.5.0.tar.bz2                                                                          
+wget http://sourceforge.net/projects/luabind/files/luabind/0.9.1/luabind-0.9.1.tar.gz                                                      
+wget http://sourceforge.net/projects/stxxl/files/stxxl/1.3.1/stxxl-1.3.1.tar.gz                                                            
+wget http://sourceforge.net/projects/boost/files/boost/1.55.0/boost_1_55_0.tar.bz2
+wget http://luajit.org/download/LuaJIT-2.0.2.tar.gz
+git clone https://github.com/scrosby/OSM-binary.git OSM-binary.git
+wget -O Project-OSRM-0.3.7.zip https://github.com/DennisOSRM/Project-OSRM/archive/v0.3.7.zip
+
+cd ..
+
+function run() {
+   CMD=$1
+
+   eval $CMD
+   if [[ $? -ne 0 ]]; then
+      echo "CMD: '$CMD' Failed"
+      exit 1
+   fi
+   echo "CMD: '$CMD' ... Success"
+}
+
+DIR=$(pwd)
+
+if [[ ! -d ${PREFIX} ]]; then
+   echo "Dir: '${PREFIX}' does not exist"
+   run "mkdir ${PREFIX} 2>/dev/null"
+fi
+
+if [[ ! -w ${PREFIX} ]]; then
+   echo "Couldn't write to: '${PREFIX}'"
+   exit 1
+fi
+
+NAME="cmake-2.8.12.2"
+run "cd /tmp"
+rm -rf /tmp/$NAME
+run "tar -zxf $DIR/packages/${NAME}.tar.gz"
+run "cd $NAME"
+run "./configure --prefix=$PREFIX"
+run "make -j4"
+run "make install"
+
+NAME="protobuf-2.5.0"
+run "cd /tmp"
+rm -rf /tmp/$NAME
+run "tar -jxf $DIR/packages/${NAME}.tar.bz2"
+run "cd $NAME"
+run "./configure --prefix=$PREFIX/$NAME"
+run "make -j4"
+run "make install"
+
+NAME="boost_1_55_0"
+run "cd /tmp"
+rm -rf /tmp/$NAME
+run "tar -jxf $DIR/packages/${NAME}.tar.bz2"
+run "cd $NAME"
+run "./bootstrap.sh --prefix=$PREFIX/$NAME"
+run "./b2 install --prefix=$PREFIX/$NAME"
+run "mv /tmp/$NAME $PREFIX/"
+
+NAME="stxxl-1.3.1"
+run "cd /tmp"
+rm -rf /tmp/$NAME
+run "tar -zxf $DIR/packages/${NAME}.tar.gz"
+run "cd $NAME"
+run "make library_g++"
+run "mkdir -p $PREFIX/$NAME"
+run "cp -r /tmp/$NAME/lib $PREFIX/$NAME/"
+run "cp -r /tmp/$NAME/include $PREFIX/$NAME/include"
+
+export BOOST_ROOT=/tmp/boost_1_55_0
+
+NAME="luabind-0.9.1"
+run "cd /tmp"
+rm -rf /tmp/$NAME
+run "tar -zxf $DIR/packages/${NAME}.tar.gz"
+run "cd $NAME"
+# Boost rule doesn't look in lib64 by default
+run "sed -i 's|(prefix)/lib ;|(prefix)/lib64 ;|' Jamroot"
+run "/tmp/boost_1_55_0/bjam --prefix=$PREFIX/$NAME install"
+
+NAME="LuaJIT-2.0.2"
+run "cd /tmp"
+rm -rf /tmp/$NAME
+run "tar -zxf $DIR/packages/${NAME}.tar.gz"
+run "cd $NAME"
+run "sed -i 's|PREFIX=.*/usr/local|PREFIX=$PREFIX/$NAME|' Makefile"
+run "make install"
+
+export PATH=$PREFIX/bin:$PREFIX/protobuf-2.5.0/bin:$PATH
+
+NAME="OSM-binary"
+run "cd /tmp"
+rm -rf /tmp/$NAME
+run "mkdir -p /tmp/$NAME"
+run "cp -r $DIR/packages/${NAME}.git/* /tmp/$NAME/"
+run "cd $NAME"
+run "cmake -DPROTOBUF_LIBRARY=$PREFIX/protobuf-2.5.0/lib/libprotobuf.so -DPROTOBUF_LITE_LIBRARY=$PREFIX/protobuf-2.5.0/lib/libprotobuf-lite.so -DPROTOBUF_INCLUDE_DIR=$PREFIX/protobuf-2.5.0/include -DCMAKE_INSTALL_PREFIX=$PREFIX/$NAME ."
+run "make install"
+
+NAME="Project-OSRM-0.3.7"
+run "cd /tmp"
+rm -rf /tmp/$NAME
+run "unzip $DIR/packages/${NAME}.zip"
+if [[ -n $NAME ]]; then
+   rm -rf $PREFIX/$NAME
+fi
+run "mkdir -p /opt/$NAME"
+run "cd /opt/$NAME"
+run "sed -i 's| -pedantic||' /tmp/$NAME/CMakeLists.txt"
+run "cmake -DBOOST_LIBRARYDIR=$PREFIX/boost_1_55_0/lib -DLUABIND_LIBRARY=$PREFIX/luabind-0.9.1/lib/libluabindd.so -DLUABIND_INCLUDE_DIR=$PREFIX/luabind-0.9.1/include -DSTXXL_LIBRARY=$PREFIX/stxxl-1.3.1/lib/libstxxl.a -DSTXXL_INCLUDE_DIR=$PREFIX/stxxl-1.3.1/include -DLUAJIT_LIBRARIES=$PREFIX/LuaJIT-*/lib/libluajit-5.1.so -DLUAJIT_INCLUDE_DIR=$PREFIX/LuaJIT-*/include -DPROTOBUF_LIBRARY=$PREFIX/protobuf-2.5.0/lib/libprotobuf.so -DPROTOBUF_INCLUDE_DIR=$PREFIX/protobuf-2.5.0/include /tmp/${NAME}/"
+run "make"
