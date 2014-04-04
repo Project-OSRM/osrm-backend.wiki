@@ -18,7 +18,7 @@ Distance table computation is not allowed. It is regarded as excessive usage.
 
 # Server name
 
-The server is reachable on host **router.project-osrm.org**
+The server is reachable on host **router.project-osrm.org** and serves http as well as encrypted https traffic.
 
 # Register your external App/Service/Whatever
 
