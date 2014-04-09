@@ -35,6 +35,35 @@ To compile on Fedora 15 you will need to first install the following dependencie
 
 `yum install gcc-c++ libxml2-devel stxxl-devel boost-devel boost-regex bzip2-devel libzip-devel protobuf-devel`
 
+To compile on Fedora 20 you will need to first install the following dependencies:
+
+`sudo yum install git cmake gcc-c++`
+
+```
+sudo yum install libxml2-devel boost-devel boost-regex bzip2-devel \
+     libzip-devel stxxl-devel protobuf-devel protobuf-lite protobuf-lite-devel \
+     lua.x86_64 lua-devel.x86_64 luajit.x86_64 luajit-devel.x86_64 \
+     luabind.x86_64 luabind-devel.x86_64
+```
+
+Afterwards, you will need to install OSM-binary, to get osmpbf:
+```
+git clone https://github.com/scrosby/OSM-binary.git
+cd OSM-binary
+cmake .
+sudo make install
+```
+
+Finally, follow the installation of Project-OSRM:
+
+```
+git clone https://github.com/DennisOSRM/Project-OSRM.git
+mkdir –p Project-OSRM/build
+cd Project-OSRM/build
+cmake ..
+make
+sudo make install
+```
 To compile on Cent OS 6 / RHEL 6 you will need to first install the following dependencies:
 
 `yum install gcc-c++ libxml2-devel boost-devel bzip2-devel protobuf-devel cmake`
