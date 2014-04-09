@@ -57,11 +57,12 @@ and each category should be sorted **lexicographically** by the full path.
 
 The Main Module Header file applies to .cpp files which implement an interface defined by a .h file. This #include should always be included first regardless of where it lives on the file system. By including a header file first in the .cpp files that implement the interfaces, we ensure that the header does not have any hidden dependencies which are not explicitly included in the header, but should be. It is also a form of documentation in the .cpp file to indicate where the interfaces it implements are defined.
 
-## Source Code Width
-Write your code to fit within 80 columns of text.
+## Source Code Format, Indentation
+
+We use [clang-format](http://clang.llvm.org/docs/ClangFormat.html) during the ongoing development. The develop branch contains a [`.clang-format`](https://github.com/DennisOSRM/Project-OSRM/blob/develop/.clang-format) style file. Changes shall be formatted using this tool. That being said, existing code shall not be touched for the time being. The change to the new style will be made gradually.
 
 ## Indentation
-In all cases, indent by four spaces.
+In all cases, indent C++ code by four spaces.
 
 # Compiler Issues
 
