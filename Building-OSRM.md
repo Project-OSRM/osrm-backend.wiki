@@ -97,7 +97,7 @@ There have been reports that compilation has worked on debian "Wheezy".
 
 To compile on Debian you will probably need to install the following dependencies. (Tested on Debian Wheezy)
 
-    sudo apt-get install git libboost-dev gcc g++ cmake libstxxl-dev \
+    sudo apt-get install git libboost-dev gcc g++ make cmake libstxxl-dev \
     libxml2-dev libbz2-dev zlib1g-dev libzip-dev libboost-filesystem-dev \
     libboost-thread-dev libboost-system-dev libboost-regex-dev libboost-program-options-dev \
     libboost-iostreams-dev libgomp1 libpng-dev libprotoc7 libprotobuf-dev protobuf-compiler \
