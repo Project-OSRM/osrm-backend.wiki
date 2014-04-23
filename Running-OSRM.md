@@ -26,7 +26,10 @@ External memory accesses are handles by the stxxl library. Although you can run 
 
 You must define the disk configuration for an STXXL program in a file named '.stxxl' that must reside in the same directory where you execute the program. You can change the default file name for the configuration file by setting the enviroment variable STXXLCFG .
 
-Each line of the configuration file describes a disk. A disk description uses the following format: disk=full_disk_filename,capacity,access_method
+Each line of the configuration file describes a disk. A disk description uses the following format: 
+```cfg
+disk=full_disk_filename,capacity,access_method
+```
 
 ### Parameters Description
 
