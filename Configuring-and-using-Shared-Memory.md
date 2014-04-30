@@ -50,6 +50,12 @@ So, as a user we are allowed to only lock at most 64 KiB into RAM. This is obvio
 
 Note that <user> is the user name under which the routing process is running, and you need to re-login to activate these changes. If the user does not have a login, you can use `sudo -i -u <user>` to simulate an initial login. 
 
+Note that on Ubuntu 12.04 LTS it is also necessary to edit `/etc/pam.d/su` (and `/etc/pam.d/common-session`) and remove the comment from the following line in order to activate `/etc/security/limits.conf`:
+
+```Bash
+session    required   pam_limits.so
+```
+
 Using Shared Memory
 ---
 
