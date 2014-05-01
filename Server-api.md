@@ -102,73 +102,63 @@ The output is formatted as JSON. In this example, the route Germany and has no v
 {
     "status": 0,
     "status_message": "Found route between points",
-    "route_geometry": "galqHisis@gA}@pBsHuAaB}CgAyI_P@IKa@tDoG",
+    "route_geometry": "_lbw~A}}ijOzSe~@vMc_@eYe]qEcFaFoD}GqBmTqBgEyBuCiF{JeX_KgUyUq\\eo@ueA}G{MXqBc@iFuAkBv@}EbL}R|oBc}C",
     "route_instructions": [
         [
             "10",
-            "Marienstraße",
-            45,
-            0,
-            2,
-            "45m",
-            "NE",
-            319.32
-        ],
-        [
-            "3",
             "Schulstraße",
-            125,
-            1,
-            181,
-            "125m",
-            "E",
-            251.9
+            126,
+            0,
+            18,
+            "126m",
+            "SE",
+            116
         ],
         [
             "7",
             "Am Rahmtor",
-            58,
+            57,
             2,
-            70,
-            "58m",
+            11,
+            "57m",
             "NE",
-            311.24
+            38
         ],
         [
             "1",
             "Marktplatz",
-            90,
+            94,
             3,
-            109,
-            "90m",
+            17,
+            "94m",
             "NE",
-            315.05
+            35
         ],
         [
             "2",
             "Eppsteiner Straße",
-            267,
-            4,
-            321,
-            "267m",
+            274,
+            8,
+            50,
+            "274m",
             "NE",
-            302.52
+            45
         ],
         [
             "11-2",
             "Feldbergstraße",
-            137,
-            7,
-            3,
-            "137m",
+            310,
+            17,
+            29,
+            "310m",
             "E",
-            254.71
+            112
         ],
         [
             "15",
             "",
             0,
-            8,
+            20,
             0,
             "",
             "N",
@@ -176,17 +166,119 @@ The output is formatted as JSON. In this example, the route Germany and has no v
         ]
     ],
     "route_summary": {
-        "total_distance": 740,
-        "total_time": 86,
+        "total_distance": 883,
+        "total_time": 135,
         "start_point": "Marienstraße",
         "end_point": "Feldbergstraße"
     },
-    "via_points": [],
+    "alternative_geometries": [
+        "_lbw~A}}ijO~UhSrLnF~Ocs@bGg\\nIuRpi@weA~cAknBdEoGqs@kbC{B_L}]ktAcDeW]aLoDuQcLaa@gQus@ke@ds@yl@|`A"
+    ],
+    "alternative_instructions": [
+        [
+            [
+                "10",
+                "Marienstraße",
+                72,
+                0,
+                11,
+                "72m",
+                "SW",
+                209
+            ],
+            [
+                "7",
+                "Altkönigstraße",
+                66,
+                2,
+                12,
+                "66m",
+                "SE",
+                116
+            ],
+            [
+                "1",
+                "K 772",
+                701,
+                3,
+                82,
+                "701m",
+                "SE",
+                117
+            ],
+            [
+                "1",
+                "Liebfrauenstraße",
+                151,
+                12,
+                19,
+                "151m",
+                "E",
+                84
+            ],
+            [
+                "7",
+                "Feldbergstraße",
+                201,
+                16,
+                22,
+                "201m",
+                "NW",
+                319
+            ],
+            [
+                "15",
+                "",
+                0,
+                18,
+                0,
+                "",
+                "N",
+                0
+            ]
+        ]
+    ],
+    "alternative_summaries": [
+        {
+            "total_distance": 1194,
+            "total_time": 148,
+            "start_point": "Marienstraße",
+            "end_point": "Feldbergstraße"
+        }
+    ],
+    "route_name": [
+        "Eppsteiner Straße",
+        "Feldbergstraße"
+    ],
+    "alternative_names": [
+        [
+            "K 772",
+            "Feldbergstraße"
+        ]
+    ],
+    "via_points": [
+        [
+            50.20232,
+            8.574447
+        ],
+        [
+            50.202712,
+            8.582738
+        ]
+    ],
+    "via_indices": [
+        0,
+        51
+    ],
+    "alternative_indices": [
+        0,
+        45
+    ],
     "hint_data": {
-        "checksum": -276364421,
+        "checksum": 1830839397,
         "locations": [
-            "CSIsFYgPAAACAAAA____f7-KN3qj0KE_JJpMAEUVDQA",
-            "GrSEAHsrAAATAAAAAQAAAFEhcqjIsu4_4JpMAAEYDQB"
+            "_HVkAwXTZQPVDgAAAAAAACUAAAAAAAAAJQAAADa5eQLQBv4C79WCAAAAAMA",
+            "uK0mAJSmrgNlKQAAEAAAADcAAAAAAAAAAAAAAP____9YCP4CUvaCAAAAAAA"
         ]
     }
 }
