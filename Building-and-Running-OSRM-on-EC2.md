@@ -3,7 +3,7 @@
 The page is a supplement to the existing site on
 Building OSRM [here](Building OSRM) and Running OSRM [here](Running-OSRM)
 
-The EC2 Micro instance runnign Ubuntu 12.04 LTS.
+The EC2 Micro instance is running Ubuntu 12.04 LTS.
 
 ## Setting up SWAP File for compiling OSRM
 It can be problematic to run the compilation process of OSRM with less than one 1GB of Ram, which is the case for EC2 Micro instances. To remedy this problem, setup a SWAP partition on the instance, with the following commands.
