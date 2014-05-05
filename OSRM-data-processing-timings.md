@@ -80,8 +80,8 @@ sudo fallocate -l 900G /swapfile
 sudo chmod 600 /swapfile
 sudo mkswap /swapfile
 sudo swapon /swapfile
-(full article here: https://www.digitalocean.com/community/articles/how-to-add-swap-on-ubuntu-14-04)
 ```
+(full article here: https://www.digitalocean.com/community/articles/how-to-add-swap-on-ubuntu-14-04)
 My .stxxl
    disk=/tmp/stxxl,200000,syscall
 
