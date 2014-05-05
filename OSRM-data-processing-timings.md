@@ -85,7 +85,7 @@ My .stxxl
    disk=/tmp/stxxl,200000,syscall
 
 osrm-extract output the follow:
-
+```
 osm@OSRM:~$ cd OSRM
 osm@OSRM:~/OSRM$ cd build
 osm@OSRM:~/OSRM/build$ ./osrm-extract /home/osm/world.pbf
@@ -124,5 +124,5 @@ osm@OSRM:~/OSRM/build$ ./osrm-extract /home/osm/world.pbf
 [debug] parsed 307841 blocks from pbf with 307843 groups
 [info] extraction finished after 39996.6s
 [info] To prepare the data for routing, run: ./osrm-prepare /home/osm/world.osrm
-
+```
 osrm-prepare output to come.
