@@ -85,7 +85,8 @@ My .stxxl
    disk=/tmp/stxxl,200000,syscall
 
 osrm-extract output the follow:
-```
+
+```Bash
 osm@OSRM:~$ cd OSRM
 osm@OSRM:~/OSRM$ cd build
 osm@OSRM:~/OSRM/build$ ./osrm-extract /home/osm/world.pbf
