@@ -71,3 +71,58 @@ This error occurs when the machine runs out of RAM.
 * While the OSRM extraction process was not so much memory and cpu intensive ( Peak of memory- 22.5% i.e about 15GB of RAM, Peak of CPU usage - 110%, but the CPU usage average was around 80%. This while a maximum CPU usage of 800% was possible.)
 * Time it took to extract the whole planet was approximately 3 hours on the above mentioned server 
 
+### User-Contributed Story №2
+All workload with planet.pbf (from 12.04.2014) was succesfully completed on my home Apple iMac 27" under Ubuntu via Virtualbox (Core i5, 32 Gb RAM, 2x960 Gb Crucial M500 SSD's in RAID0 via LaCie Little Big Disk Thunderbolt)
+
+My poor 4-core CPU at 2.9 GHz was compensated by huge Linux swap of 900 Gb on fast SSD's
+sudo fallocate -l 900G /swapfile
+sudo chmod 600 /swapfile
+sudo mkswap /swapfile
+sudo swapon /swapfile
+(full article here: https://www.digitalocean.com/community/articles/how-to-add-swap-on-ubuntu-14-04)
+
+My .stxxl
+   disk=/tmp/stxxl,200000,syscall
+
+osrm-extract output the follow:
+
+osm@OSRM:~$ cd OSRM
+osm@OSRM:~/OSRM$ cd build
+osm@OSRM:~/OSRM/build$ ./osrm-extract /home/osm/world.pbf
+[info] Input file: world.pbf
+[info] Profile: profile.lua
+[info] Threads: 8
+[info] Using script profile.lua
+[STXXL-MSG] STXXL v1.3.1 (release)
+[STXXL-MSG] 1 disks are allocated, total space: 200000 MiB
+[info] Using turn restrictions
+[info] Found 3 exceptions to turn restrictions:
+[info]   motorcar
+[info]   motor_vehicle
+[info]   vehicle
+[info] Parsing in progress..
+[info] Parse Data Thread Finished
+[info] Parsing finished after 30715.2 seconds
+[extractor] Sorting used nodes        ... ok, after 143.888s
+[extractor] Erasing duplicate nodes   ... ok, after 139.396s
+[extractor] Sorting all nodes         ... ok, after 1714.05s
+[extractor] Sorting used ways         ... ok, after 26.8297s
+[extractor] Sorting restrctns. by from... ok, after 27.0008s
+[extractor] Fixing restriction starts ... ok, after 51.7519s
+[extractor] Sorting restrctns. by to  ... ok, after 0.514714s
+[extractor] Fixing restriction ends   ... ok, after 21.687s
+[info] usable restrictions: 239868
+[extractor] Confirming/Writing used nodes     ... ok, after 1361.9s
+[extractor] setting number of nodes   ... ok
+[extractor] Sorting edges by start    ... ok, after 823.143s
+[extractor] Setting start coords      ... ok, after 1745.91s
+[extractor] Sorting edges by target   ... ok, after 816.605s
+[extractor] Setting target coords     ... ok, after 2459.75s
+[extractor] setting number of edges   ... ok
+[extractor] writing street name index ... ok, after 2.49211s
+[info] Processed 466710264 nodes and 492962846 edges
+[debug] parsed 307841 blocks from pbf with 307843 groups
+[info] extraction finished after 39996.6s
+[info] To prepare the data for routing, run: ./osrm-prepare /home/osm/world.osrm
+
+osrm-prepare output to come.
