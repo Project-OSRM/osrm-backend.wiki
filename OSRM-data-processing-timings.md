@@ -75,12 +75,13 @@ This error occurs when the machine runs out of RAM.
 All workload with planet.pbf (from 12.04.2014) was succesfully completed on my home Apple iMac 27" under Ubuntu via Virtualbox (Core i5, 32 Gb RAM, 2x960 Gb Crucial M500 SSD's in RAID0 via LaCie Little Big Disk Thunderbolt)
 
 My poor 4-core CPU at 2.9 GHz was compensated by huge Linux swap of 900 Gb on fast SSD's
+```
 sudo fallocate -l 900G /swapfile
 sudo chmod 600 /swapfile
 sudo mkswap /swapfile
 sudo swapon /swapfile
 (full article here: https://www.digitalocean.com/community/articles/how-to-add-swap-on-ubuntu-14-04)
-
+```
 My .stxxl
    disk=/tmp/stxxl,200000,syscall
 
