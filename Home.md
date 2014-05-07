@@ -10,19 +10,24 @@ Open Source Routing Machine computes shortest paths in a graph. It was designed 
 
 Check out the online demo at : http://map.project-osrm.org/.
 
-* Installation & configuration
+1. Installation & configuration
  * [[Building OSRM|Building-OSRM]]
  * [[Running OSRM|Running-OSRM]]
  * [[OSRM on EC2|Building-and-Running-OSRM-on-EC2]]
+ * [[Deployment using Chef|Deployment-using-Chef]
+ * [[Configuring and using Shared Memory|Configuring-and-using-Shared-Memory]]
 * Demonstration
  * [[Demo server]]
  * [[Api usage policy|Api-usage-policy]]
+* Usage
+ * [[Data processing timings|OSRM-data-processing-timings]]
+ * [[Monitoring]]
 * Documentation
- * manpages
+  * [[Server api|Server-api]]
   * [[osrm.7]]
   * [[osrm-extract.1]]
   * [[osrm-prepare.1]]
- * [[osrm-routed.1]]
+  * [[osrm-routed.1]]
 * Developpement
  * [[Coding standards|Coding-Standards]]
  * [[Cucumber Test Suite|Cucumber-Test-Suite]]
