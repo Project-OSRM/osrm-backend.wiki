@@ -2,11 +2,11 @@
 
 Plugins exist to monitor all API functions, they are available at https://github.com/rodo/nagios-plugins-osrm
 
-## ## It provide the following check
+## It provide the following check
 
-* * * check_osrm!PORT
+* check_osrm!PORT
 
-* * * check_osrm_hello!PORT
+* check_osrm_hello!PORT
 
 * check_osrm_locate!PORT!LOCATION
 
