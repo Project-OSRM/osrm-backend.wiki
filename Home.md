@@ -24,6 +24,7 @@ Check out the online demo at : http://map.project-osrm.org/.
  * [[Monitoring]]
 * Documentation
   * [[Server api|Server-api]]
+  * [[Output json format|Output-json]]
   * [[osrm.7]]
   * Unix Man Pages
     * [[osrm-extract.1]]
