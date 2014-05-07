@@ -13,6 +13,9 @@ Described in [Descriptors/JSONDescriptor.h](https://github.com/DennisOSRM/Projec
 
 ## status_message
 
+* Found route between points
+* Cannot find route between points
+
 ## route_geometry
 
 ## route_instructions
