@@ -25,9 +25,10 @@ Check out the online demo at : http://map.project-osrm.org/.
 * Documentation
   * [[Server api|Server-api]]
   * [[osrm.7]]
-  * [[osrm-extract.1]]
-  * [[osrm-prepare.1]]
-  * [[osrm-routed.1]]
+  * Unix Man Pages
+    * [[osrm-extract.1]]
+    * [[osrm-prepare.1]]
+    * [[osrm-routed.1]]
 * Developpement
  * [[Coding standards|Coding-Standards]]
  * [[Cucumber Test Suite|Cucumber-Test-Suite]]
