@@ -18,6 +18,8 @@ Described in [Descriptors/JSONDescriptor.h](https://github.com/DennisOSRM/Projec
 
 ## route_geometry
 
+String, route encode with [[Encoded polyline algorithm|https://developers.google.com/maps/documentation/utilities/polylinealgorithm]]
+
 ## route_instructions
 
 Route instructions are returned in an array. Each part is an array of **8** fields
@@ -59,14 +61,18 @@ Array of via points, each via point is an array of coordinates: [lat, lon]
 
 ## hint_data
 
+* checksum : integer
+
+* locations : Array of locations
+
 # Alternatives
 If alternatives are requested (alt=true), following arrays may contain elements, one for each alternate route:
 
 ## alternative_geometries
-array of route_geometry
+Array of route_geometry
 
 ## alternative_instructions
-array of route_instructions
+Array of route_instructions
 
 ## alternative_summaries
 Array of route_summary
