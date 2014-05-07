@@ -14,7 +14,7 @@ Check out the online demo at : http://map.project-osrm.org/.
  * [[Building OSRM|Building-OSRM]]
  * [[Running OSRM|Running-OSRM]]
  * [[OSRM on EC2|Building-and-Running-OSRM-on-EC2]]
- * [[Deployment using Chef|Deployment-using-Chef]
+ * [[Deployment using Chef|Deployment-using-Chef]]
  * [[Configuring and using Shared Memory|Configuring-and-using-Shared-Memory]]
 * Demonstration
  * [[Demo server]]
