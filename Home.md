@@ -35,5 +35,6 @@ Check out the online demo at : http://map.project-osrm.org/.
 * Developpement
  * [[Coding standards|Coding-Standards]]
  * [[Cucumber Test Suite|Cucumber-Test-Suite]]
+ * [[Build matrix|OSRM-Build-Matrix-(develop-branch)]]
 * Contact
  * [[Mailing list|Mailing-list]]
