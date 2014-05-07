@@ -14,4 +14,4 @@ Plugins exist to monitor all API functions, they are available at https://github
 
 * check_osrm_viaroute!PORT!LOCATION_1!LOCATION_2
 
-* * * check_osrm_viaroute_result!PORT!LOCATION_1!LOCATION_2
+* check_osrm_viaroute_result!PORT!LOCATION_1!LOCATION_2
