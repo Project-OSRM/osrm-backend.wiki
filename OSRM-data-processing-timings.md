@@ -130,4 +130,68 @@ osm@OSRM:~/OSRM/build$ ./osrm-extract /home/osm/world.pbf
 [info] extraction finished after 39996.6s
 [info] To prepare the data for routing, run: ./osrm-prepare /home/osm/world.osrm
 ```
-osrm-prepare output to come.
+osrm-prepare output:
+
+```
+osm@osm:~/Project-OSRM/build$ ./osrm-prepare /home/osm/planet.osrm
+[info] Input file: planet.osrm
+[info] Restrictions file: planet.osrm.restrictions
+[info] Profile: profile.lua
+[info] Threads: 8
+[info] Importing n = 474303136 nodes 
+[info]  and 500969903 edges 
+[info] Graph loaded ok and has 500775953 edges
+[info] 253440 restrictions, 156106 bollard nodes, 591435 traffic lights
+[info] Generating edge-expanded graph representation
+[info] Removing graph geometry while preserving topology
+. 10% . 20% . 30% . 40% . 50% . 60% . 70% . 80% . 90% . 100%
+[info] removed 391713288 nodes
+[info] Geometry successfully removed:
+  compressed edges: 117868600
+  compressed geometries: 901295140
+  longest chain length: 15754
+  cmpr ratio: 0.130777
+  avg chain length: 7.64661
+[info] new nodes: 82589845, edges 217998514
+[info] Node compression ratio: 0.174129
+[info] Edge compression ratio: 0.217688
+[info] Identifying components of the road network
+. 10% . 20% . 30% . 40% . 50% . 60% . 70% . 80% . 90% . 100%
+[info] identified: 392139038 many components
+[info] generating edge-expanded nodes
+. 10% . 20% . 30% . 40% . 50% . 60% . 70% . 80% . 90% . 100%
+[info] Generated 500711920 nodes in edge-expanded graph
+[info] generating edge-expanded edges
+. 10% . 20% . 30% . 40% . 50% . 60% . 70% . 80% . 90% . 100%
+[info] Generated 500711920 edge based nodes
+[info] Node-based graph contains 206786534 edges
+[info] Edge-expanded graph ...
+[info]   contains 415987129 edges
+[info]   skips 318119 turns, defined by 252586 restrictions
+[info]   skips 177186228 U turns
+[info]   skips 199315 turns over barriers
+[info] building r-tree ...
+[info] constructing r-tree of 500711920 edge elements build on-top of 474303136 coordinates
+[info] finished r-tree construction in 6833.23 seconds
+[info] using software based CRC32 computation
+[info] CRC32: 0
+[info] writing node map ...
+[info] initializing contractor
+merged 631108 edges out of 831974258
+contractor finished initalization
+Contractor is using 4 threads
+initializing elimination PQ ...ok
+preprocessing 206786534 nodes .... 10% . 20% . 30% . 40% . 50% . 60% . [flush 135210318 nodes]  70% . 80% . 90% . 100%
+[info] Contraction took 33588.7 sec
+[info] Getting edges of minimized graph
+. 10% . 20% . 30% . 40% . 50% . 60% . 70% . 80% . 90% . 100%
+[info] Serializing compacted graph of 1161923091 edges
+[info] Building node array
+[info] Building edge array
+[info] Preprocessing : 220477 seconds
+[info] Expansion  : 2708.89 nodes/sec and 1181.02 edges/sec
+[info] Contraction: 6156.43 nodes/sec and 34592.7 edges/sec
+[info] finished preprocessing
+```
+
+Overall (extract+prepare planet) about 3-4 days on my setup.
