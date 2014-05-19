@@ -313,7 +313,7 @@ The above reply has a section _hint_data_. This gives (encoded) information abou
 ### Additional parameters
 A number of additional parameters can be appended to the query:
 
-* `&z={0,...,18}` specifies the zoom level and compresses the route geometry accordingly. Low zoom levels will also cause OSRM to ignore small isolated islands when picking the start/end location.
+* `&z={0,...,18}` specifies the zoom level and compresses the route geometry accordingly. Low zoom levels will also cause OSRM to ignore small isolated islands when picking the start/end location. The default value is **18**, which implies that when it is not specified in the query result may not found any road cause of using small unconnected part.
 
 * `&output={json, gpx}` format the output as JSON or GPX. [Default: JSON]
 
