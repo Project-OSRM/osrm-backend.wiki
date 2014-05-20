@@ -43,6 +43,10 @@ Example: ["Turn left","High Street",200,4,10,"200m","NE",22.5]
 
 * 7 - azimuth (float)
 
+## via_indices 
+
+is an integer array that contains the position of Start, End as also way points. This correspond to the position entry in route_instruction. In the time of writing there is a Bug so that this is not correspondent to the position of the route_instruction.  https://github.com/DennisOSRM/Project-OSRM/issues/1020
+
 ## route_summary
 
 * total_distance : (integer) total length in meters
