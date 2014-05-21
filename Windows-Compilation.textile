@@ -25,7 +25,7 @@ C:\Osrm\lib\boost>b2 ---build-type=complete
 </pre>
 
 * For x64 run in boost dir from a cmd prompt:
-<pre>C:\Osrm\lib\boost>boostrap
+<pre>C:\Osrm\lib\boost>bootstrap
 C:\Osrm\lib\boost>bjam toolset=msvc-9.0 address-model=64 ---build-type=complete stage
 </pre>
 
