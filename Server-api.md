@@ -323,6 +323,49 @@ A number of additional parameters can be appended to the query:
 
 * `&alt={true, false}` Return an alternative route [Default: true]
 
+## Distance tables
+
+Requesting distance tables is very similar to requesting a route. The general layout of a distance table query is the following:
+
+> http://server:5000/table?loc=_lat1_,_lon1_&loc=_lat2_,_lon2_&loc=_lat3_,_lon3_&loc=_lat4_,_lon4_&...&_latX_,_lonX_
+
+Consider the following example:
+
+> http://localhost:5000/table&loc=52.554070,13.160621&loc=52.431272,13.720654&52.554070,13.720654&loc=52.554070,13.160621&z=14
+
+gives the following resulting table:
+
+```JSON
+{
+    "distance_table": [
+        [
+            0,
+            26084,
+            22942,
+            26989
+        ],
+        [
+            26319,
+            0,
+            30810,
+            19607
+        ],
+        [
+            22782,
+            30482,
+            0,
+            37495
+        ],
+        [
+            27376,
+            19415,
+            37693,
+            0
+        ]
+    ]
+}
+```
+
 # API Usage Policy
 
 You are welcome to query our server for routes, if you adhere to the [API Usage Policy](API Usage Policy).
