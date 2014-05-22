@@ -366,6 +366,8 @@ gives the following resulting table:
 }
 ```
 
+The results are network distance, i.e. travel-time, in 10th of seconds.
+
 # API Usage Policy
 
 You are welcome to query our server for routes, if you adhere to the [API Usage Policy](API Usage Policy).
