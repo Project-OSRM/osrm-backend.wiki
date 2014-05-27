@@ -33,3 +33,6 @@ http://www.mapslow.eu/it/map/ Routing for Italy: car, bicycle and foot profiles 
 
 ### Citybot
 http://citybot.com using OSRM with OSM data as routing server for car and foot routing in San Francisco and San Diego (adding more cities soon)
+
+### Routific
+https://routific.com is Route Optimization as a Service, solving complex Vehicle Routing Problems through a simple API. Routific uses OSRM to generate the distance matrices.
