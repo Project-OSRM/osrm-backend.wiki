@@ -1,6 +1,5 @@
 ### Ubuntu 14.04+
 
-_**On Ubuntu 14.04 LTS
     sudo apt-get install build-essential git cmake pkg-config libprotoc-dev libprotobuf8 \
     protobuf-compiler libprotobuf-dev libosmpbf-dev libpng12-dev \
     libbz2-dev libstxxl-dev libstxxl-doc libstxxl1 libxml2-dev \
