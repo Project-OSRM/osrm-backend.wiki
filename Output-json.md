@@ -27,7 +27,8 @@ Route instructions are returned in an array. Each part is an array of **8** fiel
 
 Example: ["Turn left","High Street",200,4,10,"200m","NE",22.5]
 
-* 0 - driving directions : integer numbers as defined in the source file [DataStructures/TurnInstructions.h](https://github.com/DennisOSRM/Project-OSRM/blob/master/DataStructures/TurnInstructions.h).
+* 0 - driving directions : integer numbers as defined in the source file [DataStructures/TurnInstructions.h](https://github.com/DennisOSRM/Project-OSRM/blob/master/DataStructures/TurnInstructions.h).  
+(See also language specific formatting [here] (https://github.com/DennisOSRM/Project-OSRM-Web/blob/master/WebContent/localization/OSRM.Locale.en.js#L112-132)).
 
 * 1 - way name (string)
 
