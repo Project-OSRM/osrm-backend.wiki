@@ -63,4 +63,5 @@ http://bretth.dev.openstreetmap.org/osmosis-build/osmosis-latest.zip
 
 ---
 
-Batch files and source code patches are [available here](https://gist.github.com/DennisOSRM/23c17c4cb0d890f00cb7).
+- Batch files and source code patches are [available here](https://gist.github.com/DennisOSRM/23c17c4cb0d890f00cb7).
+- Support files are [available here](http://build.project-osrm.org)
