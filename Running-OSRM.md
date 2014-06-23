@@ -71,7 +71,7 @@ hsgrData=./map.osrm.hsgr
 nodesData=./map.osrm.nodes
 edgesData=./map.osrm.edges
 ramIndex=./map.osrm.ramIndex
-geometry=./geometry
+geometry=./map.osrm.geometry
 fileIndex=./map.osrm.fileIndex
 namesData=./map.osrm.names
 ```
