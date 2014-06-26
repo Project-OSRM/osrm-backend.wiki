@@ -9,6 +9,8 @@
 
 _**On Ubuntu 12.04 LTS you may run into this issue: https://github.com/DennisOSRM/Project-OSRM/issues/465**_
 
+_**On Ubuntu 12.04 you will be limited to OSRM tag v0.3.10 because later versions require Boost v1.49+ and installing this causes problems with libluabind-dev package.**_
+
     sudo apt-get install build-essential git cmake pkg-config libprotoc-dev libprotobuf7 \
     protobuf-compiler libprotobuf-dev libosmpbf-dev libpng12-dev \
     libbz2-dev libstxxl-dev libstxxl-doc libstxxl1 libxml2-dev \
