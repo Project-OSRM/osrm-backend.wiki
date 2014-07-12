@@ -121,6 +121,10 @@ To compile the source on a Mac, please install the [homebrew](http://mxcl.github
 
 `brew install boost git cmake protobuf libzip libstxxl libxml2 osm-pbf lua luajit luabind tbb`
 
+To be able to compile tools: 
+
+`brew install GDAL`
+
 To be able to run cucumber tests:
 
     brew install osmosis
