@@ -32,7 +32,7 @@ Check out the online demo at : http://map.project-osrm.org/.
     * [[osrm-routed.1]]
   * Internals
     * [[Graph representation|Graph-representation]]
-* Developpement
+* Development
  * [[Coding standards|Coding-Standards]]
  * [[Cucumber Test Suite|Cucumber-Test-Suite]]
  * [[Build matrix|OSRM-Build-Matrix-(develop-branch)]]
