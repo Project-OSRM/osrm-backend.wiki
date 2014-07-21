@@ -2,7 +2,7 @@
 
 Fetch the source code form GitHub repository
 
-`git clone https://github.com/DennisOSRM/Project-OSRM.git`
+`git clone https://Project-OSRM/osrm-backend.git`
 
 Compilation of the master branch source is done through cmake. The following commands will build OSRM:
 
@@ -23,7 +23,7 @@ It accepts several optional parameters.
 * `-DWITH_TOOLS=1` to compile any further tools. Usually not needed.
 
 ### Red Hat Enterprise Linux, Fedora, or CentOS
---> See [this](https://github.com/DennisOSRM/Project-OSRM/issues/437) issue about CentOS/RHEL 6 compiler versions.
+--> See [this](https://github.com/Project-OSRM/osrm-backend/issues/437) issue about CentOS/RHEL 6 compiler versions.
 
 If compiling on Red Hat Enterprise Linux, Fedora, or CentOS then you will need to enable the EPEL repositories in order to satisfy dependencies.
 
