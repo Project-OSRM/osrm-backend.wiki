@@ -13,7 +13,7 @@ Older unsopported variants:
 3. CMake 
  - http://www.cmake.org/cmake/resources/software.html
 (check "Add CMAKE to system path" when installing)
-4. I recommend Far Manager to simplify life under Windows Command Line.
+4. [Far Manager](http://www.farmanager.com/) may simplify things with the Windows command prompt
 
 --------------
 
