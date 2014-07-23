@@ -12,7 +12,7 @@ Older unsopported variants:
 (check "use Git from the Windows command prompt" when installing)
 3. CMake 
  - http://www.cmake.org/cmake/resources/software.html
-(check "ADD TO SYSTEM PATH" when installing)
+(check "Add CMAKE to system path" when installing)
 4. I recommend Far Manager to simplify life under Windows Command Line.
 
 --------------
