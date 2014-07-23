@@ -7,7 +7,7 @@ To start compiling we need following software installed:
 Older unsopported variants:
  -  Windows SDK 7.1 :   http://www.microsoft.com/en-us/download/details.aspx?id=8279
 2. Git for Windows:
- - http://code.google.com/p/msysgit/downloads/list?q=full+installer+official+git
+ - http://msysgit.github.io/
 (also includes msys linux-like command prompt)
 (check "run Git from Windows command line" when installing)
 3. CMake 
