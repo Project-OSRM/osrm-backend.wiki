@@ -9,9 +9,9 @@ Older unsopported variants:
 2. Git for Windows:
  - http://msysgit.github.io/
 (also includes msys linux-like command prompt)
-(check "run Git from Windows command line" when installing)
+(check "use Git from the Windows command prompt" when installing)
 3. CMake 
- -http://www.cmake.org/cmake/resources/software.html
+ - http://www.cmake.org/cmake/resources/software.html
 (check "ADD TO SYSTEM PATH" when installing)
 4. I recommend Far Manager to simplify life under Windows Command Line.
 
