@@ -331,7 +331,7 @@ Requesting distance tables is very similar to requesting a route. The general la
 
 Consider the following example:
 
-> http://localhost:5000/table?loc=52.554070,13.160621&loc=52.431272,13.720654&52.554070,13.720654&loc=52.554070,13.160621&z=14
+> http://localhost:5000/table?loc=52.554070,13.160621&loc=52.431272,13.720654&loc=52.554070,13.720654&loc=52.554070,13.160621&z=14
 
 gives the following resulting table:
 
