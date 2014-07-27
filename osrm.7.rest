@@ -69,7 +69,8 @@ SERVER API
        The  service  api  is similar to query strings for HTTP. Three types of
        query are possible:
 
-              locate Takes latitude and longitude and returns the nearest node
+              locate 
+                     Takes latitude and longitude and returns the nearest node
                      in the data to that point.
 
               nearest
@@ -79,6 +80,10 @@ SERVER API
               viaroute
                      Takes multiple latitude, longitude points, and returns  a
                      route from the first, through to the last.
+
+              table
+                     Takes multiple latitude, longitude points, and returns a
+                     distance matrix for each point.
 
 SEE ALSO
        osrm-extract(1), osrm-prepare(1), osrm-routed(1), osrm-components(1)
