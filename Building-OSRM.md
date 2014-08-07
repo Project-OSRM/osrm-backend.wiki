@@ -2,7 +2,7 @@
 
 Fetch the source code form GitHub repository
 
-`git clone https://Project-OSRM/osrm-backend.git`
+`git clone https://github.com/Project-OSRM/osrm-backend.git`
 
 Compilation of the master branch source is done through cmake. The following commands will build OSRM:
 
