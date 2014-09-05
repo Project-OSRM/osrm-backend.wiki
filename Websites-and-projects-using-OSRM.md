@@ -40,8 +40,8 @@ https://routific.com is Route Optimization as a Service, solving complex Vehicle
 ### GetPeers
 http://getpeers.com A free map.
 
-### OSM Chile (in development)
-using OSRM with OSM data as routing server for car, bicycle and foot routing in Chile
+### OpenStreetMap Chile Site(in development)
+using OSRM with OSM data(only Chilean data) as routing server for car, bicycle and foot routing in Chile
 http://jpizarrom.github.io/osm-chile/
 http://osrm-chile-car.herokuapp.com/viaroute
 http://osrm-chile-bicycle.herokuapp.com/viaroute
