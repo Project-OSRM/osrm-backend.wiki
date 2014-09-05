@@ -1,0 +1,48 @@
+# Websites and projects using OSRM
+
+Are you using OSRM for a website or otherwise? Then add your project here!
+
+### Main OSRM Routing Site
+http://map.project-osrm.org/
+Worldwide routing with updated every 12 hours.
+
+### IBikeCPH bicycle router
+http://ibikecph.dk/en
+Bike routing for Denmark.
+It's a Rails app using jQuery, Coffeescript and Backbone.js. OSRM runs on a separate Ubuntu 12 virtual machine. There's a custom tile server (choose ibikecph as the layer), although the actual map design is not done yet.
+
+### cycle.travel bicycle route
+http://cycle.travel/map
+Cycle routing for the UK. Custom OSRM installation with elevation and route relation support, bespoke cartography, and ability to export routes as PDF or GPX. Integrated into the wider site for city guide and leisure route guide support.
+
+### Identifying isolated "islands" in the OSM car network.
+http://www.openstreetmap.org/user/DennisL/diary
+OSRM is used to identify isolated "islands" in the OSM car network. The layer can be viewed in GeoFabrik's OSM Inspector tool, as well as on the OSRM map page.
+
+### Routing for a Leisurely Pace - Switzerland
+http://osm.lonvia.de/swissroute/ Routing site for Switzerland that offers different routing profiles for bikers and pedestrians. It is more or less a clone of the main site but uses its own set of profile rules. The routing profiles are available [on github](https://github.com/lonvia/cbf-routing-profiles).
+
+### Routing for Poland - UMP Project
+http://trasy.ump.waw.pl/ Routing site for UMPpcPL http://www.ump.waw.pl/en/index.html. Car and bike routing are updated daily. It does not use OSM data.
+
+### Routing for the Island of La Reunion - OSRM 974
+http://geotribu.net/applications/OSRM_leaflet_974/main.html Routing for the french Island of La Reunion. 
+
+### Routing for Italy
+http://www.mapslow.eu/it/map/ Routing for Italy: car, bicycle and foot profiles are available.
+
+### Citybot
+http://citybot.com using OSRM with OSM data as routing server for car and foot routing in San Francisco and San Diego (adding more cities soon)
+
+### Routific
+https://routific.com is Route Optimization as a Service, solving complex Vehicle Routing Problems through a simple API. Routific uses OSRM to generate the distance matrices.
+
+### GetPeers
+http://getpeers.com A free map.
+
+### OSM Chile (in development)
+using OSRM with OSM data as routing server for car, bicycle and foot routing in Chile
+http://jpizarrom.github.io/osm-chile/
+http://osrm-chile-car.herokuapp.com/viaroute
+http://osrm-chile-bicycle.herokuapp.com/viaroute
+http://osrm-chile-foot.herokuapp.com/viaroute
