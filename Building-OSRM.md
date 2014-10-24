@@ -1,6 +1,6 @@
 ###Fetch the source 
 
-Fetch the source code form GitHub repository
+Fetch the source code from GitHub repository
 
 `git clone https://github.com/Project-OSRM/osrm-backend.git`
 
