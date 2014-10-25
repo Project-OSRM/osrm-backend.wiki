@@ -42,7 +42,7 @@ disk=full_disk_filename,capacity,access_method
 
 An example config file looks like this: disk=/tmp/stxxl,25000,syscall
 
-It is generally a good idea to have the planet file on a seperate partition since this avoids a large number of concurrent (read: slow, thanks Dennis S.) read/write disk accesses.
+It is generally a good idea to have the planet file on a separate partition since this avoids a large number of concurrent (read: slow, thanks Dennis S.) read/write disk accesses.
 ## Creating the Hierarchy
 
 The so-called Hierarchy is a lot of precomputed data, that enables the routing engine to find shortest path within short time. It is created by the the command-line
