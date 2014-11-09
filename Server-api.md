@@ -4,7 +4,7 @@ OSRM (partially) implements _HTTP 1.1_ and serves queries much like normal web s
 
 ## Available Services 
 
-OSRM features three services currenty. These are:
+OSRM features three services currently. These are:
 
 1. Location of a nearest node of the road network to a given coordinate (_locate_).
 2. Location of a nearest point on any street segment of the road network for a given coordinate. (_nearest_)
@@ -13,15 +13,15 @@ OSRM features three services currenty. These are:
 ## Anatomy of the query string
 The general layout of a query is much like [query strings](http://en.wikipedia.org/wiki/Query_string) for http. Once OSRM is started it listens for incoming connections. Let's assume a server called _server_ listens on port 5000. 
 
-The any service can be queried through
+Then any service can be queried through
 
 > http://server:5000/_service_?param1=value&param2=value&...&paramX=value
 
 ## Location Queries
 
-Locating points on the road network can be done either by using the command _nearest_ or _locate_. If you are unsure whether to use the _neareast_ or the _locate_ service, then rule of thumb says you should use _nearest_.
+Locating points on the road network can be done either by using the command _nearest_ or _locate_. If you are unsure whether to use the _nearest_ or the _locate_ service, then rule of thumb says you should use _nearest_.
 
-The nearest neighbor locationing relies on an external memory data structure on the harddrive. To keep the number of disk accesses low, it searches only a limited area around the input coordinate.
+The nearest neighbor locationing relies on an external memory data structure on the hard drive. To keep the number of disk accesses low, it searches only a limited area around the input coordinate.
 
 
 ### Locating a Node
@@ -71,7 +71,7 @@ The answer that is returned looks like this:
 
 ### Additional parameters (JSONP)
 
-Using the syntax above, the answer comes formatted as JSON, which can be further processed by many programming languages without much futher ado. The output can also be formatted as JSONP, e.g. 
+Using the syntax above, the answer comes formatted as JSON, which can be further processed by many programming languages without much further ado. The output can also be formatted as JSONP, e.g. 
 
 > http://server:5000/nearest?52.555485441735&13.342227642887&jsonp=function
 
@@ -298,7 +298,7 @@ alternative_summaries: Array of route_summary
 alternative_names: Array of route_name
 
 ### Hinting coordinates
-The above reply has a section _hint_data_. This gives (encoded) information about the true start and endpoints. If a route quere is very similar the previous one, this can give the answer faster. 
+The above reply has a section _hint_data_. This gives (encoded) information about the true start and endpoints. If a route query is very similar the previous one, this can give the answer faster. 
 
 **Any client implementing the API is supposed to adhere to the following:**
 
