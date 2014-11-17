@@ -260,3 +260,75 @@ save following as script and run:
 ### Windows
 
 [[Windows Compilation]]
+
+
+### Centos 7 64 Bit
+
+yum install epel-release
+yum install wget
+yum install  libxml2-devel boost-devel boost-regex bzip2-devel \
+     libzip-devel  protobuf-devel protobuf-lite protobuf-lite-devel \
+      lua-devel.x86_64 cmake boost-build boost-jam tbb-devel
+yum install patch openmpi
+
+INSTALL STXXL
+cd /tmp
+git clone http://github.com/stxxl/stxxl.git
+cd stxx
+mkdir debug
+cd debug
+cmake -DCMAKE_BUILD_TYPE=Debug -DCMAKE_INSTALL_PREFIX=/opt/osrm_infrastructure/stxx -DBUILD_STATIC_LIBS=ON ..
+make -j4 && make install
+
+cd..
+mkdir release; cd release
+cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/opt/osrm_infrastructure/stxx -DBUILD_STATIC_LIBS=ON  ..
+make -j4 && make install  
+
+
+LUABIND
+cd /tmp
+wget http://sourceforge.net/projects/luabind/files/luabind/0.9.1/luabind-0.9.1.tar.gz
+tar -zxvf luabind-0.9.1.tar.gz 
+cd luabind-0.9.1/
+## Need to modify line 84 of Jamroom to use lib64 instead of lib
+vi Jamroot
+:84
+Change this line    local lib = $(prefix)/lib ;  
+to look like this:
+    local lib = $(prefix)/lib64 ;
+
+git clone https://gist.github.com/2011636.git
+patch -p1 < ./2011636/luabind_boost.patch
+bjam install --prefix=/opt/osrm_infrastructure/luabind-0.9.1
+
+
+LUAJit
+cd /tmp
+wget http://luajit.org/download/LuaJIT-2.0.2.tar.gz
+tar -zxvf LuaJIT-2.0.2.tar.gz
+cd LuaJIT-2.0.2
+make install PREFIX=/opt/osrm_infrastructure/LuaJIT-2.0.2
+
+
+OSM BINARY
+cd /tmp
+git clone https://github.com/scrosby/OSM-binary.git
+cd OSM-binary
+mkdir build
+cd build
+cmake ..
+make
+make install
+
+OSRM
+cd /opt
+wget -O Project-OSRM-0.3.7.zip https://github.com/DennisOSRM/Project-OSRM/archive/v0.3.7.zip
+unzip v0.3.7.zip
+cd osrm-backend
+sed -i 's| -pedantic||' CMakeLists.txt
+mkdir build; cd build
+cmake  -DLUABIND_INCLUDE_DIR=/opt/osrm_infrastructure/luabind-0.9.1/include -DLUABIND_LIBRARY=/opt/osrm_infrastructure/luabind-0.9.1/lib/libluabindd.so \
+       -DLUAJIT_LIBRARIES=/opt/osrm_infrastructure/LuaJIT-2.0.2/lib/libluajit-5.1.so -DLUAJIT_INCLUDE_DIR=/opt/osrm_infrastructure/LuaJIT-2.0.2/include/ \
+       -DSTXXL_LIBRARY=/opt/osrm_infrastructure/stxx/lib/libstxxl.a -DSTXXL_INCLUDE_DIR=/opt/osrm_infrastructure/stxx/include  -DOSMPBF_LIBRARY=/usr/local/lib/libosmpbf.a -DOSMPBF_INCLUDE_DIR=/usr/local/include/ -DBOOST_LIBRARYDIR=/usr/lib64 ..
+
