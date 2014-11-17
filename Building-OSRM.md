@@ -271,7 +271,7 @@ yum install  libxml2-devel boost-devel boost-regex bzip2-devel \
       lua-devel.x86_64 cmake boost-build boost-jam tbb-devel
 yum install patch openmpi
 
-#INSTALL STXXL
+#### INSTALL STXXL
 cd /tmp
 git clone http://github.com/stxxl/stxxl.git
 cd stxx
@@ -286,7 +286,7 @@ cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/opt/osrm_infrastructure
 make -j4 && make install  
 
 
-#LUABIND
+#### LUABIND
 cd /tmp
 wget http://sourceforge.net/projects/luabind/files/luabind/0.9.1/luabind-0.9.1.tar.gz
 tar -zxvf luabind-0.9.1.tar.gz 
@@ -303,7 +303,7 @@ patch -p1 < ./2011636/luabind_boost.patch
 bjam install --prefix=/opt/osrm_infrastructure/luabind-0.9.1
 
 
-#LUAJit
+#### LUAJit
 cd /tmp
 wget http://luajit.org/download/LuaJIT-2.0.2.tar.gz
 tar -zxvf LuaJIT-2.0.2.tar.gz
@@ -311,7 +311,7 @@ cd LuaJIT-2.0.2
 make install PREFIX=/opt/osrm_infrastructure/LuaJIT-2.0.2
 
 
-#OSM BINARY
+#### OSM BINARY
 cd /tmp
 git clone https://github.com/scrosby/OSM-binary.git
 cd OSM-binary
@@ -321,7 +321,7 @@ cmake ..
 make
 make install
 
-#OSRM
+#### OSRM
 cd /opt
 wget -O Project-OSRM-0.3.7.zip https://github.com/DennisOSRM/Project-OSRM/archive/v0.3.7.zip
 unzip v0.3.7.zip
