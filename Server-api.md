@@ -73,7 +73,7 @@ The answer that is returned looks like this:
 
 Using the syntax above, the answer comes formatted as JSON, which can be further processed by many programming languages without much further ado. The output can also be formatted as JSONP, e.g. 
 
-> http://server:5000/nearest?52.555485441735&13.342227642887&jsonp=function
+> http://server:5000/nearest?loc=52.555485441735,13.342227642887&jsonp=function
 
 returns the JSON output wrapped by _function()_, which is easily processable by Javascript:
 
