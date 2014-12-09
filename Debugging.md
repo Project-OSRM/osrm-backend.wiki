@@ -40,6 +40,7 @@ Varies in the severity:
 2. The route looks plausible, but is longer than expected.
 
 Causes:
+
 1. Connectivity problems
 
 2. The measurement of  "how good is a route" differs from the user as to what is specified in the profile.
