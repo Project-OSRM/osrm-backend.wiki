@@ -37,5 +37,6 @@ Check out the online demo at : http://map.project-osrm.org/.
  * [[Coding standards|Coding-Standards]]
  * [[Cucumber Test Suite|Cucumber-Test-Suite]]
  * [[Build matrix|OSRM-Build-Matrix-(develop-branch)]]
+ * [[Debugging routing errors|Debugging]]
 * Contact
  * [[Mailing list|Mailing-list]]
