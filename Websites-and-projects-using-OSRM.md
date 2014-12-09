@@ -46,3 +46,8 @@ http://jpizarrom.github.io/osm-chile/
 http://osrm-chile-car.herokuapp.com/viaroute
 http://osrm-chile-bicycle.herokuapp.com/viaroute
 http://osrm-chile-foot.herokuapp.com/viaroute
+
+### OSMBonusPack
+[OSMBonusPack](https://code.google.com/p/osmbonuspack) is an Android library to develop applications using OSM maps. It provides a routing API based on OSRM service. 
+
+This can be seen in action through the demo application, [OSMNavigator](https://code.google.com/p/osmbonuspack/wiki/OSMNavigator)
