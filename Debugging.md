@@ -3,6 +3,7 @@
 Problems with routing in general fall into one of two categories:
 
 1. Problems with the data
+
 2. Problems with the routing algorithm
 
 Speaking from experience, the second case is extremely less likely.
@@ -35,10 +36,12 @@ Varies in the severity:
 
 1. Obviously inefficient routing, instead of taking a straight 10 meter segment the routing
    		takes 2km detour.
+
 2. The route looks plausible, but is longer than expected.
 
 Causes:
 1. Connectivity problems
+
 2. The measurement of  "how good is a route" differs from the user as to what is specified in the profile.
        For example, some profiles might add very high penalties for crossing toll booths. The resulting route will
        typically take detours. So it will not be the fastest route, but optimal in a sense that is less
@@ -51,6 +54,7 @@ Causes:
 Causes:
 
 1. There should be a barrier in the OSM data, but it is actually not there.
+
 2. There is a barrier in the data, but the profile OSRM uses does not consider it.
 
 ### Routing time is higher than expected
