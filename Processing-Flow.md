@@ -389,7 +389,7 @@ A list of EdgeBasedEdges is build, representing all the possible moves in the ne
  | 6     | 6      | 4      | 6    | true    | false     | # cb-ba
  | 7     | 7      | 2      | 7    | true    | false     | # ce-ed
  | 8     | 2      | 1      | 8    | true    | false     | # ed-de
- | 9     | 8      | 0      | 9    | true    | false     | # ec-cb
+ | 9     | 8      | 0      | 9    | true    | false     | # ec-cd
  | 10    | 8      | 6      | 10   | true    | false     | # ec-cb
 ```
 
