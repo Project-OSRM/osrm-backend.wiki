@@ -103,3 +103,9 @@ The routing engine can not know whether they are supposed to be connected or not
 even if they are placed perfectly on top of each other.
 
 **How to resolve**: Open it in iD or JOSM and connect the concerning street segments.
+
+#### Using the small components layer
+
+During each data update, the network is analyzed for badly reachable portions. There's a tile layer available that visualizes identified issues on z14+: http://tools.geofabrik.de/osmi/tiles/routing_i/{z}/{x}/{y}.png
+
+The layer can also be shown through the OSRM demo UI.
