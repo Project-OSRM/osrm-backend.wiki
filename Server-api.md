@@ -9,6 +9,7 @@ OSRM features three services currently. These are:
 1. Location of a nearest node of the road network to a given coordinate (_locate_).
 2. Location of a nearest point on any street segment of the road network for a given coordinate. (_nearest_)
 3. Computation of a shortest path on the road network between two coordinates given an ordered list of via points (_viaroute_).
+4. Computation of distance tables. Given a list of locations a matrix is returned containing the travel time for all combinations of trips.
 
 ## Anatomy of the query string
 The general layout of a query is much like [query strings](http://en.wikipedia.org/wiki/Query_string) for http. Once OSRM is started it listens for incoming connections. Let's assume a server called _server_ listens on port 5000. 
