@@ -109,7 +109,8 @@ Use the following command to install the dependencies (git is used to fetch the 
     sudo apt-get install git g++ cmake libboost-dev libboost-filesystem-dev libboost-thread-dev \
     libboost-system-dev libboost-regex-dev libstxxl-dev libxml2-dev libsparsehash-dev libbz2-dev \
     zlib1g-dev libzip-dev libgomp1 libpng-dev libprotoc7 libprotobuf-dev protobuf-compiler liblua5.1-0-dev \
-    libluabind-dev pkg-config libosmpbf-dev libgdal-dev libboost-program-options-dev
+    libluabind-dev pkg-config libosmpbf-dev libgdal-dev libboost-program-options-dev libboost-iostreams-dev \
+    libboost-program-options-dev libboost-test-dev libtbb-dev
 
 ###Ubuntu
 
