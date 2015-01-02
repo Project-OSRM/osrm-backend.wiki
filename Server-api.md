@@ -274,14 +274,7 @@ The output is formatted as JSON. In this example, the route Germany and has no v
     "alternative_indices": [
         0,
         45
-    ],
-    "hint_data": {
-        "checksum": 1830839397,
-        "locations": [
-            "_HVkAwXTZQPVDgAAAAAAACUAAAAAAAAAJQAAADa5eQLQBv4C79WCAAAAAMA",
-            "uK0mAJSmrgNlKQAAEAAAADcAAAAAAAAAAAAAAP____9YCP4CUvaCAAAAAAA"
-        ]
-    }
+    ]
 }
 ```
 
@@ -297,19 +290,6 @@ alternative_geometries: array of route_geometry
 alternative_instructions: array of route_instructions
 alternative_summaries: Array of route_summary
 alternative_names: Array of route_name
-
-### Hinting coordinates
-The above reply has a section _hint_data_. This gives (encoded) information about the true start and endpoints. If a route query is very similar the previous one, this can give the answer faster. 
-
-**Any client implementing the API is supposed to adhere to the following:**
-
-* Append `&checksum=...` to the URI where ... is the checksum in _hint_data.checksum_ from the previous request.
-
-* Furthermore append `&hint=...` after each `&loc=...` parameter if it did not change from the previous request, respectively.
-
-* If a coordinate has changed, then don't give any hint for that particular coordinate.
-
-* Hints have to be placed directly behind the corresponding `&loc=...` parameter.
 
 ### Additional parameters
 A number of additional parameters can be appended to the query:
