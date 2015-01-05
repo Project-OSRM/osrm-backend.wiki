@@ -351,6 +351,10 @@ gives the following resulting table:
 
 The results are network distance, i.e. travel-time, in 10th of seconds.
 
+# HTTP Pipelining
+
+As noted at the top of this page, OSRM only partially implements _HTTP 1.1_. Notably absent is support for [_pipelining_](http://en.wikipedia.org/wiki/HTTP_pipelining), which allows multiple requests to be served over a single socket. [OSRM Issue #531](/Project-OSRM/osrm-backend/issues/531) has some documented workarounds.
+
 # API Usage Policy
 
 You are welcome to query our server for routes, if you adhere to the [API Usage Policy](API Usage Policy).
