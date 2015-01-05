@@ -304,6 +304,8 @@ A number of additional parameters can be appended to the query:
 
 * `&alt={true, false}` Return an alternative route [Default: true]
 
+* `&geometry={true, false}` Return route geometry [Default: true]
+
 ## Distance tables
 
 Requesting distance tables is very similar to requesting a route. The general layout of a distance table query is the following:
