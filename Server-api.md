@@ -298,7 +298,7 @@ A number of additional parameters can be appended to the query:
 
 * `&output={json, gpx}` format the output as JSON or GPX. [Default: JSON]
 
-* `&jsonp=_function_`
+* `&jsonp=_function_` See [Additional parameters (JSONP)](#additional-parameters-jsonp)
 
 * `&instructions={true, false}` Return route instructions for each route  [Default: false]
 
