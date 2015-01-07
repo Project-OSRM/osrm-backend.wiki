@@ -78,7 +78,7 @@ Debian Squeeze ships with boost 1.42 but 1.44+ is required by OSRM.
 
 I just managed to build OSRM successfully on Debian Squeeze compiling boost-1.53 myself first.
 
-Use g++-4.3 (g++-4.4 caused some problems with luabindings as reported here https://svn.boost.org/trac/boost/ticket/6631)
+Use g++ >= 4.8 (support for GCC 4.7 was dropped with OSRM release v4.4.0)
 
 Your need to specify your boost location for cmake, e.g.:
 
