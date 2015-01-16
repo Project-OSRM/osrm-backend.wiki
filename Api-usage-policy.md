@@ -1,6 +1,6 @@
 We are in principle happy for our demo server to be queried from external users. We don't give any guarantees though and expect anyone to adhere to the following rules:
 
-* Excessive use (e.g. distance tables) is not allowed.
+* Excessive use (e.g. distance tables by requesting individual distances) is not allowed. See below for how to do this properly.
 * Clearly display appropriate data license attribution ([ODbL](http://opendatacommons.org/licenses/odbl/)) and the source of your routes ([OSRM](http://project-osrm.org)).
 * Valid User-Agent identifying application. Faking another app's User-Agent WILL get you blocked.
 * If known, a valid HTTP Referer. See [Wikipedia](http://en.wikipedia.org/wiki/HTTP_referer) for an explanation.
@@ -14,7 +14,9 @@ We expect all external users to [implement the API](https://github.com/DennisOSR
 
 # Distance Tables
 
-Distance table computation is not allowed. It is regarded as excessive usage.
+Distance table computation by requesting a quadratic number of individual distances is not allowed. It is regarded as excessive usage.
+
+Instead use the `table` API call.
 
 # Server name
 
