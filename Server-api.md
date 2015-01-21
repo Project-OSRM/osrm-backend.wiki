@@ -280,7 +280,7 @@ The output is formatted as JSON. In this example, the route Germany and has no v
 
 The geometry of the route is transferred in encoded form. See [here](http://code.google.com/apis/maps/documentation/utilities/polylinealgorithm.html) for a definition of the format. The route geometry is compressed with a precision of six digits. See [here](https://github.com/DennisSchiefer/Project-OSRM-Web/blob/develop/WebContent/routing/OSRM.RoutingGeometry.js) for a proper JavaScript implementation.
 
-Driving directions are given as integer numbers as defined in the source file [DataStructures/TurnInstructions.h](https://github.com/DennisOSRM/Project-OSRM/blob/master/DataStructures/TurnInstructions.h).
+Driving directions are given as integer numbers as defined in the source file [data_structures/turn_instructions.hpp](https://github.com/Project-OSRM/osrm-backend/blob/master/data_structures/turn_instructions.hpp).
 
 All the fields are described in [[Output Json]]
 
