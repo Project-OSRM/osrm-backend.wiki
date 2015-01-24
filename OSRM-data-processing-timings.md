@@ -195,3 +195,19 @@ preprocessing 206786534 nodes .... 10% . 20% . 30% . 40% . 50% . 60% . [flush 13
 ```
 
 Overall (extract+prepare planet) about 3-4 days on my setup.
+
+### User-Contributed Story №3
+
+* Hardware: Dual Socket, 16 Opteron cores, 160 GB RAM, shared storage (so there may be some runtime fluctuations due to that).
+* Software: OSRM 4.5.0, Ubuntu 14.04; Full Planet 2015-01-21
+
+Profile car.lua:
+* extract: 06:06, peak memory usage: 8 GB; results in a 23 GB .osrm file
+* prepare: 07:58, peak memory usage: 120 GB
+* routed: eats 29 GB memory after startup
+
+Profile cbf-routing-profiles/bike-touring.lua:
+* extract: 07:36, peak memory usage: 8 GB
+* prepare: 20:35, peak memory usage: 146 GB (and possibly a few bytes of swap)
+* routed: eats 40 GB memory after startup
+* stxxl-file was around 150 GB (no exact numbers, sorry)
