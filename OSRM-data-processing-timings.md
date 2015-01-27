@@ -202,7 +202,7 @@ Overall (extract+prepare planet) about 3-4 days on my setup.
 * Software: OSRM 4.5.0, Ubuntu 14.04; Full Planet 2015-01-21
 
 Profile car.lua:
-* extract: 06:06, peak memory usage: 8 GB; results in a 23 GB .osrm file
+* extract: 06:06 (6 hours and 6 minutes), peak memory usage: 8 GB; results in a 23 GB .osrm file
 * prepare: 07:58, peak memory usage: 120 GB
 * routed: eats 29 GB memory after startup
 
@@ -211,3 +211,8 @@ Profile cbf-routing-profiles/bike-touring.lua:
 * prepare: 20:35, peak memory usage: 146 GB (and possibly a few bytes of swap)
 * routed: eats 40 GB memory after startup
 * stxxl-file was around 150 GB (no exact numbers, sorry)
+
+Profile bicycle.lua:
+* extract: 07:56, peak memory usage: 8 GB; results in a 33 GB .osrm file
+* prepare: 13:57, peak memory usage: 138 GB
+* routed: eats 43 GB RAM after startup
