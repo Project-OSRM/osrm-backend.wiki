@@ -58,26 +58,11 @@ See also the config files page for additional parameters to configure the extrac
 
 If you run the command
 
-    ./osrm-routed
+    ./osrm-routed map.osrm
 
-without any parameters, it is fully controlled by a config file named server.ini. A sample server.ini file is as follows
+it will pick up all dependent files - assuming they are in the same directory.
 
-```
-Threads = 4
-IP = 0.0.0.0
-Port = 5000
-
-hsgrData=./map.osrm.hsgr
-nodesData=./map.osrm.nodes
-edgesData=./map.osrm.edges
-ramIndex=./map.osrm.ramIndex
-geometry=./map.osrm.geometry
-fileIndex=./map.osrm.fileIndex
-namesData=./map.osrm.names
-```
-
-
-See also the config files page for the parameters. If you run
+If you run
 
 ```
 ./osrm-routed --help
