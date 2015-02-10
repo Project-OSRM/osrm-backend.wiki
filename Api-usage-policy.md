@@ -10,7 +10,7 @@ We are in principle happy for our demo server to be queried from external users.
 We expect all external users to [implement the API](https://github.com/DennisOSRM/Project-OSRM/wiki/Server-api) as efficiently as possible. The following is a must:
 
 * the coordinate hinting mechanism needs to be implemented.
-* The route geometry is compressed by an implementation of [Googles Polyline Algorithm Format](http://code.google.com/apis/maps/documentation/utilities/polylinealgorithm.html) with a precision of six digits. See [here](https://github.com/DennisSchiefer/Project-OSRM-Web/blob/develop/WebContent/routing/OSRM.RoutingGeometry.js) for a proper JavaScript implementation.
+* The route geometry is compressed by an implementation of [Googles Polyline Algorithm Format](http://code.google.com/apis/maps/documentation/utilities/polylinealgorithm.html) with a precision of six digits rather than the Google and OpenLayers default of five digits.  See [here](https://github.com/DennisSchiefer/Project-OSRM-Web/blob/develop/WebContent/routing/OSRM.RoutingGeometry.js) for a proper JavaScript implementation. To decode the geometry with OpenLayers pass a `factor:1e6` option to the `ol.format.Polyline` constructor.
 
 # Distance Tables
 
