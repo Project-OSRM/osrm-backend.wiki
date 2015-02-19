@@ -43,7 +43,7 @@ To compile on Fedora 20 you will need to first install the following dependencie
 sudo yum install libxml2-devel boost-devel boost-regex bzip2-devel \
      libzip-devel stxxl-devel protobuf-devel protobuf-lite protobuf-lite-devel \
      lua.x86_64 lua-devel.x86_64 luajit.x86_64 luajit-devel.x86_64 \
-     luabind.x86_64 luabind-devel.x86_64
+     luabind.x86_64 luabind-devel.x86_64 expat expat-devel tbb tbb-devel
 ```
 
 Afterwards, you will need to install OSM-binary, to get osmpbf:
