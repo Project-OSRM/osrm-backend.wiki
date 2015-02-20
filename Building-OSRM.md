@@ -120,7 +120,11 @@ Use the following command to install the dependencies (git is used to fetch the 
 ### Mac OS X 10.7.1, 10.8.2
 To compile the source on a Mac, please install the [homebrew](http://mxcl.github.com/homebrew/) package system. It will provide all necessary dependencies:
 
-`brew install boost git cmake protobuf libzip libstxxl libxml2 osm-pbf lua luajit luabind tbb`
+`brew install boost git cmake protobuf libzip libstxxl libxml2 osm-pbf lua51 luajit luabind tbb`
+
+If you run into problems with `luabind` while compiling, make sure you have only Lua 5.1 and not Lua 5.2 installed on your system:
+
+`brew rm lua`
 
 To be able to compile tools: 
 
