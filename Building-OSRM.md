@@ -124,7 +124,7 @@ To compile the source on a Mac, please install the [homebrew](http://mxcl.github
 
 If you run into problems with `luabind` while compiling, make sure you have only Lua 5.1 and not Lua 5.2 installed on your system:
 
-`brew rm lua`
+`brew uninstall lua`
 
 To be able to compile tools: 
 
