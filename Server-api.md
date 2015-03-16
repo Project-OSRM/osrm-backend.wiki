@@ -351,6 +351,27 @@ gives the following resulting table:
 
 The results are network distance, i.e. travel-time, in 10th of seconds.
 
+## Map matching
+
+> http://server:5000/match?loc=lat1,lon1&t=0&loc=lat2,lon2&t=7&loc=lat3,lon3&t=14&geometry=false&classify=true
+
+Example:
+
+> https://router.project-osrm.org/match?loc=52.542648,13.393252&t=1424684612loc=52.543079,13.394780&t=1424684616&loc=52.542107,13.397389&t=1424684620
+
+```JSON
+{
+   "matchings":
+   [
+     {
+      "matched_points":[[52.542648,13.393252], [52.543056,13.394707], [52.542107,13.397389]],
+      "indices": [0, 1, 2],
+      "geometry": "oj}ecBgumpXuX{yA@A|tAccAoYobB"
+     }
+   ]
+}
+```
+
 # HTTP Pipelining
 
 As noted at the top of this page, OSRM only partially implements _HTTP 1.1_. Notably absent is support for [_pipelining_](http://en.wikipedia.org/wiki/HTTP_pipelining), which allows multiple requests to be served over a single socket. [OSRM Issue #531](/Project-OSRM/osrm-backend/issues/531) has some documented workarounds.
