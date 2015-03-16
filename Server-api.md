@@ -353,6 +353,9 @@ The results are network distance, i.e. travel-time, in 10th of seconds.
 
 ## Map matching
 
+Map matching matches given GPS points to the road network in the most plausible way. Currently the algorithm
+works best with trace data that has a sample resolution of 5-10 samples/min.
+
 > http://server:5000/match?loc=lat1,lon1&t=0&loc=lat2,lon2&t=7&loc=lat3,lon3&t=14&geometry=false&classify=true
 
 Example:
