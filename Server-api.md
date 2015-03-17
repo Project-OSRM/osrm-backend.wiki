@@ -375,6 +375,16 @@ Example:
 }
 ```
 
+Parameters:
+```
+loc=LAT,LNG (GPS point) REQUIRED
+t=TIMESTAMP_SEC (e.g. seconds since UNIX epoch) OPTIONAL
+gps_precision=DOUBLE (standard deviation of GPS points in m) DEFAULT: -1 (auto)
+geometry=BOOLEAN (send geometry of the matched route) DEFAULT: true
+matching_beta=DOUBLE (parameter specific to the road network, see paper[1]) DEFAULT: -1 (auto)
+```
+[1] Hidden Markov Map Matching Through Noise and Sparseness"; P. Newson and J. Krumm; 2009; ACM.
+
 # HTTP Pipelining
 
 As noted at the top of this page, OSRM only partially implements _HTTP 1.1_. Notably absent is support for [_pipelining_](http://en.wikipedia.org/wiki/HTTP_pipelining), which allows multiple requests to be served over a single socket. [OSRM Issue #531](/Project-OSRM/osrm-backend/issues/531) has some documented workarounds.
