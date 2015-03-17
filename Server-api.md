@@ -355,6 +355,8 @@ The results are network distance, i.e. travel-time, in 10th of seconds.
 
 Map matching matches given GPS points to the road network in the most plausible way. Currently the algorithm
 works best with trace data that has a sample resolution of 5-10 samples/min.
+Please note the request might result multiple sub-traces. Large jumps in the timestamps (>60s) or improbable transitions lead to trace splits if a complete matching could not be found.
+The algorithm might not be able to match all points. Outliers are removed if they can not be matched successfully. The ```indices``` array contains the indices of the input location that could be matched.
 
 > http://server:5000/match?loc=lat1,lon1&t=0&loc=lat2,lon2&t=7&loc=lat3,lon3&t=14&geometry=false&classify=true
 
@@ -376,13 +378,17 @@ Example:
 ```
 
 Parameters:
-```
-loc=LAT,LNG (GPS point) REQUIRED
-t=TIMESTAMP_SEC (e.g. seconds since UNIX epoch) OPTIONAL
-gps_precision=DOUBLE (standard deviation of GPS points in m) DEFAULT: -1 (auto)
-geometry=BOOLEAN (send geometry of the matched route) DEFAULT: true
-matching_beta=DOUBLE (parameter specific to the road network, see paper[1]) DEFAULT: -1 (auto)
-```
+
+* ```loc=LAT,LNG``` GPS point _REQUIRED_
+
+* ```t=TIMESTAMP_SEC``` e.g. seconds since UNIX epoch _OPTIONAL_
+
+* ```gps_precision=DOUBLE``` standard deviation of GPS points in m _DEFAULT: -1 (auto)_
+
+* ```geometry=BOOLEAN``` send geometry of the matched route _DEFAULT: true_
+
+* ```matching_beta=DOUBLE``` parameter specific to the road network, see paper[1] _DEFAULT: -1 (auto)_
+
 [1] Hidden Markov Map Matching Through Noise and Sparseness"; P. Newson and J. Krumm; 2009; ACM.
 
 # HTTP Pipelining
