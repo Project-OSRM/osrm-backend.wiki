@@ -10,18 +10,25 @@ OPTIONS
   -v [ --version ]                    Show version
   -h [ --help ]                       Show this help message
   -c [ --config ] arg (="server.ini") Path to a configuration file
+  --trial [=arg(=1)]                   Quit after initialization
 
 CONFIGURATION
-  --hsgrdata arg             .osrm.hsgr file
-  --nodesdata arg            .osrm.nodes file
-  --edgesdata arg            .osrm.edges file
-  --ramindex arg             .osrm.ramIndex file
-  --fileindex arg            .osrm.fileIndex file
-  --namesdata arg            .osrm.names file
-  --timestamp arg            .osrm.timestamp file
-  -i [ --ip ] arg (=0.0.0.0) IP address
-  -p [ --port ] arg (=5000)  TCP/IP port
-  -t [ --threads ] arg (=8)  Number of threads to use, can't excess the number of cores
+  --hsgrdata arg                       .hsgr file
+  --nodesdata arg                      .nodes file
+  --edgesdata arg                      .edges file
+  --geometry arg                       .geometry file
+  --ramindex arg                       .ramIndex file
+  --fileindex arg                      File index file
+  --namesdata arg                      .names file
+  --timestamp arg                      .timestamp file
+  -i [ --ip ] arg (=0.0.0.0)           IP address
+  -p [ --port ] arg (=5000)            TCP/IP port
+  -t [ --threads ] arg (=8)            Number of threads to use
+  -s [ --shared-memory ] [=arg(=1)]    Load data from shared memory
+  -m [ --max-table-size ] arg (=100)   Max. locations supported in distance 
+                                       table query
+  -m [ --max-matching-size ] arg (=2)  Max. locations supported in map matching
+                                       query
 
 DESCRIPTION
   The Open Source Routing Machine (OSRM) is a high performance routing
