@@ -27,8 +27,8 @@ CONFIGURATION
   -s [ --shared-memory ] [=arg(=1)]    Load data from shared memory
   -m [ --max-table-size ] arg (=100)   Max. locations supported in distance 
                                        table query
-  -m [ --max-matching-size ] arg (=2)  Max. locations supported in map matching
-                                       query
+  -m [ --max-matching-size ] arg (=2)  Max. locations supported in map
+                                       matching query
 
 DESCRIPTION
   The Open Source Routing Machine (OSRM) is a high performance routing
