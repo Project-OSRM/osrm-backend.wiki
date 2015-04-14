@@ -37,8 +37,9 @@ http://citybot.com using OSRM with OSM data as routing server for car and foot r
 ### Routific
 https://routific.com is Route Optimization as a Service, solving complex Vehicle Routing Problems through a simple API. Routific uses OSRM to generate the distance matrices.
 
-### GetPeers
-http://getpeers.com A free map.
+### Ego Map — Electric Vehicle Journey Planner
+http://egomap.eu/
+Dynamically routes between EV chargers in Ireland and Northern Ireland, with configurable parameters so that the user can specify their vehicle’s maximum range and current charge. Generates multiple viable routes and ranks them by travel time.
 
 ### OpenStreetMap Chile Site(in development)
 using OSRM with OSM data(only Chilean data) as routing server for car, bicycle and foot routing in Chile
