@@ -60,7 +60,7 @@ If you run the command
 
     ./osrm-routed map.osrm
 
-it will pick up all dependent files - assuming they are in the same directory.
+it will pick up all dependent files - assuming they are in the same directory. You can access the API on `localhost:5000`. See the [server API](https://github.com/Project-OSRM/osrm-backend/wiki/Server-api) for details on how to use it.
 
 If you run
 
