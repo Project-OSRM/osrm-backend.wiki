@@ -2,29 +2,28 @@
 
 # Welcome to Open Source Routing Machine (OSRM) Wiki
 
-Open Source Routing Machine computes shortest paths in a graph. It was designed to run well with map data from the Openstreetmap Project. 
+Open Source Routing Machine computes shortest paths in a graph. It was designed to run well with map data from the OpenStreetMap Project. 
 
-* General instructions to get the toolchain up and running can be found [[Running-OSRM]].
-* The [[Server API]] is also documented.
+* [[General instructions|Running-OSRM]] to get the toolchain up and running.
+* Documentation of the [[server API|Server API]].
 * See the list of [all wiki pages](https://github.com/DennisOSRM/Project-OSRM/wiki/_pages).
 
-Check out the online demo at : http://map.project-osrm.org/.
+Check out the [online demo](http://map.project-osrm.org/). To contact us use the [[mailing list|Mailing-list]].
 
 1. Installation & configuration
- * [[Building OSRM|Building-OSRM]]
- * [[Running OSRM|Running-OSRM]]
- * [[OSRM on EC2|Building-and-Running-OSRM-on-EC2]]
- * [[OSRM on Heroku|Building-and-Running-OSRM-on-Heroku]]
- * [[Deployment using Chef|Deployment-using-Chef]]
- * [[Configuring and using Shared Memory|Configuring-and-using-Shared-Memory]]
-* Demonstration
- * [[Demo server]]
- * [[Api usage policy|Api-usage-policy]]
-* Usage
+ * [[Building|Building-OSRM]]
+ * [[Running|Running-OSRM]]
+ * Setup [[on EC2|Building-and-Running-OSRM-on-EC2]] or [[on Heroku|Building-and-Running-OSRM-on-Heroku]]
+ * Deployment [[using Chef|Deployment-using-Chef]]
+ * Monitoring using a [Nagios plugin](https://github.com/rodo/nagios-plugins-osrm)
+ * Configuring and using [[Shared Memory|Configuring-and-using-Shared-Memory]]
+2. The public demo server
+ * [[Demo server]] and its [[API usage policy|Api-usage-policy]]
+3. Usage
  * [[Data processing timings|OSRM-data-processing-timings]]
  * [[Monitoring]]
-* Documentation
-  * [[Server api|Server-api]]
+4. Documentation
+  * `osrm-routd` [[server API|Server-api]]
   * [[Output json format|Output-json]]
   * [[osrm.7]]
   * Unix Man Pages
@@ -33,10 +32,8 @@ Check out the online demo at : http://map.project-osrm.org/.
     * [[osrm-routed.1]]
   * Internals
     * [[Graph representation|Graph-representation]]
-* Development
- * [[Coding standards|Coding-Standards]]
- * [[Cucumber Test Suite|Cucumber-Test-Suite]]
+5. Development
+ * [[Coding guidelines|Coding-Standards]]
+ * [[Cucumber test suite|Cucumber-Test-Suite]]
  * [[Build matrix|OSRM-Build-Matrix-(develop-branch)]]
  * [[Debugging routing errors|Debugging]]
-* Contact
- * [[Mailing list|Mailing-list]]
