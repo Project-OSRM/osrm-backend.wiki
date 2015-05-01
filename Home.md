@@ -19,7 +19,7 @@ Check out the [online demo](http://map.project-osrm.org/). To contact us use the
  * Configuring and using [[Shared Memory|Configuring-and-using-Shared-Memory]]
 2. The public demo server
  * [[Demo server]] and its [[API usage policy|Api-usage-policy]]
- * [[Data processing timings|OSRM-data-processing-timings]]
+ * [[Data processing timings|Data-processing-timings]]
 4. Documentation
   * `osrm-routd` [[server API|Server-api]]
   * [[Output json format|Output-json]]
