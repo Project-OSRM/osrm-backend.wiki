@@ -1,29 +1,25 @@
-###Fetch the source 
+### General build instructions from source
 
-Fetch the source code from GitHub repository
+To download OSRM using git and build it with CMake run the following commands.
 
-`git clone https://github.com/Project-OSRM/osrm-backend.git`
-
-Compilation of the master branch source is done through cmake. The following commands will build OSRM:
-
-`mkdir -p build;
-cd build;
-cmake ..;
-make`
-
-This will setup cmake, and run the actual compilation. If you later want to recompile, you can just run 'make' from the build folder.
-
+```
+git clone https://github.com/Project-OSRM/osrm-backend.git
+cd osrm-backend
+mkdir -p build
+cd build
+cmake ..
+make
+```
 If you have multiple cores available to build you can also pass '-j x' to the make command where x is the number of cores to use.
-
-On Ubuntu or Mac with dependencies installed, there is no need to set any parameters.
 
 It accepts several optional parameters. 
 
-* `-DCMAKE_BUILD_TYPE=Debug` to compile in debug mode. Only needed for development.
-* `-DWITH_TOOLS=1` to compile any further tools. Usually not needed.
+`-DCMAKE_BUILD_TYPE=Debug` to compile in debug mode. Only needed for development.
+`-DWITH_TOOLS=1` to compile any further tools. Usually not needed.
+`-DENABLE_JSON_LOGGING` to add extensive debug logging to JSON responses. Only needed for development.
 
 ### Red Hat Enterprise Linux, Fedora, or CentOS
---> See [this](https://github.com/Project-OSRM/osrm-backend/issues/437) issue about CentOS/RHEL 6 compiler versions.
+See [this](https://github.com/Project-OSRM/osrm-backend/issues/437) issue about CentOS/RHEL 6 compiler versions.
 
 If compiling on Red Hat Enterprise Linux, Fedora, or CentOS then you will need to enable the EPEL repositories in order to satisfy dependencies.
 
