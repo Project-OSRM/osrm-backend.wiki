@@ -15,7 +15,9 @@ If you have multiple cores available to build you can also pass '-j x' to the ma
 It accepts several optional parameters. 
 
 `-DCMAKE_BUILD_TYPE=Debug` to compile in debug mode. Only needed for development.
+
 `-DWITH_TOOLS=1` to compile any further tools. Usually not needed.
+
 `-DENABLE_JSON_LOGGING` to add extensive debug logging to JSON responses. Only needed for development.
 
 ### Red Hat Enterprise Linux, Fedora, or CentOS
