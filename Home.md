@@ -21,7 +21,7 @@ Check out the [online demo](http://map.project-osrm.org/). To contact us use the
  * [[Demo server]] and its [[API usage policy|Api-usage-policy]]
  * [[Data processing timings|Data-processing-timings]]
 4. Documentation
-  * `osrm-routd` [[server API|Server-api]]
+  * `osrm-routed` [[server API|Server-api]]
   * [[Output json format|Output-json]]
   * [[osrm.7]]
   * Unix Man Pages
