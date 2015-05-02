@@ -1,42 +1,57 @@
 # OSRM Server API
 
-OSRM (partially) implements _HTTP 1.1_ and serves queries much like normal web servers do.
+The HTTP interface provided by `osrm-routed` (partially) implements _HTTP 1.1_ and serves queries much like normal web servers do.
 
-## Available Services 
+The general structure of all queries looks like this:
 
-OSRM features three services currently. These are:
+```
+http://{server address}/{service}?{parameter}={value}
+```
+Example:
 
-1. Location of a nearest node of the road network to a given coordinate (_locate_).
-2. Location of a nearest point on any street segment of the road network for a given coordinate. (_nearest_)
-3. Computation of a shortest path on the road network between two coordinates given an ordered list of via points (_viaroute_).
-4. Computation of distance tables. Given a list of locations a matrix is returned containing the travel time for all combinations of trips.
+```
+http://127.0.0.1:5000/locate?loc=52.4224,13.333086
+```
 
-## Anatomy of the query string
-The general layout of a query is much like [query strings](http://en.wikipedia.org/wiki/Query_string) for http. Once OSRM is started it listens for incoming connections. Let's assume a server called _server_ listens on port 5000. 
+The response is returned as JSON object by default. If you call from within Javascript and want to specify a callback function that should be called use the `jsonp={callback name}` parameter.
 
-Then any service can be queried through
+## Available Services
 
-> http://server:5000/_service_?param1=value&param2=value&...&paramX=value
+Each service is implemented as a plugin for OSRM. Currently the following services are available:
 
-## Location Queries
+| Service     |           Description                                     |
+|-------------|-----------------------------------------------------------|
+| `viaroute`  | shortest path between given coordinates                   |
+| `nearest`   | returns the nearest street segment for a given coordinate |
+| `locate`    | returns coordinate snapped to nearest node                |
+| `table`     | computes distance tables for given coordinates            |
+| `match`     | matches given coordinates to the road network             |
 
-Locating points on the road network can be done either by using the command _nearest_ or _locate_. If you are unsure whether to use the _nearest_ or the _locate_ service, then rule of thumb says you should use _nearest_.
+## Service: `locate`
 
-The nearest neighbor locationing relies on an external memory data structure on the hard drive. To keep the number of disk accesses low, it searches only a limited area around the input coordinate.
+### Query
 
+```
+http://{server}/locate?loc={lat,lon}
+```
 
-### Locating a Node
+|Parameter|Description|
+|---------|-----------|
+|loc|Location of the node as latitude longitude pair separated by a comma|
 
-A nearest node point is queried by sending a request formatted as follows:
+### Response
 
-> http://server:5000/locate?loc=_lat_,_lon_
+* `status` Status code. Should be 0.
+* `mapped_coordinate` Array that contains the `[lat, lon]` pair of the snapped coordinate
 
-where _lat_ and _lon_ are latitude and longitude of the respective coordinate. For example, the following query will ask for the closest node to a certain location in Berlin, Germany:
+### Example
 
-> http://server:5000/locate?loc=52.4224,13.333086
+Query
+```
+http://router.project-osrm.org/locate?loc=52.4224,13.333086
+```
 
-The answer that is returned looks like this:
-
+Response:
 ```JSON
 {
     "status": 0,
@@ -47,18 +62,32 @@ The answer that is returned looks like this:
 }
 ```
 
-### Nearest point on a street
+## Service `nearest`
 
-A nearest point on a street segment is queried by sending a request formatted as follows:
+### Query
 
-> http://server:5000/nearest?loc=_lat_,_lon_
+```
+http://{server}/nearest?loc={lat,lon}
+```
 
-where _lat_ and _lon_ are latitude and longitude of the respective coordinate. For example, the following query will ask for a closest point on any street segment to a certain location in Berlin, Germany:
+|Parameter|Description|
+|---------|-----------|
+|loc|Location of the node as latitude longitude pair separated by a comma|
 
-> http://server:5000/nearest?loc=52.4224,13.333086
+### Response
 
-The answer that is returned looks like this:
+* `status` Status code. Should be 0.
+* `name` Name of the street the coordinate snapped to
+* `mapped_coordinate` Array that contains the `[lat, lon]` pair of the snapped coordinate
 
+### Example
+
+Query
+```
+http://router.project-osrm.org/locate?loc=52.4224,13.333086
+```
+
+Response:
 ```JSON
 {
     "status": 0,
@@ -69,19 +98,6 @@ The answer that is returned looks like this:
     "name": "Mariannenstraße"
 }
 ```
-
-### Additional parameters (JSONP)
-
-Using the syntax above, the answer comes formatted as JSON, which can be further processed by many programming languages without much further ado. The output can also be formatted as JSONP, e.g. 
-
-> http://server:5000/nearest?loc=52.555485441735,13.342227642887&jsonp=function
-
-returns the JSON output wrapped by _function()_, which is easily processable by Javascript:
-
-```JSONP
-function({"status":0,"result":[52.55567, 13.34252]"})
-```
-The _jsonp_ parameter works for _nearest_, _locate_ and _timestamp_.
 
 ## Requesting routes
 
