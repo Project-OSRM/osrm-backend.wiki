@@ -6,6 +6,10 @@ Are you using OSRM for a website or otherwise? Then add your project here!
 http://map.project-osrm.org/
 Worldwide routing with updated every 12 hours.
 
+### Mapbox Directions
+http://mapbox.com
+Worldwide routing for walking or by car. Fresh data every 6 hours.
+
 ### IBikeCPH bicycle router
 http://ibikecph.dk/en
 Bike routing for Denmark.
