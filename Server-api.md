@@ -15,6 +15,19 @@ http://127.0.0.1:5000/locate?loc=52.4224,13.333086
 
 The response is returned as JSON object by default. If you call from within Javascript and want to specify a callback function that should be called use the `jsonp={callback name}` parameter.
 
+Each response has the following general structure:
+
+```JSON
+{
+  status: {status code},
+  status_message: "{message}",
+  <.....>
+}
+```
+
+* `status` the status code. 0 means successful, 207 means no route was found.
+* `status_message` (optional) can either be `Found route between points` or `Cannot find route between points`
+
 ## Available Services
 
 Each service is implemented as a plugin for OSRM. Currently the following services are available:
@@ -41,7 +54,6 @@ http://{server}/locate?loc={lat,lon}
 
 ### Response
 
-* `status` Status code. Should be 0.
 * `mapped_coordinate` Array that contains the `[lat, lon]` pair of the snapped coordinate
 
 ### Example
@@ -76,7 +88,6 @@ http://{server}/nearest?loc={lat,lon}
 
 ### Response
 
-* `status` Status code. Should be 0.
 * `name` Name of the street the coordinate snapped to
 * `mapped_coordinate` Array that contains the `[lat, lon]` pair of the snapped coordinate
 
@@ -99,273 +110,375 @@ Response:
 }
 ```
 
-## Requesting routes
+## Service `viaroute`
 
-Basic point to point queries between the coordinates (_lat1_,_lon1_) and (_lat2_,_lon2_) are requested like this:
+This service provides shortest path queries with multiple via locations. It supports the computation of alternative paths as well as giving turn instructions.
 
-> http://server:5000/viaroute?loc=_lat1_,_lon1_&loc=_lat2_,_lon2_
+### Query
 
-To route via certain coordinates list them in the query string in the order of appearance (currently limited to 25 max points):
+```
+http://{server}/viaroute?loc={lat,lon}&loc={lat,lon}<&loc={lat,lon} ...>
+```
 
-> http://server:5000/viaroute?loc=_lat1_,_lon1_&loc=_lat2_,_lon2_&loc=_lat3_,_lon3_&loc=_lat4_,_lon4_&...&_latX_,_lonX_
+|Parameter   |Values                    |Description                                                   |
+|------------|--------------------------|--------------------------------------------------------------|
+|loc         |lat,lon                   |Location of the via point                                     |
+|z           | `0 ... 18` (default)     |Zoom level used for compressing the route geometry accordingly|
+|output      |`json` (default), `gpx`   |Format of the response                                        |
+|instructions|`true`, `false` (default) |Return route instructions for each route                      |
+|alt         |`true` (default), `false` |Return an alternative route                                   |
+|geometry    |`true` (default), `false` |Return route geometry                                         |
 
-Be sure, not to actually put three dots '...' in the query string, but one '&loc=_lat_,_lon_' per via coordinate.
+### Response
 
-### Output
+* `route_geometry` Geometry of the route compressed as [polyline](http://code.google.com/apis/maps/documentation/utilities/polylinealgorithm.html). You can use the `npm` module [polyline](https://www.npmjs.com/package/polyline) to decompress it.
+* `route_instructions` Array containing the instructions for each route segment. Each entry is an array of the following form:
+  `[{drive instruction code}, {street name}, {length}, {location index}, {time}, {formated length}, {direction}, {azimuth}]`
+  * `driving directions code` integer numbers as defined in the source file [turn\_instructions.hpp](https://github.com/Project-OSRM/osrm-backend/blob/master/data_structures/turn_instructions.hpp).
+  * `street name` name of the street as `string`
+  * `length` length of the street in meters as `integer`
+  * `position` index to the list of coordinates represented by the decoded `route_geometry` as `integer`
+  * `time` travel time in seconds as `float`
+  * `formated length` length with unit as `string`
+  * `direction` abbreviation N: north, S: south, E: east, W: west, NW: North West, ... as `string`
+  * `azimuth` as `float`
+* `route_summary`
+  * `total_distance` total length in meters as `integer`
+  * `total_time` total trip time in seconds as `integer`
+  * `start_point` name of the first street as `string`
+  * `end_point` name of the last street as `string`
+* `route_name` name of the route ("most prominent street") as `string`
+* `via_indices` index to the list of coordinates represented by the decoded `route_geometry` as `integer`
+* `via_points` array of via points, each via point is an array of coordinates: `[lat, lon]`
+* `hint_data` this can be used to speed up incremental queries, where only a few via change
+  * `checksum` pass this with the next requests
+  * `locations` array of hints for each vis point append with use the `hint` parameter to pass it after the corresponding `loc`
+* `found_alternative` `true` or `false`
 
-The output is formatted as JSON. In this example, the route Germany and has no via points besides start and destination.
+If alternatives are requested (`alt=true`), following arrays may contain elements, one for each alternate route:
+
+* `alternative_geometries` array of `route_geometry`
+* `alternative_instructions` array of `route_instructions`
+* `alternative_summaries` Array of `route_summary`
+* `alternative_names` Array of `route_name`
+
+### Example
+
+Query
+```
+http://router.project-osrm.org/viaroute?loc=52.503033,13.420526&loc=52.516582,13.429290&instructions=true
+```
+
+Response:
 
 ```JSON
 {
-    "status": 0,
-    "status_message": "Found route between points",
-    "route_geometry": "_lbw~A}}ijOzSe~@vMc_@eYe]qEcFaFoD}GqBmTqBgEyBuCiF{JeX_KgUyUq\\eo@ueA}G{MXqBc@iFuAkBv@}EbL}R|oBc}C",
-    "route_instructions": [
-        [
-            "10",
-            "Schulstraße",
-            126,
-            0,
-            18,
-            "126m",
-            "SE",
-            116
-        ],
-        [
-            "7",
-            "Am Rahmtor",
-            57,
-            2,
-            11,
-            "57m",
-            "NE",
-            38
-        ],
-        [
-            "1",
-            "Marktplatz",
-            94,
-            3,
-            17,
-            "94m",
-            "NE",
-            35
-        ],
-        [
-            "2",
-            "Eppsteiner Straße",
-            274,
-            8,
-            50,
-            "274m",
-            "NE",
-            45
-        ],
-        [
-            "11-2",
-            "Feldbergstraße",
-            310,
-            17,
-            29,
-            "310m",
-            "E",
-            112
-        ],
-        [
-            "15",
-            "",
-            0,
-            20,
-            0,
-            "",
-            "N",
-            0
-        ]
-    ],
-    "route_summary": {
-        "total_distance": 883,
-        "total_time": 135,
-        "start_point": "Marienstraße",
-        "end_point": "Feldbergstraße"
-    },
     "alternative_geometries": [
-        "_lbw~A}}ijO~UhSrLnF~Ocs@bGg\\nIuRpi@weA~cAknBdEoGqs@kbC{B_L}]ktAcDeW]aLoDuQcLaa@gQus@ke@ds@yl@|`A"
+        "q~occB{}brX}KaHyY{QaW}OoN{IoHuEcIcFeM}HoKyGuBsA}U}OcvA}}@yxBgwAgT`kAyAjH_CvLyDvS{Mhv@aDbS{E`VkY{QofAur@eTkN{QsLkFcF_b@q\\_IqImKkJwNyMaGqFwD{KeEkGad@aq@eReTyPgOk_A_z@fE_q@^_GnIqkAkTeGcg@oMgCq@"
+    ],
+    "alternative_indices": [
+        0,
+        42
     ],
     "alternative_instructions": [
         [
             [
                 "10",
-                "Marienstraße",
-                72,
-                0,
-                11,
-                "72m",
-                "SW",
-                209
-            ],
-            [
-                "7",
-                "Altkönigstraße",
-                66,
-                2,
-                12,
-                "66m",
-                "SE",
-                116
-            ],
-            [
-                "1",
-                "K 772",
+                "Adalbertstra\u00dfe",
                 701,
-                3,
-                82,
+                0,
+                71,
                 "701m",
-                "SE",
-                117
-            ],
-            [
-                "1",
-                "Liebfrauenstraße",
-                151,
-                12,
-                19,
-                "151m",
-                "E",
-                84
+                "NE",
+                23,
+                1
             ],
             [
                 "7",
-                "Feldbergstraße",
-                201,
-                16,
-                22,
-                "201m",
+                "L 1066",
+                260,
+                12,
+                21,
+                "260m",
                 "NW",
-                319
+                295,
+                1
+            ],
+            [
+                "3",
+                "Michaelkirchstra\u00dfe",
+                283,
+                19,
+                20,
+                "283m",
+                "NE",
+                23,
+                1
+            ],
+            [
+                "1",
+                "Michaelbr\u00fccke",
+                70,
+                24,
+                5,
+                "70m",
+                "NE",
+                27,
+                1
+            ],
+            [
+                "1",
+                "An der Michaelbr\u00fccke",
+                95,
+                25,
+                9,
+                "95m",
+                "NE",
+                33,
+                1
+            ],
+            [
+                "2",
+                "Lichtenberger Stra\u00dfe",
+                326,
+                29,
+                23,
+                "325m",
+                "NE",
+                54,
+                1
+            ],
+            [
+                "3",
+                "Singerstra\u00dfe",
+                149,
+                35,
+                15,
+                "149m",
+                "E",
+                102,
+                1
+            ],
+            [
+                "7",
+                "Krautstra\u00dfe",
+                120,
+                38,
+                12,
+                "120m",
+                "N",
+                13,
+                1
             ],
             [
                 "15",
                 "",
                 0,
-                18,
+                41,
                 0,
-                "",
+                "0m",
                 "N",
                 0
             ]
         ]
     ],
-    "alternative_summaries": [
-        {
-            "total_distance": 1194,
-            "total_time": 148,
-            "start_point": "Marienstraße",
-            "end_point": "Feldbergstraße"
-        }
-    ],
-    "route_name": [
-        "Eppsteiner Straße",
-        "Feldbergstraße"
-    ],
     "alternative_names": [
         [
-            "K 772",
-            "Feldbergstraße"
+            "Adalbertstra\u00dfe",
+            "Lichtenberger Stra\u00dfe"
         ]
+    ],
+    "alternative_summaries": [
+        {
+            "end_point": "Krautstra\u00dfe",
+            "start_point": "Adalbertstra\u00dfe",
+            "total_distance": 2005,
+            "total_time": 169
+        }
+    ],
+    "found_alternative": true,
+    "hint_data": {
+        "checksum": 2307491829,
+        "locations": [
+            "27oZAOC6GQCMVAAAEQAAAEIAAAAAAAAAAAAAAP____8AAAAA-SEhA-7HzAAAABEA",
+            "TJm4A1Xa4QYIcgEABwAAAAgAAAA2AAAAAAAAADBB-QMAAAAA5lYhAyrqzAABABEA"
+        ]
+    },
+    "route_geometry": "q~occB{}brX}KaHyY{QaW}OoN{IoHuEcIcFeM}HoKyGuBsAZ}Ip@aUXaZIqT_@sUi@kNgCk`@wAePsCwTwDuTsG}YwIsZgFuMmB_F_HmQ}NoVgFyGoCsDmK}KgLaJuHeEgEyCiHcFuEeDwFGmIKoQW{JwBwHeFmFmDePcNuJqIwBmBug@}c@yE}Dk]gYsPeImg@{MoJgCw`@sK_Ck@ot@qPkBg@_D{@cHgBeR}E{\\yIm_@}JuEeAiGaBuBi@eMcDuPkE{Djo@{@jMaCp_@eKt_BkTeGcg@oMgCq@",
+    "route_instructions": [
+        [
+            "10",
+            "Adalbertstra\u00dfe",
+            251,
+            0,
+            26,
+            "250m",
+            "NE",
+            23,
+            1
+        ],
+        [
+            "3",
+            "Bethaniendamm",
+            719,
+            9,
+            53,
+            "719m",
+            "E",
+            99,
+            1
+        ],
+        [
+            "1",
+            "Schillingbr\u00fccke",
+            90,
+            41,
+            6,
+            "90m",
+            "NE",
+            27,
+            1
+        ],
+        [
+            "1",
+            "An der Schillingbr\u00fccke",
+            108,
+            43,
+            12,
+            "108m",
+            "NE",
+            28,
+            1
+        ],
+        [
+            "1",
+            "Andreasstra\u00dfe",
+            533,
+            46,
+            40,
+            "532m",
+            "N",
+            13,
+            1
+        ],
+        [
+            "7",
+            "Singerstra\u00dfe",
+            212,
+            62,
+            22,
+            "212m",
+            "W",
+            281,
+            1
+        ],
+        [
+            "3",
+            "Krautstra\u00dfe",
+            120,
+            66,
+            12,
+            "120m",
+            "N",
+            13,
+            1
+        ],
+        [
+            "15",
+            "",
+            0,
+            69,
+            0,
+            "0m",
+            "N",
+            0
+        ]
+    ],
+    "route_name": [
+        "Bethaniendamm",
+        "Andreasstra\u00dfe"
+    ],
+    "route_summary": {
+        "end_point": "Krautstra\u00dfe",
+        "start_point": "Adalbertstra\u00dfe",
+        "total_distance": 2034,
+        "total_time": 164
+    },
+    "status": 0,
+    "status_message": "Found route between points",
+    "via_indices": [
+        0,
+        70
     ],
     "via_points": [
         [
-            50.20232,
-            8.574447
+            52.503033,
+            13.420526
         ],
         [
-            50.202712,
-            8.582738
+            52.516582,
+            13.42929
         ]
-    ],
-    "via_indices": [
-        0,
-        51
-    ],
-    "alternative_indices": [
-        0,
-        45
     ]
 }
 ```
 
-The geometry of the route is transferred in encoded form. See [here](http://code.google.com/apis/maps/documentation/utilities/polylinealgorithm.html) for a definition of the format. The route geometry is compressed with a precision of six digits. See [here](https://github.com/DennisSchiefer/Project-OSRM-Web/blob/develop/WebContent/routing/OSRM.RoutingGeometry.js) for a proper JavaScript implementation.
+## Service `table`
 
-Driving directions are given as integer numbers as defined in the source file [data_structures/turn_instructions.hpp](https://github.com/Project-OSRM/osrm-backend/blob/master/data_structures/turn_instructions.hpp).
+This computes distance tables for the given via points. Currently all pair-wise distances
+are computed. Please note that the distance in this case is the _travel time_ which is the default metric used by OSRM.
 
-All the fields are described in [[Output Json]]
+### Query
 
-### Alternative routes
-If alternatives are requested (alt=true), following arrays may contain elements, one for each alternate route:
-alternative_geometries: array of route_geometry
-alternative_instructions: array of route_instructions
-alternative_summaries: Array of route_summary
-alternative_names: Array of route_name
+```
+http://{server}/table?loc={lat,lon}&loc={lat,lon}<&loc={lat,lon} ...>
+```
 
-### Additional parameters
-A number of additional parameters can be appended to the query:
+|Parameter   |Values                    |Description                                                   |
+|------------|--------------------------|--------------------------------------------------------------|
+|loc         |lat,lon                   |Location of the via point                                     |
 
-* `&z={0,...,18}` specifies the zoom level and compresses the route geometry accordingly. Low zoom levels will also cause OSRM to ignore small isolated islands when picking the start/end location. The default value is **18**, which implies that when it is not specified in the query result may not found any road cause of using small unconnected part.
+### Response
 
-* `&output={json, gpx}` format the output as JSON or GPX. [Default: JSON]
+* `distance_table` array of arrays that stores the matrix in row-major order. `distance_table[i][j]` gives the travel time from
+  the i-th via to the j-th via point. Values are given in 10th of a second.
 
-* `&jsonp=_function_` See [Additional parameters (JSONP)](#additional-parameters-jsonp)
+### Example
 
-* `&instructions={true, false}` Return route instructions for each route  [Default: false]
-
-* `&alt={true, false}` Return an alternative route [Default: true]
-
-* `&geometry={true, false}` Return route geometry [Default: true]
-
-## Distance tables
-
-Requesting distance tables is very similar to requesting a route. The general layout of a distance table query is the following:
-
-> http://server:5000/table?loc=_lat1_,_lon1_&loc=_lat2_,_lon2_&loc=_lat3_,_lon3_&loc=_lat4_,_lon4_&...&_latX_,_lonX_
-
-Consider the following example:
-
-> http://localhost:5000/table?loc=52.554070,13.160621&loc=52.431272,13.720654&loc=52.554070,13.720654&loc=52.554070,13.160621&z=14
-
-gives the following resulting table:
+```
+http://router.project-osrm.org/table?loc=52.554070,13.160621&loc=52.431272,13.720654&loc=52.554070,13.720654&loc=52.554070,13.160621
+```
 
 ```JSON
 {
     "distance_table": [
         [
             0,
-            26084,
-            22942,
-            26989
+            31089,
+            31224,
+            0
         ],
         [
-            26319,
+            31248,
             0,
-            30810,
-            19607
+            13138,
+            31248
         ],
         [
-            22782,
-            30482,
+            31167,
+            13188,
             0,
-            37495
+            31167
         ],
         [
-            27376,
-            19415,
-            37693,
+            0,
+            31089,
+            31224,
             0
         ]
     ]
 }
 ```
-
-The results are network distance, i.e. travel-time, in 10th of seconds.
 
 ## Map matching
 
@@ -374,11 +487,34 @@ works best with trace data that has a sample resolution of 5-10 samples/min.
 Please note the request might result multiple sub-traces. Large jumps in the timestamps (>60s) or improbable transitions lead to trace splits if a complete matching could not be found.
 The algorithm might not be able to match all points. Outliers are removed if they can not be matched successfully. The ```indices``` array contains the indices of the input location that could be matched.
 
-> http://server:5000/match?loc=lat1,lon1&t=0&loc=lat2,lon2&t=7&loc=lat3,lon3&t=14&geometry=false&classify=true
+### Query
 
-Example:
+```
+http://{server}/table?loc={lat,lon}&t={timestamp}&loc={lat,lon}&t={timestamp}<&loc={lat,lon}&t={timestamp} ...>
+```
 
-> https://router.project-osrm.org/match?loc=52.542648,13.393252&t=1424684612loc=52.543079,13.394780&t=1424684616&loc=52.542107,13.397389&t=1424684620
+|Parameter    |Values                         |Description                                                   |
+|-------------|-------------------------------|--------------------------------------------------------------|
+|loc          |lat,lon                        |Location of the point                                         |
+|t            |UNIX-like timestamp            |Timestamp of the preceding point                              |
+|geometry     |`true` (default), `false`      |Return route geometry                                         |
+|classify     |`true`, `false` (default)      |Return a confidence value for this matching                   |
+|gps_precision|float value, -1 (auto, default)|Specify gps precision as standart deviation in meters. See [1]|
+|matching_beta|float value, -1 (auto, default)|Specify beta value for matching algorithm. See [1]            |
+
+### Response
+
+* `matchings` array containing an object for each partial sub-matching of the trace.
+  * `matched_points` coordinates of the points snapped to the road network in `[lat, lon]`
+  * `indices` array that gives the indices of the matched coordinates in the original trace
+  * `geometry` geometry of the matched trace in the road network
+
+
+### Example
+
+```
+https://router.project-osrm.org/match?loc=52.542648,13.393252&t=1424684612loc=52.543079,13.394780&t=1424684616&loc=52.542107,13.397389&t=1424684620
+```
 
 ```JSON
 {
@@ -393,24 +529,12 @@ Example:
 }
 ```
 
-Parameters:
-
-* ```loc=LAT,LNG``` GPS point _REQUIRED_
-
-* ```t=TIMESTAMP_SEC``` e.g. seconds since UNIX epoch _OPTIONAL_
-
-* ```gps_precision=DOUBLE``` standard deviation of GPS points in m _DEFAULT: -1 (auto)_
-
-* ```geometry=BOOLEAN``` send geometry of the matched route _DEFAULT: true_
-
-* ```matching_beta=DOUBLE``` parameter specific to the road network, see paper[1] _DEFAULT: -1 (auto)_
-
-[1] Hidden Markov Map Matching Through Noise and Sparseness"; P. Newson and J. Krumm; 2009; ACM.
+[1] "Hidden Markov Map Matching Through Noise and Sparseness"; P. Newson and J. Krumm; 2009; ACM.
 
 # HTTP Pipelining
 
 As noted at the top of this page, OSRM only partially implements _HTTP 1.1_. Notably absent is support for [_pipelining_](http://en.wikipedia.org/wiki/HTTP_pipelining), which allows multiple requests to be served over a single socket. [OSRM Issue #531](/Project-OSRM/osrm-backend/issues/531) has some documented workarounds.
 
-# API Usage Policy
+# Public API usage policy
 
 You are welcome to query our server for routes, if you adhere to the [API Usage Policy](API Usage Policy).
