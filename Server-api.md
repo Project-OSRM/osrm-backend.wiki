@@ -19,8 +19,8 @@ Each response has the following general structure:
 
 ```JSON
 {
-  status: {status_code},
-  status_message: "{message}",
+  status: 0,
+  status_message: "Message text",
   .....
 }
 ```
@@ -490,7 +490,7 @@ The algorithm might not be able to match all points. Outliers are removed if the
 ### Query
 
 ```
-http://{server}/table?loc={lat,lon}&t={timestamp}&loc={lat,lon}&t={timestamp}<&loc={lat,lon}&t={timestamp} ...>
+http://{server}/match?loc={lat,lon}&t={timestamp}&loc={lat,lon}&t={timestamp}<&loc={lat,lon}&t={timestamp} ...>
 ```
 
 |Parameter    |Values                         |Description                                                   |
