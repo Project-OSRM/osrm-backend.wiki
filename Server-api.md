@@ -1,4 +1,4 @@
-# OSRM Server API
+# Server API
 
 The HTTP interface provided by `osrm-routed` (partially) implements _HTTP 1.1_ and serves queries much like normal web servers do.
 
@@ -19,9 +19,9 @@ Each response has the following general structure:
 
 ```JSON
 {
-  status: {status code},
+  status: {status_code},
   status_message: "{message}",
-  <.....>
+  .....
 }
 ```
 
@@ -159,8 +159,8 @@ If alternatives are requested (`alt=true`), following arrays may contain element
 
 * `alternative_geometries` array of `route_geometry`
 * `alternative_instructions` array of `route_instructions`
-* `alternative_summaries` Array of `route_summary`
-* `alternative_names` Array of `route_name`
+* `alternative_summaries` array of `route_summary`
+* `alternative_names` array of `route_name`
 
 ### Example
 
@@ -480,7 +480,7 @@ http://router.project-osrm.org/table?loc=52.554070,13.160621&loc=52.431272,13.72
 }
 ```
 
-## Map matching
+## Service `match`
 
 Map matching matches given GPS points to the road network in the most plausible way. Currently the algorithm
 works best with trace data that has a sample resolution of 5-10 samples/min.
