@@ -508,6 +508,7 @@ http://{server}/match?loc={lat,lon}&t={timestamp}&loc={lat,lon}&t={timestamp}<&l
   * `matched_points` coordinates of the points snapped to the road network in `[lat, lon]`
   * `indices` array that gives the indices of the matched coordinates in the original trace
   * `geometry` geometry of the matched trace in the road network
+  * `confidence` value between 0 and 1, where 1 is very confident. Please note that the correctness of this value depends highly on the assumptions about the sample rate mentioned above.
 
 
 ### Example
