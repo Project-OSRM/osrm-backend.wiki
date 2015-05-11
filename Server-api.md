@@ -507,7 +507,7 @@ http://{server}/match?loc={lat,lon}&t={timestamp}&loc={lat,lon}&t={timestamp}<&l
 * `matchings` array containing an object for each partial sub-matching of the trace.
   * `matched_points` coordinates of the points snapped to the road network in `[lat, lon]`
   * `indices` array that gives the indices of the matched coordinates in the original trace
-  * `geometry` geometry of the matched trace in the road network
+  * `geometry` geometry of the matched trace in the road network, compressed as [polyline](http://code.google.com/apis/maps/documentation/utilities/polylinealgorithm.html), but with 6 decimals. You can use the `npm` module [polyline](https://www.npmjs.com/package/polyline) to decompress it.
   * `confidence` value between 0 and 1, where 1 is very confident. Please note that the correctness of this value depends highly on the assumptions about the sample rate mentioned above.
 
 
