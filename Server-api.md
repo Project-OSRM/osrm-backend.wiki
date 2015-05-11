@@ -131,7 +131,7 @@ http://{server}/viaroute?loc={lat,lon}&loc={lat,lon}<&loc={lat,lon} ...>
 
 ### Response
 
-* `route_geometry` Geometry of the route compressed as [polyline](http://code.google.com/apis/maps/documentation/utilities/polylinealgorithm.html). You can use the `npm` module [polyline](https://www.npmjs.com/package/polyline) to decompress it.
+* `route_geometry` Geometry of the route compressed as [polyline](http://code.google.com/apis/maps/documentation/utilities/polylinealgorithm.html), but with 6 decimals. You can use the `npm` module [polyline](https://www.npmjs.com/package/polyline) to decompress it.
 * `route_instructions` Array containing the instructions for each route segment. Each entry is an array of the following form:
   `[{drive instruction code}, {street name}, {length}, {location index}, {time}, {formated length}, {direction}, {azimuth}]`
   * `driving directions code` integer numbers as defined in the source file [turn\_instructions.hpp](https://github.com/Project-OSRM/osrm-backend/blob/master/data_structures/turn_instructions.hpp).
