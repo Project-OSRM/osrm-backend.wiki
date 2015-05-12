@@ -95,7 +95,7 @@ http://{server}/nearest?loc={lat,lon}
 
 Query
 ```
-http://router.project-osrm.org/locate?loc=52.4224,13.333086
+http://router.project-osrm.org/nearest?loc=52.4224,13.333086
 ```
 
 Response:
