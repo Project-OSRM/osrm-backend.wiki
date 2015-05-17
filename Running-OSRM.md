@@ -56,11 +56,12 @@ where map.osrm is the extracted road network and map.osrm.restrictions is a set 
 See also the config files page for additional parameters to configure the extractor.
 ## Running the Engine
 
-If you run the command
+If you run the command with the prefix of all the `.osrm.*` files
 
     ./osrm-routed map.osrm
 
-it will pick up all dependent files - assuming they are in the same directory. You can access the API on `localhost:5000`. See the [server API](https://github.com/Project-OSRM/osrm-backend/wiki/Server-api) for details on how to use it.
+it will pick up all dependent files - assuming they are in the same directory. Please note the actual `.osrm` file is only a itermediate file and is not needed for running the server.
+You can access the API on `localhost:5000`. See the [server API](https://github.com/Project-OSRM/osrm-backend/wiki/Server-api) for details on how to use it.
 
 If you run
 
@@ -106,7 +107,7 @@ OSRM comes with a number of tests using the cucumber framework. Further informat
 |`.nodes`       |`osrm-prepare`|`osrm-routed` | Original graph nodes (compressed geometry)              |
 |`.edges`       |`osrm-prepare`|`osrm-routed` | Original graph edges (compressed geometry)              |
 |`.geometry`    |`osrm-prepare`|`osrm-routed` | Geometry that was removed from the original graph       |
-|`.hsgr`        |`osrm-prepare`|`osrm-roured` | Contraced edge-expanded graph (nodes and edges)         |
+|`.hsgr`        |`osrm-prepare`|`osrm-routed` | Contraced edge-expanded graph (nodes and edges)         |
 |`.ramIndex`    |`osrm-prepare`|`osrm-routed` | Index of the R-Tree to to segment lookups               |
 |`.fileIndex`   |`osrm-prepare`|`osrm-routed` | Leaves of the R-Tree that are loaded on-demand to memory|
 
