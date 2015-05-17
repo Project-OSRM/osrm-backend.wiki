@@ -95,3 +95,20 @@ See this for [more information](https://www.mapbox.com/blog/osrm-shared-memory/)
 ## Run the test suite
 
 OSRM comes with a number of tests using the cucumber framework. Further information on how to run the tests can be found [here](Cucumber-Test-Suite).
+
+## File overview
+
+| File type     | Producer     | Consumer     |         Description                                     |
+|---------------|--------------|--------------|---------------------------------------------------------|
+|`.osrm`        |`osrm-extract`|`osrm-prepare`| Original filtered graph data (nodes and edges)          |
+|`.restrictions`|`osrm-extract`|`osrm-prepare`| Intermediate representation of turn restrictions        |
+|`.names`       |`osrm-extract`|`osrm-routed` | Street names and index                                  |
+|`.nodes`       |`osrm-prepare`|`osrm-routed` | Original graph nodes (compressed geometry)              |
+|`.edges`       |`osrm-prepare`|`osrm-routed` | Original graph edges (compressed geometry)              |
+|`.geometry`    |`osrm-prepare`|`osrm-routed` | Geometry that was removed from the original graph       |
+|`.hsgr`        |`osrm-prepare`|`osrm-roured` | Contraced edge-expanded graph (nodes and edges)         |
+|`.ramIndex`    |`osrm-prepare`|`osrm-routed` | Index of the R-Tree to to segment lookups               |
+|`.fileIndex`   |`osrm-prepare`|`osrm-routed` | Leaves of the R-Tree that are loaded on-demand to memory|
+
+Only the files consumed by `osrm-routed` need to be conserved after preprocessing.
+
