@@ -1,3 +1,11 @@
+### Ubuntu 15.04
+
+    sudo apt-get install build-essential git cmake pkg-config libprotoc-dev libprotobuf9 \
+    protobuf-compiler libprotobuf-dev libosmpbf-dev libpng12-dev \
+    libbz2-dev libstxxl-dev libstxxl1 libxml2-dev \
+    libzip-dev libboost-all-dev lua5.1 liblua5.1-0-dev libluabind-dev libluajit-5.1-dev libtbb-dev
+
+
 ### Ubuntu 14.04+
 
     sudo apt-get install build-essential git cmake pkg-config libprotoc-dev libprotobuf8 \
