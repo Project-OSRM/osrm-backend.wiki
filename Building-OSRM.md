@@ -93,6 +93,8 @@ Example:
 ### Debian Wheezy
 There have been reports that compilation has worked on debian "Wheezy". 
 
+The last release working on Debian Wheezy is [4.4.0](https://github.com/Project-OSRM/osrm-backend/releases/tag/v4.4.0)4.4.0 as gcc 4.8 is not available there.
+
 To compile on Debian you will probably need to install the following dependencies. (Tested on Debian Wheezy)
 
     sudo apt-get install git libboost-dev gcc g++ make cmake libstxxl-dev \
