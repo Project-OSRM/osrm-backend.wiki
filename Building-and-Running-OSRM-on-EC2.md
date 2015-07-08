@@ -12,7 +12,7 @@ _sudo dd if=/dev/zero of=/swapfile bs=64M count=16<br />
 sudo mkswap /swapfile<br />
 sudo swapon /swapfile_
 
-I should be possible to remove the swap file with these commands
+It should be possible to remove the swap file with these commands
 
 _sudo swapoff /swapfile<br />
 sudo rm /swapfile_
