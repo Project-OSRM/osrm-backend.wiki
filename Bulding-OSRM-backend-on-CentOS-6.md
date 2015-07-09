@@ -2,13 +2,14 @@ For bulding OSRM-backend on Centos 6 you must install lot of additional packages
 This scripts download all needed software, starting gcc 4.8.2 and build osrm-backend.
 When you run osrm-install.sh you must enter number of threads for use in compilation process (make -j).
 
-Save two scripts as osrm-prepare.sh and osrm-install.sh
+Save two scripts as osrm-prepare.sh and osrm-install.sh, then:
+```
 chmod +x osrm-prepare.sh
 chmod +x osrm-install.sh
 Then just run
 ./osrm-prepare.sh
 ./osrm-install.sh
-
+```
 First script adding repos and install prerequested packages, then enable devtoolset-2 to use gcc 4.8.2:
 
     #!/bin/bash
