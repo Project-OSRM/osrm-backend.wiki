@@ -9,6 +9,7 @@ parts of code:
 EdgeDataT is EdgeData from **data_structures/query_edge.hpp** EdgeData has a _backward_ node id (the first connecting point) and a _forward_ (node id the second connecting point)
 
 **data_structures/static_rtree.hpp** which is index of rectangles allows to find a point in a rectangle. 
+
 **data_structures/static_graph.hpp** it uses a list of source node ids ordered by source node id by looking at next node id you can know how many nodes are there that originate from same node. because same source ids are skipped, then use this ids range to query node details
 
 ```c++
