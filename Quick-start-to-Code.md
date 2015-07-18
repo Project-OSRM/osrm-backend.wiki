@@ -47,6 +47,8 @@ template <class DataFacadeT> class SearchEngine
 
 folder **routing_algorithms/routing_base.hpp** contains general utility functions for routing algorithms. in general all base classes are a place for utility functions.
 
+less interesting just to know how it works:
+
 folder **algorithms** contains the path simplification algorithms and coordinate array to a compressed string encoding algorithms
 
 folder **server** . the server is similar to a way that node.js most basic http server works. i.e. there is a handle request function. that is executed for each request it decides what to execute and it should return a result to the user. until it returns a result the connection hangs open. 
