@@ -1,0 +1,83 @@
+parts of code:
+
+**data_structures** folder contains data structures that are the basis for calculation and storage. in the code used many abstract/interface/virtual/template data types that are used at declaration of variables but at initialization there is a moore specific data type. the interesting files to start learning are:
+
+**library/osrm_impl.hpp** is defacto the main file. plugins are included there.
+
+**server/data_structures/internal_datafacade.hpp** it is basically a proxy class that merges many classes together into a single class. it contains different data structures to help use the same data in several useful ways
+
+EdgeDataT is EdgeData from **data_structures/query_edge.hpp** EdgeData has a _backward_ node id (the first connecting point) and a _forward_ (node id the second connecting point)
+
+**data_structures/static_rtree.hpp** which is index of rectangles allows to find a point in a rectangle. 
+**data_structures/static_graph.hpp** it uses a list of source node ids ordered by source node id by looking at next node id you can know how many nodes are there that originate from same node. because same source ids are skipped, then use this ids range to query node details
+
+```c++
+//StaticGraph:
+
+    EdgeRange GetAdjacentEdgeRange(const NodeID node) const
+    {
+                          //BeginEdges   and  EndEdges are alias names for int
+        return osrm::irange(BeginEdges(node), EndEdges(node)); 
+                   //irange is kind of an iterator.  it is an integer with a ++ operator to iterate to next
+                   //and != operator that prevents next if it is out of range.
+    }
+    
+    //then this function is used as :
+
+    for (auto edge : facade->GetAdjacentEdgeRange(from))
+    {
+            const NodeID target = GetTarget(edge);
+            const EdgeWeight weight = GetEdgeData(edge).distance;
+```
+
+folder **routing_algorithms** contains the routing algorithms
+
+**data_structures/search_engine.hpp** it is basically holds classes of all routing algorithms as public variables in a single class.   
+```c++
+template <class DataFacadeT> class SearchEngine
+{
+  public:
+    ShortestPathRouting<DataFacadeT> shortest_path;
+    AlternativeRouting<DataFacadeT> alternative_path;
+    ManyToManyRouting<DataFacadeT> distance_table;
+    MapMatching<DataFacadeT> map_matching;
+    
+    //it initializes the variables right away with facade argument in the constructor
+```
+
+folder **routing_algorithms/routing_base.hpp** contains general utility functions for routing algorithms. in general all base classes are a place for utility functions.
+
+folder **algorithms** contains the path simplification algorithms and coordinate array to a compressed string encoding algorithms
+
+folder **server** . the server is similar to a way that node.js most basic http server works. i.e. there is a handle request function. that is executed for each request it decides what to execute and it should return a result to the user. until it returns a result the connection hangs open. 
+
+**request_handler.cpp** in it the handle request function parses the query string, later encodes the json to a string to be sent.
+
+it executes RunQuery() in **library/osrm_impl.cpp** which iterates over the array of registered plugins and runs on the found plugin: ```plugin_iterator->second->HandleRequest(route_parameters, json_result);```.
+
+**include/osrm/route_parameters.hpp** is a data structure that just stores all possible http url query string parameters. coordinates parameter is an array.
+```c++
+
+struct RouteParameters
+{
+    short zoom_level;
+    bool print_instructions;
+    bool alternate_route;
+    bool geometry;
+    bool compression;
+    bool deprecatedAPI;
+    bool uturn_default;
+    bool classify;
+    double matching_beta;
+    double gps_precision;
+    unsigned check_sum;
+    short num_results;
+    std::string service;
+    std::string output_format;
+    std::string jsonp_parameter;
+    std::string language;
+    std::vector<std::string> hints;
+    std::vector<unsigned> timestamps;
+    std::vector<bool> uturns;
+    std::vector<FixedPointCoordinate> coordinates;
+```
