@@ -19,8 +19,9 @@ EdgeDataT is EdgeData from **data_structures/query_edge.hpp** EdgeData has a _ba
     {
                           //BeginEdges   and  EndEdges are alias names for int
         return osrm::irange(BeginEdges(node), EndEdges(node)); 
-                   //irange is kind of an iterator.  it is an integer with a ++ operator to iterate to next
+                   //irange behaves like fake integer.  it has a '++' operator to iterate to next
                    //and != operator that prevents next if it is out of range.
+                   //it returns the current position
     }
     
     //then this function is used as :
