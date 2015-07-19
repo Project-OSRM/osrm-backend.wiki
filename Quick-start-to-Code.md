@@ -1,8 +1,8 @@
 parts of code:
 
-**data_structures** folder contains data structures that are the basis for calculation and storage. in the code used many abstract/interface/virtual/template data types that are used at declaration of variables but at initialization there is a moore specific data type. the interesting files to start learning are:
+**data_structures** folder contains data structures that are the basis for calculation and storage. in the code used many abstract/interface/virtual/template data types that are used at declaration of variables but at initialization there is a more specific data type. the interesting files to start learning are:
 
-**library/osrm_impl.hpp** is defacto the main file. plugins are included there.
+**library/osrm_impl.hpp** is de-facto the main file. plugins are included there.
 
 **server/data_structures/internal_datafacade.hpp** it is basically a proxy class that merges many classes together into a single class. it contains different data structures to help use the same data in several useful ways
 
