@@ -10,11 +10,10 @@ EdgeDataT is EdgeData from **data_structures/query_edge.hpp** EdgeData has a _ba
 
 **data_structures/static_rtree.hpp** which is index of rectangles allows to find a point in a rectangle. 
 
-**data_structures/static_graph.hpp** it uses a list of source node ids ordered by source node id. 
-you can know how many nodes originate from same source node, by looking at next node id . because same source ids are skipped, then current source id to next source id as a range of integer ids to query node details.
+**data_structures/static_graph.hpp** it is an index of edges by source id. there is an array of source ids ordered by source node id. same source ids are skipped, you can know how many nodes originate from same source node, by looking at next element in this array. the current source id to next source id is a range of integer ids to query node details.
 
 ```c++
-//StaticGraph:
+//StaticGraph: // note the comments
 
     EdgeRange GetAdjacentEdgeRange(const NodeID node) const
     {
