@@ -13,11 +13,37 @@ EdgeDataT is EdgeData from **data_structures/query_edge.hpp** EdgeData has a _ba
 **data_structures/static_graph.hpp** it is an index of edges by source id. there is an array of source ids ordered by source node id. same source ids are skipped, you can know how many nodes originate from same source node, by looking at next element in this array. the current source id to next source id is a range of integer ids to query node details.
 
 ```c++
-//StaticGraph: // note the comments
+    // note the comments about irange
+
+
+    using NodeID = unsigned int;
+    using EdgeID = unsigned int;
+    using EdgeWeight = int;
+
+    static const NodeID SPECIAL_NODEID = std::numeric_limits<unsigned>::max();
+    static const EdgeID SPECIAL_EDGEID = std::numeric_limits<unsigned>::max();
+    static const unsigned INVALID_NAMEID = std::numeric_limits<unsigned>::max();
+    static const EdgeWeight INVALID_EDGE_WEIGHT = std::numeric_limits<int>::max();
+
+    using NodeIterator = NodeID;
+    using EdgeIterator = NodeID;
+    using EdgeData = EdgeDataT;
+    using EdgeRange = osrm::range<EdgeIterator>;
+
+    //StaticGraph:
+ 
+    EdgeIterator BeginEdges(const NodeIterator n) const
+    {
+        return EdgeIterator(node_array.at(n).first_edge);
+    }
+
+    EdgeIterator EndEdges(const NodeIterator n) const
+    {
+        return EdgeIterator(node_array.at(n + 1).first_edge);
+    }
 
     EdgeRange GetAdjacentEdgeRange(const NodeID node) const
     {
-                          //BeginEdges   and  EndEdges are alias names for int
         return osrm::irange(BeginEdges(node), EndEdges(node)); 
                    //irange behaves like fake integer.  it has a '++' operator to iterate to next
                    //and != operator that prevents next if it is out of range.
