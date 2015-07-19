@@ -46,12 +46,12 @@ EdgeDataT is EdgeData from **data_structures/query_edge.hpp** EdgeData has a _ba
     EdgeRange GetAdjacentEdgeRange(const NodeID node) const
     {
         return osrm::irange(BeginEdges(node), EndEdges(node)); 
-                   //irange behaves like fake integer.  it has a '++' operator to iterate to next
-                   //and != operator that prevents next if it is out of range.
+                   //irange behaves like fake integer.  it has a '++' operator to iterate to next until range end.
+                   //and != operator. 
                    //it returns the current position
     }
     
-    //then this function is used as :
+    //then GetAdjacentEdgeRange function is used as:
 
     for (auto edge : facade->GetAdjacentEdgeRange(from))
     {
