@@ -4,7 +4,7 @@ parts of code:
 
 **library/osrm_impl.hpp** is de-facto the main file. plugins are included there.
 
-**server/data_structures/internal_datafacade.hpp** it is basically a proxy class that merges many classes together into a single class. it contains different data structures to help use the same data in several useful ways
+**server/data_structures/internal_datafacade.hpp** it is basically a proxy class that merges several classes together into a single class. it contains different data structures of same loaded map data to help use the data in several useful ways: rtree,graph... facade class holds the data.
 
 EdgeDataT is EdgeData from **data_structures/query_edge.hpp** EdgeData has a _backward_ node id (the first connecting point) and a _forward_ (node id the second connecting point)
 
