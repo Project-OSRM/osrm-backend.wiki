@@ -48,7 +48,7 @@ EdgeDataT is EdgeData from **data_structures/query_edge.hpp** EdgeData has a _ba
         return osrm::irange(BeginEdges(node), EndEdges(node)); 
                    //irange behaves like fake integer.  it has a '++' operator to iterate to next until range end.
                    //and != operator. 
-                   //it returns the current position
+                   //and (int) operator to returns the current position when used as integer
     }
     
     //then GetAdjacentEdgeRange function is used as:
