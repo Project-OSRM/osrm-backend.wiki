@@ -148,7 +148,7 @@ http://{server}/viaroute?loc={lat,lon}&loc={lat,lon}<&loc={lat,lon} ...>
   * `total_time` total trip time in seconds as `integer`
   * `start_point` name of the first street as `string`
   * `end_point` name of the last street as `string`
-* `route_name` name of the route ("most prominent street") as `string`
+* `route_name` name of the route ("most prominent streets") as array of `string`
 * `via_indices` index to the list of coordinates represented by the decoded `route_geometry` as `integer`
 * `via_points` array of via points, each via point is an array of coordinates: `[lat, lon]`
 * `hint_data` this can be used to speed up incremental queries, where only a few via change
