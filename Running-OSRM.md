@@ -88,7 +88,7 @@ If there is insufficient available RAM (or not enough space configured), you wil
 In this case, data will be swapped to a cache on disk, and you will still be able to run queries. But note that caching comes at the price of disk latency. Again, consult the Wiki for instructions on how to configure your production environment. Starting the routing process and pointing it to shared memory is also very, very easy:
 
 ```
-./osrm-routed --sharedmemory=yes
+./osrm-routed --shared-memory=yes
 ```
 
 See this for [more information](https://www.mapbox.com/blog/osrm-shared-memory/).
