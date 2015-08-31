@@ -31,7 +31,3 @@ To be able to run cucumber tests, run these as well:
     sudo apt-get install build-essential git cmake libbz2-dev libstxxl-dev libstxxl-doc \
     libstxxl1 libxml2-dev libzip-dev libboost-thread-dev libboost-system-dev \
     libboost-regex-dev libboost-filesystem-dev libluabind-dev
-
-
-
-You also need libosmpbf-dev package, but this package is not available on ubuntu 11.10. It exist only on 12.04 and higher. You can install in manually by downloading the .deb file from http://pkgs.org/download/libosmpbf-dev, and install it by running `sudo dpkg -i libosmpbf-dev*.deb`
