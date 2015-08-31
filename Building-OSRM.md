@@ -31,11 +31,11 @@ If compiling on Red Hat Enterprise Linux, Fedora, or CentOS then you will need t
 
 To compile on Fedora 14 you will need to first install at least the following dependencies:
 
-`yum install gcc-c++ libxml2-devel stxxl-devel boost-devel bzip2-devel protobuf-devel cmake`
+`yum install gcc-c++ libxml2-devel stxxl-devel boost-devel bzip2-devel cmake`
 
 To compile on Fedora 15 you will need to first install the following dependencies:
 
-`yum install gcc-c++ libxml2-devel stxxl-devel boost-devel boost-regex bzip2-devel libzip-devel protobuf-devel`
+`yum install gcc-c++ libxml2-devel stxxl-devel boost-devel boost-regex bzip2-devel libzip-devel`
 
 To compile on Fedora 20 you will need to first install the following dependencies:
 
@@ -43,17 +43,9 @@ To compile on Fedora 20 you will need to first install the following dependencie
 
 ```
 sudo yum install libxml2-devel boost-devel boost-regex bzip2-devel \
-     libzip-devel stxxl-devel protobuf-devel protobuf-lite protobuf-lite-devel \
+     libzip-devel stxxl-devel \
      lua.x86_64 lua-devel.x86_64 luajit.x86_64 luajit-devel.x86_64 \
      luabind.x86_64 luabind-devel.x86_64 expat expat-devel tbb tbb-devel
-```
-
-Afterwards, you will need to install OSM-binary, to get osmpbf:
-```
-git clone https://github.com/scrosby/OSM-binary.git
-cd OSM-binary
-cmake .
-sudo make install
 ```
 
 Finally, follow the installation of Project-OSRM:
@@ -68,7 +60,7 @@ sudo make install
 ```
 To compile on Cent OS 6 / RHEL 6 you will need to first install the following dependencies:
 
-`yum install gcc-c++ libxml2-devel boost-devel bzip2-devel protobuf-devel cmake`
+`yum install gcc-c++ libxml2-devel boost-devel bzip2-devel cmake`
 
 stxxl-devel is not available in the repositories for these distributions a the time of writing, and must be obtained separately. It needs to be manually downloaded, extracted and installed on your system as a non root user (clear instructions can be found in the stxxl documentation). You then need to specify the location of your stxxl installation when you use cmake using the -DSTXXL_ROOT= flag (see above).
 
@@ -104,16 +96,16 @@ To compile on Debian you will probably need to install the following dependencie
     sudo apt-get install git libboost-dev gcc g++ make cmake libstxxl-dev \
     libxml2-dev libbz2-dev zlib1g-dev libzip-dev libboost-filesystem-dev \
     libboost-thread-dev libboost-system-dev libboost-regex-dev libboost-program-options-dev \
-    libboost-iostreams-dev libgomp1 libpng-dev libprotoc7 libprotobuf-dev protobuf-compiler \
-    liblua5.1-0-dev libluabind-dev pkg-config libosmpbf-dev libtbb-dev libboost-test-dev
+    libboost-iostreams-dev libgomp1 \
+    liblua5.1-0-dev libluabind-dev pkg-config libtbb-dev libboost-test-dev
 
 ### Debian Jessie
 Use the following command to install the dependencies (git is used to fetch the source):
 
     sudo apt-get install git g++ cmake libboost-dev libboost-filesystem-dev libboost-thread-dev \
     libboost-system-dev libboost-regex-dev libstxxl-dev libxml2-dev libsparsehash-dev libbz2-dev \
-    zlib1g-dev libzip-dev libgomp1 libpng-dev libprotoc9 libprotobuf-dev protobuf-compiler liblua5.1-0-dev \
-    libluabind-dev pkg-config libosmpbf-dev libgdal-dev libboost-program-options-dev libboost-iostreams-dev \
+    zlib1g-dev libzip-dev libgomp1 liblua5.1-0-dev \
+    libluabind-dev pkg-config libgdal-dev libboost-program-options-dev libboost-iostreams-dev \
     libboost-program-options-dev libboost-test-dev libtbb-dev libexpat1-dev
 
 ###Ubuntu
@@ -124,7 +116,7 @@ Use the following command to install the dependencies (git is used to fetch the 
 ### Mac OS X 10.7.1, 10.8.2
 To compile the source on a Mac, please install the [homebrew](http://mxcl.github.com/homebrew/) package system. It will provide all necessary dependencies:
 
-`brew install boost git cmake protobuf libzip libstxxl libxml2 osm-pbf lua51 luajit luabind tbb`
+`brew install boost git cmake libzip libstxxl libxml2 lua51 luajit luabind tbb`
 
 If you run into problems with `luabind` while compiling, make sure you have only Lua 5.1 and not Lua 5.2 installed on your system:
 
