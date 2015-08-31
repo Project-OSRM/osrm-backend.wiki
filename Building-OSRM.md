@@ -20,6 +20,8 @@ It accepts several optional parameters.
 
 `-DENABLE_JSON_LOGGING` to add extensive debug logging to JSON responses. Only needed for development.
 
+`-DCMAKE_EXPORT_COMPILE_COMMANDS=1` to create a compilation database used in a LLVM tooling setup
+
 ### Red Hat Enterprise Linux, Fedora, or CentOS
 See [this](https://github.com/Project-OSRM/osrm-backend/issues/437) issue about CentOS/RHEL 6 compiler versions.
 
