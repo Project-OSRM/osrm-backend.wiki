@@ -499,7 +499,9 @@ http://{server}/match?loc={lat,lon}&t={timestamp}&loc={lat,lon}&t={timestamp}<&l
 |loc          |lat,lon                        |Location of the point                                         |
 |t            |UNIX-like timestamp            |Timestamp of the preceding point                              |
 |geometry     |`true` (default), `false`      |Return route geometry                                         |
-|classify     |`true`, `false` (default)      |Return a confidence value for this matching                   |
+|compression     |`true` (default), `false`      |Compress route geometry as a polyline; geometry is a list of [lat, lng] pairs if `false`                                         |
+|classify     |`true`, `false` (default)      |Return a confidence value for this matching                   
+|
 |gps_precision|float value, -1 (auto, default)|Specify gps precision as standart deviation in meters. See [1]|
 |matching_beta|float value, -1 (auto, default)|Specify beta value for matching algorithm. See [1]            |
 
@@ -508,7 +510,7 @@ http://{server}/match?loc={lat,lon}&t={timestamp}&loc={lat,lon}&t={timestamp}<&l
 * `matchings` array containing an object for each partial sub-matching of the trace.
   * `matched_points` coordinates of the points snapped to the road network in `[lat, lon]`
   * `indices` array that gives the indices of the matched coordinates in the original trace
-  * `geometry` geometry of the matched trace in the road network, compressed as [polyline](http://code.google.com/apis/maps/documentation/utilities/polylinealgorithm.html), but with 6 decimals. You can use the `npm` module [polyline](https://www.npmjs.com/package/polyline) to decompress it.
+  * `geometry` geometry of the matched trace in the road network. If `compression` is `true` (the default), the geometry is compressed as [polyline](http://code.google.com/apis/maps/documentation/utilities/polylinealgorithm.html), but with 6 decimals. You can use the `npm` module [polyline](https://www.npmjs.com/package/polyline) to decompress it
   * `confidence` value between 0 and 1, where 1 is very confident. Please note that the correctness of this value depends highly on the assumptions about the sample rate mentioned above.
 
 
