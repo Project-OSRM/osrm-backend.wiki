@@ -9,8 +9,8 @@ Overview:
 - [Tests explained](#tests-explained)
 - [Writing tests](#writing-tests)
     - [Node maps](#node-maps)
-    - [Lat/Lon tables](#lat-lon-tables)
-    - [Routability tables](#routability-Tables)
+    - [Lat/Lon tables](#latlon-tables)
+    - [Routability tables](#routability-tables)
 - [Customizing Tests](#customizing-tests)
 
 # Introduction
@@ -112,9 +112,9 @@ For Cucumber documentation, see https://github.com/cucumber/cucumber/wiki/A-Tabl
  
 The OSRM tests currently come in three main flavors: 
 
-- [Node Maps](#node-maps)
-- [Lat/Lon Tables](#lat-lon-tables)
-- [Routability Tables](#routability-Tables)
+- [Node maps](#node-maps)
+- [Lat/Lon tables](#latlon-tables)
+- [Routability tables](#routability-tables)
 
 ## Node Maps
 
@@ -318,7 +318,7 @@ Column headers are used to specify tag keys. In the example above, the `highway`
 
 You can also set tags on a central node of the way, by using columns with titles in the form of `node/...`
 
-```
+```gherkin
 	Scenario: Car - Barriers 
 		Then routability should be
 		 | highway | node/barrier   | bothw |
