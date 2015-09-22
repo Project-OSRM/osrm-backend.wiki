@@ -123,6 +123,7 @@ http://{server}/viaroute?loc={lat,lon}&loc={lat,lon}<&loc={lat,lon} ...>
 |Parameter   |Values                    |Description                                                   |
 |------------|--------------------------|--------------------------------------------------------------|
 |loc         |lat,lon                   |Location of the via point                                     |
+|locs        |Encoded polyline          |Location of the via point encoded as [polyline](https://www.npmjs.com/package/polyline) |
 |z           | `0 ... 18` (default)     |Zoom level used for compressing the route geometry accordingly|
 |output      |`json` (default), `gpx`   |Format of the response                                        |
 |instructions|`true`, `false` (default) |Return route instructions for each route                      |
@@ -494,16 +495,17 @@ The algorithm might not be able to match all points. Outliers are removed if the
 http://{server}/match?loc={lat,lon}&t={timestamp}&loc={lat,lon}&t={timestamp}<&loc={lat,lon}&t={timestamp} ...>
 ```
 
-|Parameter    |Values                         |Description                                                   |
-|-------------|-------------------------------|--------------------------------------------------------------|
-|loc          |lat,lon                        |Location of the point                                         |
-|t            |UNIX-like timestamp            |Timestamp of the preceding point                              |
-|geometry     |`true` (default), `false`      |Return route geometry                                         |
-|compression     |`true` (default), `false`      |Compress route geometry as a polyline; geometry is a list of [lat, lng] pairs if `false`                                         |
-|classify     |`true`, `false` (default)      |Return a confidence value for this matching                   
-|
-|gps_precision|float value, -1 (auto, default)|Specify gps precision as standart deviation in meters. See [1]|
-|matching_beta|float value, -1 (auto, default)|Specify beta value for matching algorithm. See [1]            |
+|Parameter    |Values                   |Description                                                                              |
+|-------------|-------------------------|-----------------------------------------------------------------------------------------|
+|loc          |lat,lon                  |Location of the point                                                                    |
+|locs         |Encoded polyline         |Location of the via point encoded as [polyline](https://www.npmjs.com/package/polyline)  |
+|t            |UNIX-like timestamp      |Timestamp of the preceding point                                                         |
+|geometry     |`true` (default), `false`|Return route geometry                                                                    |
+|compression  |`true` (default), `false`|Compress route geometry as a polyline; geometry is a list of [lat, lng] pairs if `false` |
+|classify     |`true`, `false` (default)|Return a confidence value for this matching                                              |
+|instructions |`true`, `false` (default)|Return the instructions of the matched route, which each matched point as via.           |
+|gps_precision|float value (default: 5) |Specify gps precision as standart deviation in meters. See [1]                           |
+|matching_beta|float value (default: 10)|Specify beta value for matching algorithm. See [1]                                       |
 
 ### Response
 
@@ -512,6 +514,7 @@ http://{server}/match?loc={lat,lon}&t={timestamp}&loc={lat,lon}&t={timestamp}<&l
   * `indices` array that gives the indices of the matched coordinates in the original trace
   * `geometry` geometry of the matched trace in the road network. If `compression` is `true` (the default), the geometry is compressed as [polyline](http://code.google.com/apis/maps/documentation/utilities/polylinealgorithm.html), but with 6 decimals. You can use the `npm` module [polyline](https://www.npmjs.com/package/polyline) to decompress it
   * `confidence` value between 0 and 1, where 1 is very confident. Please note that the correctness of this value depends highly on the assumptions about the sample rate mentioned above.
+  * `instructions` see `route_instructions` of the `viaroute` service.
 
 
 ### Example
