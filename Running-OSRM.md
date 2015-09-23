@@ -110,6 +110,7 @@ OSRM comes with a number of tests using the cucumber framework. Further informat
 |`.hsgr`        |`osrm-prepare`|`osrm-routed` | Contraced edge-expanded graph (nodes and edges)         |
 |`.ramIndex`    |`osrm-prepare`|`osrm-routed` | Index of the R-Tree to to segment lookups               |
 |`.fileIndex`   |`osrm-prepare`|`osrm-routed` | Leaves of the R-Tree that are loaded on-demand to memory|
+|`.core`        |`osrm-prepare`|`osrm-routed` | Indicates which nodes of the graph have been contracted |
 
 Only the files consumed by `osrm-routed` need to be conserved after preprocessing.
 
