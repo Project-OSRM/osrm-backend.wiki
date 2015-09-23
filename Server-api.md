@@ -39,6 +39,7 @@ Each service is implemented as a plugin for OSRM. Currently the following servic
 | `locate`    | returns coordinate snapped to nearest node                |
 | `table`     | computes distance tables for given coordinates            |
 | `match`     | matches given coordinates to the road network             |
+| `trip`      | Compute the shortest round trip between given coordinates |
 
 ## Service: `locate`
 
@@ -535,6 +536,27 @@ https://router.project-osrm.org/match?loc=52.542648,13.393252&t=1424684612loc=52
    ]
 }
 ```
+
+## Service `trip`
+
+The trip plugin solves the famous Traveling Salesman Problem using a greedy heuristic (farest-insertion algorithm).
+The returned path does not have to be the shortest path, as TSP is NP-hard it is only an approximation.
+Note that if the input coordinates can not be joined by a single trip (e.g. the coordinates are on several disconnecte islands)
+multiple trips for each connected component are returned.
+
+### Query
+
+```
+http://{server}/trip?loc={lat,lon}&loc={lat,lon}<&loc={lat,lon} ...>
+```
+
+For all supported parameters see the `viaroute` plugin. `trip` does not support computing alternatives.
+
+### Response
+
+* `trips` array containing an object for each trip.
+  * Object that models the reponse of `viaroute`. Additional members:
+    * `permutation`: array of intergers. `permuation[i]` gives the position in the trip of the i-th input coordinate.
 
 [1] "Hidden Markov Map Matching Through Noise and Sparseness"; P. Newson and J. Krumm; 2009; ACM.
 
