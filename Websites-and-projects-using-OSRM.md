@@ -61,3 +61,7 @@ This can be seen in action through the demo application, [OSMNavigator](https://
 http://maps.navigasi.net
 http://tiles.navigasi.net
 Use its own map data source. OSRM as routing engine and Backend layout with additional layer of provincial infographics
+
+
+### Rydeful
+[Rydeful](http://rydeful.com) is a location based carpool planner for a group of people going to the same place at the same time.
