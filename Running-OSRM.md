@@ -4,6 +4,14 @@ Instructions for compiling OSRM can be found [here](Building OSRM).
 
 Instructions for compiling and running OSRM on a Amazon EC2 Micro Instance [here](Building and Running OSRM on EC2).
 
+**Getting a city up and running in 4 steps:**
+``` BASH
+wget http://download.geofabrik.de/europe/germany/bremen-latest.osm.pbf
+./osrm-extract bremen-latest.osm.pbf
+./osrm-prepare bremen-latest.osrm
+./osrm-routed bremen-latest.osrm
+```
+
 ## Extracting the Road Network
 
 Exported OSM data files can be obtained from providers such as [Geofabrik](http://download.geofabrik.de/). OSM data comes in a variety of formats including XML and PBF, and contain a plethora of data. The data includes information which is irrelevant to routing, such as positions of public waste baskets. Also, the data does not conform to a hard standard and important information can be described in various ways. Thus it is necessary to extract the routing data into a normalized format. This is done by the OSRM tool named extractor. It parses the contents of the exported OSM file and writes out a file with the suffix .osrm which contains the routing data, a file with the suffix .osrm.restrictions which contains restrictions to make certain turns during navigation, and, a file with the suffix .osrm.names which contains the names of all the roads.
@@ -113,4 +121,3 @@ OSRM comes with a number of tests using the cucumber framework. Further informat
 |`.core`        |`osrm-prepare`|`osrm-routed` | Indicates which nodes of the graph have been contracted |
 
 Only the files consumed by `osrm-routed` need to be conserved after preprocessing.
-
