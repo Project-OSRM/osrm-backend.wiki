@@ -14,11 +14,12 @@ OPTIONS
                                         Path to a configuration file.
 
 CONFIGURATION
-  -r [ --restrictions ] arg             Path to restrictions file in 
-                                        .osrm.restrictions format
+  -r [ --restrictions ] arg             Restrictions file in .osrm.restrictions
+                                        format
   -p [ --profile ] arg (="profile.lua") Path to LUA routing profile
-  -t [ --threads ] arg (=8)             Number of threads to use
-
+  -t [ --threads ] arg (=4)             Number of threads to use
+  -k [ --core ] arg (=1)                Percentage of the graph (in vertices)
+                                        to contract [0.1]
 DESCRIPTION
   The osrm-prepare tool takes the .osrm and .osrm.restrictions files generated 
   by osrm-extract and creates the precomputed files required to run the
