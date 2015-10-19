@@ -106,7 +106,7 @@ Use the following command to install the dependencies (git is used to fetch the 
     libboost-system-dev libboost-regex-dev libstxxl-dev libxml2-dev libsparsehash-dev libbz2-dev \
     zlib1g-dev libzip-dev libgomp1 liblua5.1-0-dev \
     libluabind-dev pkg-config libgdal-dev libboost-program-options-dev libboost-iostreams-dev \
-    libboost-program-options-dev libboost-test-dev libtbb-dev libexpat1-dev
+    libboost-test-dev libtbb-dev libexpat1-dev
 
 ###Ubuntu
 
