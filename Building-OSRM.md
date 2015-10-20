@@ -292,7 +292,7 @@ save following as script and run:
         wget http://sourceforge.net/projects/luabind/files/luabind/0.9.1/luabind-0.9.1.tar.gz
         tar -zxvf luabind-0.9.1.tar.gz 
         cd luabind-0.9.1/
- ## Need to modify line 84 of Jamroom to use lib64 instead of lib
+ ## Need to modify line 84 of Jamroot to use lib64 instead of lib
         vi Jamroot
   #  :84
 Change this line    local lib = $(prefix)/lib ;  
