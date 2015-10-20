@@ -9,6 +9,7 @@ mkdir -p build
 cd build
 cmake ..
 make
+sudo make install
 ```
 If you have multiple cores available to build you can also pass '-j x' to the make command where x is the number of cores to use.
 
