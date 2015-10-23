@@ -130,6 +130,8 @@ http://{server}/viaroute?loc={lat,lon}&loc={lat,lon}<&loc={lat,lon} ...>
 |instructions|`true`, `false` (default) |Return route instructions for each route                      |
 |alt         |`true` (default), `false` |Return an alternative route                                   |
 |geometry    |`true` (default), `false` |Return route geometry                                         |
+|uturns      |`false` (default), `true` |Enable u-turns at all via points                              |
+|u           |`false` (default), `true` |Specify after each `loc`. Enables/disables u-turn at the via. |
 
 ### Response
 
