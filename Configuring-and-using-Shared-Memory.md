@@ -85,5 +85,5 @@ osrm-routed = cap_ipc_lock+ep
 Starting the routing process and pointing it to shared memory is also very, very easy:
 
 ```Bash
-$ ./osrm-routed --sharedmemory=yes
+$ ./osrm-routed --shared-memory=yes
 ```
