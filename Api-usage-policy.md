@@ -5,6 +5,9 @@ We are in principle happy for our demo server to be queried from external users.
 * Valid User-Agent identifying application. Faking another app's User-Agent WILL get you blocked.
 * If known, a valid HTTP Referer. See [Wikipedia](http://en.wikipedia.org/wiki/HTTP_referer) for an explanation.
 
+## Commercial use
+Commercial services, or those that seek donations, should be especially aware that access may be withdrawn at any point: you may no longer be able to serve your paying customers if access is withdrawn.
+
 # API Implementation
 
 We expect all external users to [implement the API](https://github.com/DennisOSRM/Project-OSRM/wiki/Server-api) as efficiently as possible. The following is a must:
