@@ -121,17 +121,19 @@ This service provides shortest path queries with multiple via locations. It supp
 http://{server}/viaroute?loc={lat,lon}&loc={lat,lon}<&loc={lat,lon} ...>
 ```
 
-|Parameter   |Values                    |Description                                                   |
-|------------|--------------------------|--------------------------------------------------------------|
-|loc         |lat,lon                   |Location of the via point                                     |
+|Parameter   |Values                    |Description                                                            |
+|------------|--------------------------|-----------------------------------------------------------------------|
+|loc         |lat,lon                   |Location of the via point                                              |
 |locs        |Encoded polyline          |Location of the via point encoded as [polyline](https://www.npmjs.com/package/polyline) |
-|z           | `0 ... 18` (default)     |Zoom level used for compressing the route geometry accordingly|
-|output      |`json` (default), `gpx`   |Format of the response                                        |
-|instructions|`true`, `false` (default) |Return route instructions for each route                      |
-|alt         |`true` (default), `false` |Return an alternative route                                   |
-|geometry    |`true` (default), `false` |Return route geometry                                         |
-|uturns      |`false` (default), `true` |Enable u-turns at all via points                              |
-|u           |`false` (default), `true` |Specify after each `loc`. Enables/disables u-turn at the via. |
+|z           | `0 ... 18` (default)     |Zoom level used for compressing the route geometry accordingly         |
+|output      |`json` (default), `gpx`   |Format of the response                                                 |
+|instructions|`true`, `false` (default) |Return route instructions for each route                               |
+|alt         |`true` (default), `false` |Return an alternative route                                            |
+|geometry    |`true` (default), `false` |Return route geometry                                                  |
+|uturns      |`false` (default), `true` |Enable u-turns at all via points                                       |
+|u           |`false` (default), `true` |Specify after each `loc`. Enables/disables u-turn at the via.          |
+|hint        | Base64 `string`          |Derives the location of coordinate in the street network, one per `loc`|
+|checksum    |`integer`                 |Checksum of the `hint` parameters.                                     |
 
 ### Response
 
@@ -156,7 +158,7 @@ http://{server}/viaroute?loc={lat,lon}&loc={lat,lon}<&loc={lat,lon} ...>
 * `via_indices` index to the list of coordinates represented by the decoded `route_geometry` as `integer`
 * `via_points` array of via points, each via point is an array of coordinates: `[lat, lon]`
 * `hint_data` this can be used to speed up incremental queries, where only a few via change
-  * `checksum` pass this with the next requests
+  * `checksum` to be passed with the next requests
   * `locations` array of hints for each vis point append with use the `hint` parameter to pass it after the corresponding `loc`
 * `found_alternative` `true` or `false`
 
@@ -509,6 +511,8 @@ http://{server}/match?loc={lat,lon}&t={timestamp}&loc={lat,lon}&t={timestamp}<&l
 |instructions |`true`, `false` (default)|Return the instructions of the matched route, which each matched point as via.           |
 |gps_precision|float value (default: 5) |Specify gps precision as standart deviation in meters. See [1]                           |
 |matching_beta|float value (default: 10)|Specify beta value for matching algorithm. See [1]                                       |
+|hint        |Encoded base64 string     |Derives the location of coordinate in the street network, one per `loc`                  |
+|checksum    |Encoded base64 string     |Checksum of the `hint` parameters.                                                       |
 
 ### Response
 
@@ -518,25 +522,112 @@ http://{server}/match?loc={lat,lon}&t={timestamp}&loc={lat,lon}&t={timestamp}<&l
   * `geometry` geometry of the matched trace in the road network. If `compression` is `true` (the default), the geometry is compressed as [polyline](http://code.google.com/apis/maps/documentation/utilities/polylinealgorithm.html), but with 6 decimals. You can use the `npm` module [polyline](https://www.npmjs.com/package/polyline) to decompress it
   * `confidence` value between 0 and 1, where 1 is very confident. Please note that the correctness of this value depends highly on the assumptions about the sample rate mentioned above.
   * `instructions` see `route_instructions` of the `viaroute` service.
+  * `hint_data` input for the `hint` and `checksum` parameter. This can be used to enable umambigious coordinate snapping when passed to services like `viaroute` and `trip`.
 
 
 ### Example
 
 ```
-https://router.project-osrm.org/match?loc=52.542648,13.393252&t=1424684612loc=52.543079,13.394780&t=1424684616&loc=52.542107,13.397389&t=1424684620
+http://router.project-osrm.org/match?loc=52.542648,13.393252&t=1424684612loc=52.543079,13.394780&t=1424684616&loc=52.542107,13.397389&t=1424684620&instructions=true
 ```
 
 ```JSON
 {
-   "matchings":
-   [
-     {
-      "matched_points":[[52.542648,13.393252], [52.543056,13.394707], [52.542107,13.397389]],
-      "indices": [0, 1, 2],
-      "geometry": "oj}ecBgumpXuX{yA@A|tAccAoYobB"
-     }
-   ]
+    "matchings": [
+        {
+            "geometry": "}l}ecBksmpXmXmzAdAs@nwA{cAqPs`AkHka@",
+            "hint_data": {
+                "checksum": 4290023608,
+                "locations": [
+                    "wUcUAP____-tIAAAIgAAAHAAAAAAAAAAAAAAAP____8AAAAA37whA0ZdzAAAAAEB",
+                    "NMoZAP____8-mQEABAAAALMAAAAAAAAAAAAAAP____8AAAAAU74hAxdjzAAAAAEB",
+                    "_____0yfIQQMhgEAIQAAACkAAAAAAAAAAAAAAP____8AAAAAerohA6VtzAAAAAEB"
+                ]
+            },
+            "indices": [
+                0,
+                1,
+                2
+            ],
+            "instructions": [
+                [
+                    "10",
+                    "Lortzingstra\u00dfe",
+                    109,
+                    0,
+                    16,
+                    "108m",
+                    "NE",
+                    65,
+                    1
+                ],
+                [
+                    "3",
+                    "Putbusser Stra\u00dfe",
+                    4,
+                    1,
+                    0,
+                    "4m",
+                    "SE",
+                    156,
+                    1
+                ],
+                [
+                    "9",
+                    "Putbusser Stra\u00dfe",
+                    174,
+                    2,
+                    20,
+                    "174m",
+                    "SE",
+                    155,
+                    1
+                ],
+                [
+                    "7",
+                    "Demminer Stra\u00dfe",
+                    118,
+                    3,
+                    12,
+                    "118m",
+                    "NE",
+                    66,
+                    1
+                ],
+                [
+                    "15",
+                    "",
+                    0,
+                    5,
+                    0,
+                    "0m",
+                    "N",
+                    0
+                ]
+            ],
+            "matched_names": [
+                "Lortzingstra\u00dfe",
+                "Putbusser Stra\u00dfe",
+                "Demminer Stra\u00dfe"
+            ],
+            "matched_points": [
+                [
+                    52.542686,
+                    13.393222
+                ],
+                [
+                    52.54306,
+                    13.394711
+                ],
+                [
+                    52.542072,
+                    13.397413
+                ]
+            ]
+        }
+    ]
 }
+
 ```
 
 ## Service `trip`
