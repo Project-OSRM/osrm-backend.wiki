@@ -4,7 +4,7 @@ OSRM supports "profiles". Configurations representing different routing behaviou
 
 Out-of-the-box OSRM comes with several different profiles, including car and foot.
 
-Profiles configuration files have a 'lua' extension, and are found under the 'profiles' subdirectory.  profile.lua is a symlink to your chosen profile, so to activate a different profile, re-create the symlink  e.g. with the command `ln -f -s profiles/foot.lua profile.lua`
+Profile configuration files have a 'lua' extension, and are found under the 'profiles' subdirectory.  profile.lua is a symlink to your chosen profile, so to activate a different profile, re-create the symlink  e.g. with the command `ln -f -s profiles/foot.lua profile.lua`
 
 And then **you will need to extract and prepare again** (A change to the profile will typically affect the extract step as well as the prepare step. See [[Processing Flow]])
 
@@ -14,7 +14,7 @@ Profiles are not just configuration files. They are scripts written in the "lua"
 
 ## Basic structure of a profile
 
-You can understand these lua scripts enough to make interesting modifications, without needing to get grips with how they work completely.
+You can understand these lua scripts enough to make interesting modifications, without needing to get to grips with how they work completely.
 
 Towards the top of the file, a profile (such as [car.lua](https://github.com/Project-OSRM/osrm-backend/blob/develop/profiles/car.lua)) will typically define various configurations as global variables. A lot of these are look-up hashes of one sort or another.
 
