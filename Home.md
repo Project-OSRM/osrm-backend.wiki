@@ -1,4 +1,4 @@
-![OSRM logo](http://project-osrm.org/osrm3.png)
+![OSRM logo](http://project-osrm.org/images/osrm_logo.svg)
 
 # Welcome to Open Source Routing Machine (OSRM) Wiki
 
