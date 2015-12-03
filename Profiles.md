@@ -2,7 +2,7 @@ OSRM supports "profiles". Configurations representing different routing behaviou
 
 ## Available profiles
 
-Out-of-the-box OSRM comes with several different profiles, including car and foot.
+Out-of-the-box OSRM comes with several different profiles, including car, bicycle and foot.
 
 Profile configuration files have a 'lua' extension, and are found under the 'profiles' subdirectory.  profile.lua is a symlink to your chosen profile, so to activate a different profile, re-create the symlink  e.g. with the command `ln -f -s profiles/foot.lua profile.lua`
 
