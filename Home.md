@@ -23,6 +23,7 @@ Check out the [online demo](http://map.project-osrm.org/). To contact us use the
  * [[Demo server]] and its [[API usage policy|Api-usage-policy]]
  * [[Data processing timings|Data-processing-timings]]
 4. Documentation
+  * [[Profiles]]
   * `osrm-routed` [[server API|Server-api]]
   * [[Library API|Library-api]]
   * [[osrm.7]]
