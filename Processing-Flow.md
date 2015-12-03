@@ -86,7 +86,7 @@ Ways:
 ```
 
 ##### Parsing Nodes
-Each node is passed to the LUA node_function() as an ImportNode object. LUA inspects the OSM tags, and sets member variables on the ImportNode object, to indicate whether the node is a barrier, has signal penalty, etc.
+[[Profiles]] contain LUA script code. Each node is passed to the LUA node_function() as an ImportNode object. LUA inspects the OSM tags, and sets member variables on the ImportNode object, to indicate whether the node is a barrier, has signal penalty, etc.
 
 When node_function() returns, ExtractorCallbacks::nodeFunction() adds the node to an STXXL disk vector stored in ExtractionContainer:
 
@@ -116,7 +116,7 @@ PBFParser::parseWay() first stores stores all ways in a local vector, with each 
 
 As with nodes, the ids are read from the input file and can be arbitrary.
 
-Each way is then passed to the LUA way_function() as an ExtractionWay object. LUA inspects the OSM tags, and sets member variables on the ExtractionWay object, to indicate whether the way is oneway, maxspeed, etc.
+Each way is then passed to the [[Profiles]] LUA way_function() as an ExtractionWay object. LUA inspects the OSM tags, and sets member variables on the ExtractionWay object, to indicate whether the way is oneway, maxspeed, etc.
 
 The Testbot profile returns the following ways in our example:
 
