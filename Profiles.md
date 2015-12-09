@@ -6,6 +6,10 @@ Out-of-the-box OSRM comes with several different profiles, including car, bicycl
 
 Profile configuration files have a 'lua' extension, and are found under the 'profiles' subdirectory.  profile.lua is a symlink to your chosen profile, so to activate a different profile, re-create the symlink  e.g. with the command `ln -f -s profiles/foot.lua profile.lua`
 
+Alternatively commands will take a lua profile specified with an explicit -p param, for example:
+
+`osrm-extract -p ../profiles/car.lua planet-latest.osm.pbf`
+
 And then **you will need to extract and prepare again** (A change to the profile will typically affect the extract step as well as the prepare step. See [[Processing Flow]])
 
 ## lua scripts?
@@ -29,4 +33,3 @@ Given an OpenStreetMap way, the way_function will either return nothing (meaning
 All other calculations stem from that, including the returned timings in driving directions, but also, less directly, it feeds into the actual routing decisions the engine will take (a way with a slow traversal speed, may be less favoured than a way with fast traversal speed, but it depends how long it is, and... what it connects to in the rest of the network graph)
 
 Using the power of the scripting language you wouldn't typically see something as simple as a `result.forward_speed = 20` line within the way_function. Instead a way_function will examine the tagging (e.g. `way:get_value_by_key("highway")` and many others), process this information in various ways, calling other local functions, referencing the global variables and look-up hashes, before arriving at the result.
-
