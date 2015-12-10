@@ -24,7 +24,7 @@ Towards the top of the file, a profile (such as [car.lua](https://github.com/Pro
 
 As you scroll down the file you'll see local variables, and then local functions, and finally...
 
-`way_function` and `node_function` are the important functions which are called by the routing engine.
+`way_function` and `node_function` are the important functions which are called when extracting OpenStreetMap data with `osrm-extract`.
 
 ## way_function
 
