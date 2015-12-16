@@ -10,7 +10,7 @@ http://{server address}/{service}?{parameter}={value}
 Example:
 
 ```
-http://127.0.0.1:5000/locate?loc=52.4224,13.333086
+http://127.0.0.1:5000/nearest?loc=52.4224,13.333086
 ```
 
 The response is returned as JSON object by default. If you call from within Javascript and want to specify a callback function that should be called use the `jsonp={callback name}` parameter.
@@ -36,44 +36,10 @@ Each service is implemented as a plugin for OSRM. Currently the following servic
 |-------------|-----------------------------------------------------------|
 | `viaroute`  | shortest path between given coordinates                   |
 | `nearest`   | returns the nearest street segment for a given coordinate |
-| `locate`    | returns coordinate snapped to nearest node                |
 | `table`     | computes distance tables for given coordinates            |
 | `match`     | matches given coordinates to the road network             |
 | `trip`      | Compute the shortest round trip between given coordinates |
 
-## Service: `locate`
-
-### Query
-
-```
-http://{server}/locate?loc={lat,lon}
-```
-
-|Parameter|Description|
-|---------|-----------|
-|loc|Location of the node as latitude longitude pair separated by a comma|
-
-### Response
-
-* `mapped_coordinate` Array that contains the `[lat, lon]` pair of the snapped coordinate
-
-### Example
-
-Query
-```
-http://router.project-osrm.org/locate?loc=52.4224,13.333086
-```
-
-Response:
-```JSON
-{
-    "status": 0,
-    "mapped_coordinate": [
-        52.41427,
-        13.32626
-    ]
-}
-```
 
 ## Service `nearest`
 
