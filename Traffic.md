@@ -2,7 +2,7 @@
 
 Biggest feature in OSRM `4.9.0` is experimental support of traffic data. This
 is achieved by providing `osrm-prepare` with an additional file that specifies
-edge weight updates. For convenience, updates can be specified in a csv file; each line has to follow the format `from_osm_id,to_osm_id,edge_speed_in_km_h`.  The from/to ids are OSM node IDs that are directly connected.
+edge weight updates. For convenience, updates can be specified in a csv file; each line has to follow the format `from_osm_id,to_osm_id,edge_speed_in_km_h`.  The from/to ids are OSM node IDs that are directly connected.  To update the speed for an entire way, you must list each node pair along the way in the CSV file.  Note that order is important, to update both directions for connected nodes A and B, you must list `A,B,new_speed_forward` and `B,A,new_speed_backward`.
 
 
 ```
