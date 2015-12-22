@@ -14,7 +14,7 @@ edge weight updates. For convenience, updates can be specified in a csv file; ea
 ```
 
 Since this is too slow for big datasets to get meaningful updates cycles, you
-can do a partial contraction using the `--core-factor` parameter.A core factor drastically increases query times. As a result, the alternative-route search is _slowed down_ immensely.
+can do a partial contraction using the `--core-factor` parameter.A core factor drastically increases query times. As a result, the alternative-route search is _slowed down_ immensely.  Note that the `viaroute` service calculates alternative routes *by default*, so you should take care to disable them in each request by appending `&alternative=false` to the query.  If you do not, response times will be very slow.
 .
 
 ```
