@@ -2,7 +2,7 @@
 
 Biggest feature in OSRM `4.9.0` is experimental support of traffic data. This
 is achieved by providing `osrm-prepare` with an additional file that specifies
-edge weight updates. For convinience it is a csv file with `from_osm_id;to_osm_id;edge_weight`
+edge weight updates. For convinience it is a csv file with `from_osm_id,to_osm_id,edge_speed_in_km_h`.  
 
 ```
 ./osrm-extract data.osm.pbf -p profile.lua --generate-edge-lookup
