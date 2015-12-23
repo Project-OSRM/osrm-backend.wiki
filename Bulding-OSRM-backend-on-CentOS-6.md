@@ -100,7 +100,7 @@ Second script install OSRM-binary, OSRM-backend, STXXL, BOOST, BOOST-JAM LUABIND
 
     #Installing OSRM package
     cd /opt
-    wget -O Project-OSRM-4.8.1.zip https://github.com/DennisOSRM/Project-OSRM/archive/v4.8.1.zip
+    wget -O Project-OSRM-4.8.1.zip https://github.com/Project-OSRM/osrm-backend/archive/v4.8.1.zip
     unzip Project-OSRM-4.8.1.zip
     cd osrm-backend-4.8.1
     sed -i 's| -pedantic||' CMakeLists.txt
