@@ -421,6 +421,7 @@ http://{server}/table?loc={lat,lon}&loc={lat,lon}<&loc={lat,lon} ...>
 
 ### Example
 
+With `loc`:
 ```
 http://router.project-osrm.org/table?loc=52.554070,13.160621&loc=52.431272,13.720654&loc=52.554070,13.720654&loc=52.554070,13.160621
 ```
@@ -492,6 +493,7 @@ http://router.project-osrm.org/table?loc=52.554070,13.160621&loc=52.431272,13.72
 }
 ```
 
+With `src`/`dst`:
 ```
 http://router.project-osrm.org/table?src=52.554070,13.160621&dst=52.431272,13.720654&dst=52.554070,13.720654&dst=52.554070,13.160621
 ```
