@@ -398,8 +398,9 @@ Response:
 
 ## Service `table`
 
-This computes distance tables for the given via points. Currently all pair-wise distances
-are computed. Please note that the distance in this case is the _travel time_ which is the default metric used by OSRM.
+This computes distance tables for the given via points. Please note that the distance in this case is the _travel time_ which is the default metric used by OSRM.
+If only `loc` parameter is used, all pair-wise distances are computed.
+If `dst` and `src` parameters are used instead, only pairs between scr/dst are computed.
 
 ### Query
 
@@ -415,6 +416,8 @@ http://{server}/table?loc={lat,lon}&loc={lat,lon}<&loc={lat,lon} ...>
 
 * `distance_table` array of arrays that stores the matrix in row-major order. `distance_table[i][j]` gives the travel time from
   the i-th via to the j-th via point. Values are given in 10th of a second.
+* `destination_coordinates` array of arrays that contains the `[lat, lon]` pair of the snapped coordinate
+* `source_coordinates` array of arrays that contains the `[lat, lon]` pair of the snapped coordinate
 
 ### Example
 
@@ -448,6 +451,78 @@ http://router.project-osrm.org/table?loc=52.554070,13.160621&loc=52.431272,13.72
             31089,
             31224,
             0
+        ]
+    ],
+    "destination_coordinates": [
+        [
+            52.554070,
+            13.160621
+        ],
+        [
+            52.431272,
+            13.720654
+        ],
+        [
+            52.554070,
+            13.720654
+        ],
+        [
+            52.554070,
+            13.160621
+        ]
+    ],
+    "source_coordinates": [
+        [
+            52.554070,
+            13.160621
+        ],
+        [
+            52.431272,
+            13.720654
+        ],
+        [
+            52.554070,
+            13.720654
+        ],
+        [
+            52.554070,
+            13.160621
+        ]
+    ]
+}
+```
+
+```
+http://router.project-osrm.org/table?src=52.554070,13.160621&dst=52.431272,13.720654&dst=52.554070,13.720654&dst=52.554070,13.160621
+```
+
+```JSON
+{
+    "distance_table": [
+        [
+            31089,
+            31224,
+            0
+        ]
+    ],
+    "destination_coordinates": [
+        [
+            52.431272,
+            13.720654
+        ],
+        [
+            52.554070,
+            13.720654
+        ],
+        [
+            52.554070,
+            13.160621
+        ]
+    ],
+    "source_coordinates": [
+        [
+            52.554070,
+            13.160621
         ]
     ]
 }
