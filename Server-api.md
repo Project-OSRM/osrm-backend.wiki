@@ -105,16 +105,18 @@ http://{server}/viaroute?loc={lat,lon}&loc={lat,lon}<&loc={lat,lon} ...>
 
 * `route_geometry` Geometry of the route compressed as [polyline](http://code.google.com/apis/maps/documentation/utilities/polylinealgorithm.html), but with 6 decimals. You can use the `npm` module [polyline](https://www.npmjs.com/package/polyline) to decompress it.
 * `route_instructions` Array containing the instructions for each route segment. Each entry is an array of the following form:
-  `[{drive instruction code}, {street name}, {length}, {location index}, {time}, {formated length}, {direction}, {azimuth}]`
+  `[{drive instruction code}, {street name}, {length}, {location index}, {time}, {formated length}, {post-turn direction}, {post-turn azimuth}, {mode}, {pre-turn direction}, {pre-turn azimuth}]`
   * `driving directions code` integer numbers as defined in the source file [turn\_instructions.hpp](https://github.com/Project-OSRM/osrm-backend/blob/master/data_structures/turn_instructions.hpp).
   * `street name` name of the street as `string`
   * `length` length of the street in meters as `integer`
   * `position` index to the list of coordinates represented by the decoded `route_geometry` as `integer`
   * `time` travel time in seconds as `float`
   * `formated length` length with unit as `string`
-  * `direction` abbreviation N: north, S: south, E: east, W: west, NW: North West, ... as `string`
-  * `azimuth` as `float`
+  * `post-turn direction` abbreviation N: north, S: south, E: east, W: west, NW: North West, ... as `string`
+  * `post-turn azimuth` as `float`
   * `mode` of transportation as defined in the profile as integer (usually 1 means the default mode, e.g. 'car' for the car profile, 'bike' for the bicycle profile etc.)
+  * `pre-turn direction` abbreviation N: north, S: south, E: east, W: west, NW: North West, ... as `string`
+  * `pre-turn azimuth` as `float`
 * `route_summary`
   * `total_distance` total length in meters as `integer`
   * `total_time` total trip time in seconds as `integer`
