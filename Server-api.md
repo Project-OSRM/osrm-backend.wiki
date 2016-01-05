@@ -412,7 +412,9 @@ http://{server}/table?loc={lat,lon}&loc={lat,lon}<&loc={lat,lon} ...>
 
 |Parameter   |Values                    |Description                                                   |
 |------------|--------------------------|--------------------------------------------------------------|
-|loc         |lat,lon                   |Location of the via point                                     |
+|loc         |lat,lon                   |Location of the via point for square matrix                   |
+|src         |lat,lon                   |Location of the via point for rectangular matrix              |
+|dst         |lat,lon                   |Location of the via point for rectangular matrix              |
 
 ### Response
 
