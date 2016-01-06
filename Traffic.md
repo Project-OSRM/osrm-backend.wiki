@@ -7,9 +7,9 @@ edge weight updates. For convenience, updates can be specified in a csv file; ea
 
 ```
 ./osrm-extract data.osm.pbf -p profile.lua --generate-edge-lookup
-./osrm-prepare data.osrm -p profile.lua --speed-segment-file updates.csv
+./osrm-prepare data.osrm -p profile.lua --segment-speed-file updates.csv
 # modify updates.csv
-./osrm-prepare data.osrm -p profile.lua --speed-segment-file updates.csv
+./osrm-prepare data.osrm -p profile.lua --segment-speed-file updates.csv
 # Repeat in loop for desired update time
 ```
 
