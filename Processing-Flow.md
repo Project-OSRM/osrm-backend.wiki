@@ -294,9 +294,9 @@ data.edgeBasedNodeID simply follow the index. Edges are then sorted according to
  | 8     | 4           | 3           | 8                    | true    | false    | # ec |
 ```
 
-Note that dc is not in the table, since cd is oneway in our original input data. (It's unclear why the forward/backward fields ar needed in unidirectional edges..?)
+Note that dc is not in the table, since cd is oneway in our original input data. (It's unclear why the forward/backward fields are needed in unidirectional edges..?)
 
-An _NodeBasedDynamicGraph is then created, passing the edges to it's constructor. A map is build that allows easy listing of edges connected to a specific node. The map consists of a vector of DynamicGraph::Nodes, each storing the index of the first edge, plus the number of edges related to the node, i.e. a range of edges from the unidirectional edge table. An extra Node is added to the table with dummy values, and we get:
+An _NodeBasedDynamicGraph is then created, passing the edges to its constructor. A map is build that allows easy listing of edges connected to a specific node. The map consists of a vector of DynamicGraph::Nodes, each storing the index of the first edge, plus the number of edges related to the node, i.e. a range of edges from the unidirectional edge table. An extra Node is added to the table with dummy values, and we get:
 
 ```
  | index | firstEdge | edges |
@@ -405,7 +405,7 @@ A vector of NodeInfos are written to to an .nodes file.
 WritableGrid::ConstructGrid() creates a datastructure that enables fast lookup of nearest node from a location. (a type of Location Sensitive Hashing?) The result is written to a .ramIndex and a .fileIndex. The .ramIndex file has a fixed size of 8MB.
 
 ### Contract Edges
-First the Contractor constructor converts each edges to two _ContractorEdge objects, one forward, and one backward. It's then sorted according to srouce and target:
+First the Contractor constructor converts each edges to two _ContractorEdge objects, one forward, and one backward. It's then sorted according to source and target:
 
 ```
  | index | source | target | edge | forward | backward |
@@ -433,7 +433,7 @@ First the Contractor constructor converts each edges to two _ContractorEdge obje
  | 21    | 8      | 6      | 10   | true    | false    |
 ```
 
-Some processing is done including removing af parallel edges, merging into bidirectional edges, inserting separate edges. In our example, no change happens.
+Some processing is done including removing of parallel edges, merging into bidirectional edges, inserting separate edges. In our example, no change happens.
 
 
 Contractor::Run() now performs the core contraction hierarchy algorithm.
@@ -546,7 +546,7 @@ Phantom nodes are now copied to a list of phantom pairs, one for each leg of the
  | 0     | 0          | 3           |    |
 ```
 
-Each item contains two phantom nodes, but now all he data is shown in the table above. In the example, the first (and only) item simply contains the two phantom nodes found above.
+Each item contains two phantom nodes, but now all the data is shown in the table above. In the example, the first (and only) item simply contains the two phantom nodes found above.
 
 ### Compute Path
 If an alternative path was requested, SearchEngine::alternativePaths() is now called, otherwise, SearchEngine::shortestPath() is called. The actual routing is defined as an "()" operator. The routing algorithm uses a few inherited methods in BasicRoutingInterface, including RoutingStep().
@@ -636,4 +636,4 @@ JSONDescriptor manually formats the results as JSON by concatenating strings:
 }
 ```
 
-ViaRoutePlugin formats the HTTP reply, which includes the JSON as well as http headers
+ViaRoutePlugin formats the HTTP reply, which includes the JSON as well as HTTP headers
