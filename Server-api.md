@@ -19,13 +19,13 @@ Each response has the following general structure:
 
 ```JSON
 {
-  status: 0,
+  status: 200,
   status_message: "Message text",
   .....
 }
 ```
 
-* `status` the status code. 0 means successful, 207 means no route was found.
+* `status` the status code. 200 means successful, 207 means no route was found.
 * `status_message` (optional) can either be `Found route between points` or `Cannot find route between points`
 
 ## Available Services
@@ -68,7 +68,7 @@ http://router.project-osrm.org/nearest?loc=52.4224,13.333086
 Response:
 ```JSON
 {
-    "status": 0,
+    "status": 200,
     "mapped_coordinate": [
         52.42259,
         13.33383
@@ -379,7 +379,7 @@ Response:
         "total_distance": 2034,
         "total_time": 164
     },
-    "status": 0,
+    "status": 200,
     "status_message": "Found route between points",
     "via_indices": [
         0,
