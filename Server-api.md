@@ -19,8 +19,8 @@ Each response has the following general structure:
 
 ```JSON
 {
-  status: 200,
-  status_message: "Message text",
+  "status": 200,
+  "status_message": "Message text",
   .....
 }
 ```
