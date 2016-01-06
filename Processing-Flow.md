@@ -103,7 +103,7 @@ When node_function() returns, ExtractorCallbacks::nodeFunction() adds the node t
 Node that the node ids are copied from the input file, and doesn't have to be (and in real life are not) consecutive, or start from zero. The ordering of the nodes in the vector follows the ordering in the input file.
  
 ##### Parsing Ways
-PBFParser::parseWay() first stores stores all ways in a local vector, with each way containing a list of the nodes it passes:
+PBFParser::parseWay() first stores all ways in a local vector, with each way containing a list of the nodes it passes:
 
 ```
  | index | id | node ids |      
@@ -230,7 +230,7 @@ Separate vectors of bollard nodes and traffic signals nodes are also build.
 
 For each edge read, an ImportEdge object is created. The ExternalNodeMap is used to translate OSM ids to internal indexes. Source and target is swapped if needed, to ensure that the target index is always bigger than the source index. The direction is translated to two bools: forward and backward.
 
-Our exampl produces:
+Our example produces:
 
 ```
  | index | source        | target         | forward | backward | ... |     
@@ -296,7 +296,7 @@ data.edgeBasedNodeID simply follow the index. Edges are then sorted according to
 
 Note that dc is not in the table, since cd is oneway in our original input data. (It's unclear why the forward/backward fields ar needed in unidirectional edges..?)
 
-An _NodeBasedDynamicGraph is then created, passing the edges to it's constructor. A map is build that allows easy listing of edges connected to a specific node. The map consists of a vector of DynamicGraph::Nodes, each storing the index of the first edge, plus the number of edges related to the node, ie. a range of edges from the unidirectional edge table. An extra Node is added to the table with dummy values, and we get:
+An _NodeBasedDynamicGraph is then created, passing the edges to it's constructor. A map is build that allows easy listing of edges connected to a specific node. The map consists of a vector of DynamicGraph::Nodes, each storing the index of the first edge, plus the number of edges related to the node, i.e. a range of edges from the unidirectional edge table. An extra Node is added to the table with dummy values, and we get:
 
 ```
  | index | firstEdge | edges |
@@ -347,7 +347,7 @@ This list simply describing movements between two OSM nodes, following an OSM se
 
 Each possible movement/turn in the network is now processed, whether it's turning, going straight, doing an u-turn, etc. This is done by looping though nodes and for each:
 
-* look at it's outgoing edges
+* look at its outgoing edges
 * for each edge, go to the target node
 * look through the target nodes' outgoing edges
 
@@ -433,10 +433,10 @@ First the Contractor constructor converts each edges to two _ContractorEdge obje
  | 21    | 8      | 6      | 10   | true    | false    |
 ```
 
-Some procesing is done including removing af parallel edges, merging into bidirectional edges, inserting separete edges. In our example, no change happens.
+Some processing is done including removing af parallel edges, merging into bidirectional edges, inserting separate edges. In our example, no change happens.
 
 
-Contractor::Run() now performs the core contraction hierachy algorithm.
+Contractor::Run() now performs the core contraction hierarchy algorithm.
 
 GetEdges::GetEdges() is then called to get a list of the contracted edges, which is then saved to a .hsgr file.
 
@@ -449,7 +449,7 @@ osrm-routed is the routing server that handles HTTP request, and returns compute
 * Output: HTTP replies.
 
 ### Loading data
-A QueryObjectsStorage object is created. The QueryObjectsStorage constructor calls readHSGRFromStream() (defined in GraphLoader.h), whichs reads the .hgsr file containing contracted nodes and edges.
+A QueryObjectsStorage object is created. The QueryObjectsStorage constructor calls readHSGRFromStream() (defined in GraphLoader.h), which reads the .hgsr file containing contracted nodes and edges.
 
 The QueryObjectsStorage constructor then creates a NodeInformationHelpDesk object.
 
@@ -488,7 +488,7 @@ NNGrid::OpenIndexFiles() then reads the ram file into RAM.
 Finally the .names file is read.
 
 ### Starting the server
-Various "plugins" are now registered, however they're just internal code. Each plugin object listens to a sepcific http path. The ViaRoutePlugin constructor creates a SearchEngine, which in turns creates a AlternativeRouting and a ShortestPathRouting (both of which are subclasses of BasicRoutingInterface).
+Various "plugins" are now registered, however they're just internal code. Each plugin object listens to a specific http path. The ViaRoutePlugin constructor creates a SearchEngine, which in turns creates a AlternativeRouting and a ShortestPathRouting (both of which are subclasses of BasicRoutingInterface).
 
 Server::Run() is then called, which will keep running and handle request until the process is stopped.
 
@@ -517,7 +517,7 @@ Incoming locations points are extracted from the request and stored in rawRoute.
 If via points are included in the request, the list contains more than 2 locations.
 
 ### Create Phantom Nodes
-Because a route might start or anywhere on the map, a a "phantom node" is now generated for each of the locations in rawRoute.rawViaNodeCoordinates. A phantom node is a point on the closest edge based node, where the route starts or ends. 
+Because a route might start or anywhere on the map, a "phantom node" is now generated for each of the locations in rawRoute.rawViaNodeCoordinates. A phantom node is a point on the closest edge based node, where the route starts or ends. 
 
 SearchEngine::FindPhantomNodeForCoordinate() is called, which passed on the call to NNGrid::FindPhantomNodeForCoordinate().
 
@@ -549,9 +549,9 @@ Phantom nodes are now copied to a list of phantom pairs, one for each leg of the
 Each item contains two phantom nodes, but now all he data is shown in the table above. In the example, the first (and only) item simply contains the two phantom nodes found above.
 
 ### Compute Path
-If an altarnative path was requested, SearchEngine::alternativePaths() is now called, otherwise, SearchEngine::shortestPath() is called. The actual routing is defined as an "()" operator. The routing algorithm uses a few inherited methods in BasicRoutingInterface, including RoutingStep().
+If an alternative path was requested, SearchEngine::alternativePaths() is now called, otherwise, SearchEngine::shortestPath() is called. The actual routing is defined as an "()" operator. The routing algorithm uses a few inherited methods in BasicRoutingInterface, including RoutingStep().
 
-After running the contraction hierachy search algorithm, the computed route is available in a packed format consisting of a vector of NodeID's.
+After running the contraction hierarchy search algorithm, the computed route is available in a packed format consisting of a vector of NodeID's.
 
 BasicRoutingInterface::UnpackPath() is called to convert this to to a vector of _PathData. This includes fetching data for each edge of the route, including the street name, turn instruction, etc:
 
@@ -564,7 +564,7 @@ BasicRoutingInterface::UnpackPath() is called to convert this to to a vector of 
 ```
 
 ### Post-process route
-The final step is to construct a http reply. Depending on the requested format, either a JSONDescriptor or GPXDescriptor is created.
+The final step is to construct an HTTP reply. Depending on the requested format, either a JSONDescriptor or GPXDescriptor is created.
 
 JSONDescriptor contains two DescriptionFactories: descriptionFactory and alternateDescriptionFactory.
 
@@ -580,7 +580,7 @@ JSONDescriptor::Run() adds segments to the DescriptionFactory, using SearchEngin
  | 4     | 99910  | 100000 | 1       | 0        | 0       | 0    | true      | # a on abc (from phantom node)
 ```
 
-JSONDescriptor::Run() then call DescriptionFactory::Run() which does some post-processing and filtering of the instructions list. First durations at calculated, then very short segments are filtered out, and then bearings are calculated, and we arrive at:
+JSONDescriptor::Run() then call DescriptionFactory::Run() which does some post-processing and filtering of the instructions list. First durations are calculated, then very short segments are filtered out, and then bearings are calculated, and we arrive at:
 
 ```
  | index | lat        | lon         | name id | duration | bearing | turn | necessary |
