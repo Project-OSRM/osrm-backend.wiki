@@ -96,6 +96,7 @@ http://{server}/viaroute?loc={lat,lon}&loc={lat,lon}<&loc={lat,lon} ...>
 |instructions|`true`, `false` (default) |Return route instructions for each route                               |
 |alt         |`true` (default), `false` |Return an alternative route                                            |
 |geometry    |`true` (default), `false` |Return route geometry                                                  |
+|compression |`true` (default), `false` |Compress route geometry as a polyline; geometry is a list of [lat, lng] pairs if `false` |
 |uturns      |`false` (default), `true` |Enable u-turns at all via points                                       |
 |u           |`false` (default), `true` |Specify after each `loc`. Enables/disables u-turn at the via.          |
 |hint        | Base64 `string`          |Derives the location of coordinate in the street network, one per `loc`|
