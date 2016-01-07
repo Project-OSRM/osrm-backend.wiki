@@ -65,3 +65,6 @@ Use its own map data source. OSRM as routing engine and Backend layout with addi
 
 ### Rydeful
 [Rydeful](http://rydeful.com) is a location based carpool planner for groups of people going to the same place at the same time.
+
+### Naviki
+[Naviki](https://www.naviki.org) Worldwide bicycle routing with different profiles.
