@@ -109,57 +109,10 @@ http://{server}/route/v1/{profile}.json?loc={lat,lon}[&hint={hint}&bearing={valu
 
 ### Response
 
--   `vias`: Contains all waypoints in order. Each element is a JSON object representing a via of the route. They have at least the followin properites:
-    - `point`: An array of `[lat, log]` describing the coordinate of the route
-    - `name`: Name of the street the via is placed on.
--   `routes`: An array of route alternatives, ordered by descending
-    recommendation rank. Each element is a JSON object with the
-    following properties:
-    -   `distance`: The distance traveled by the route, in integer meters.
-    -   `duration`: The estimated travel time, in integer number of seconds.
-    -   `summary`: A short, human-readable summary of of the route (e.g., major roads traversed).
-    -   `geometry`: The geometry of the route, depending on the `geometry` parameter.
-        
-        | geometry |                 |
-        |----------|-----------------|
-        | none     | undefined       |
-        | polyline | [polyline](https://www.npmjs.com/package/polyline) with precision 6 in [lat,lon] encoding |
-        | array    | `[[lat,lon], ...]`|
-        | geojson  | GeoJSON Feature with `LineString` geometry |
-        
-    -   `steps`: An array of route steps, the smallest unit of a route.
-        A step consists of a maneuver such as a turn or merge, followed
-        by a distance of travel along a single way to the subsequent
-        step. Each element is a JSON object with the following
-        properties:
-        -   `distance`: The distance of travel from the maneuver to the
-            subsequent step, in integer meters.
-        -   `duration`: The estimated travel time, in integer number of
-            seconds.
-        -   `way_name`: The name of the way along which travel proceeds.
-        -   `direction`: The approximate cardinal direction of travel
-            following the maneuver ('N', 'NE', 'E', 'SE', 'S', 'SW',
-            'W', or 'NW')
-        -   `heading`: The clockwise angle from true north to the
-            direction of travel immediately following the maneuver.
-        -   `maneuver`: A JSON object representing the maneuver. It has at least the following properties:
-            -   `type`: A string enumerating the type of maneuver. The
-                following types are currently used:
-                - `continue`
-                - `bear right`
-                - `turn right`
-                - `sharp right`
-                - `u-turn`
-                - `sharp left`
-                - `turn left`
-                - `bear left`
-                - `waypoint`
-                - `depart`
-                - `enter roundabout`
-                - `arrive`
-                New maneuver types may be introduced in the future without an API version change.
-            -   `location`: A `lat, lon` pair describing the location of the turn.
-            -   `mode`: A string signifying the mode of transportation.
+- `waypoints`: Contains all waypoints in order. Each element is a JSON object representing a via of the route. They have at least the followin properites:
+  - `point`: An array of `[lat, lon]` describing the coordinate of the route
+  - `name`: Name of the street the via is placed on.
+- `routes`: An array of `Route` objects, ordered by descending recommendation rank.
 
 In case of error the following `error_type`s are supported:
 
@@ -214,22 +167,108 @@ The algorithm might not be able to match all points. Outliers are removed if the
 http://{server}/table/v1/{profile}.json?loc={lat,lon}
 ```
 
-|Parameter    |Values                        |Description                                                                              |
-|-------------|------------------------------|-----------------------------------------------------------------------------------------|
-|t            |`integer` UNIX-like timestamp |Timestamp of the preceding point                                                         |
-|geometry     |`true` (default), `false`     |Return route geometry                                                                    |
-|instructions |`true`, `false` (default)     |Return the instructions of the matched route, which each matched point as via.           |
-|classify     |`true`, `false` (default)     |Return a confidence value for this matching                                              |
-|gps_precision|float value (default: 5)      |Specify gps precision as standart deviation in meters. See [1]                           |
-|matching_beta|float value (default: 10)     |Specify beta value for matching algorithm. See [1]                                       |
+|Parameter   |Values                                          |Description                                                                                                         |
+|------------|------------------------------------------------|--------------------------------------------------------------------------------------------------------------------|
+|loc         |lat,lon `float,float`                           |Location of the via point                                                                                           |
+|t           |`integer` UNIX-like timestamp                   |Specify after each `loc`. Timestamp of the preceding point.                                                         |
+|classify    |`true`, `false` (default)                       |Return a confidence value for this matching.                                                                        |
+|radius      |`integer >= 0` (default 5m)                     |Specify after each `loc`. Standart deviation of GPS precision used for map matching. If applicable use GPS accuracy.|
 
 ### Response
+- `tracepoints`: Contains all points of the trace in order. Each element is a JSON object representing a point of the trace. They have at least the followin properites:
+  - `point`: An array of `[lat, lon]` describing the coordinate of the matched point.
+  - `name`: Name of the street the via is placed on.
+  - `matchings_index`: Index to `matchings` of the sub-trace the point was matched to. `undefined` if the point was ommited.
+- `matchings`: An array of `Route` objects that assemble the trace. Each `Route` object has the following additional properties:
+  - `confidence`: Confidence of the matching. Depends on the `classify` parameter.
+    
+     | classify |                                                     |
+     |----------|-----------------------------------------------------|
+     | true     | `float` value between 0 and 1. 1 is very confident. |
+     | false    | undefined                                           |
 
-* `matchings` array containing an object for each partial sub-matching of the trace.
-  * `matched_points` coordinates of the points snapped to the road network in `[lat, lon]`
-  * `indices` array that gives the indices of the matched coordinates in the original trace
-  * `geometry` geometry of the matched trace in the road network. If `compression` is `true` (the default), the geometry is compressed as [polyline](http://code.google.com/apis/maps/documentation/utilities/polylinealgorithm.html), but with 6 decimals. You can use the `npm` module [polyline](https://www.npmjs.com/package/polyline) to decompress it
-  * `confidence` value between 0 and 1, where 1 is very confident. Please note that the correctness of this value depends highly on the assumptions about the sample rate mentioned above.
-  * `instructions` see `route_instructions` of the `viaroute` service.
-  * `hint_data` input for the `hint` and `checksum` parameter. This can be used to enable umambigious coordinate snapping when passed to services like `viaroute` and `trip`.
+In case of error the following `error_type`s are supported:
 
+| Type              | Description                                   |
+|-------------------|-----------------------------------------------|
+| `no-segment`      | No matching street segment found.             |
+| `no-matchings`    | No matchings found.                           |
+
+
+## Result objects
+
+### Route
+
+Represents a route through (potentially multiple) via points.
+
+#### Properties
+
+- `distance`: The distance traveled by the route, in integer meters.
+- `duration`: The estimated travel time, in integer number of seconds.
+- `summary`: A short, human-readable summary of of the route (e.g., major roads traversed).
+- `geometry`: The geometry of the route, depending on the `geometry` parameter.
+  
+  | geometry |                 |
+  |----------|-----------------|
+  | none     | undefined       |
+  | polyline | [polyline](https://www.npmjs.com/package/polyline) with precision 6 in [lat,lon] encoding |
+  | array    | `[[lat,lon], ...]`|
+  | geojson  | GeoJSON Feature with `LineString` geometry |
+  
+- `steps`: Depends on the `instructions` parameter.
+   
+   | instructions |                                                                       |
+   |--------------|-----------------------------------------------------------------------|
+   | true         | array of `RouteStep` objects describing the turn-by-turn instructions |
+   | false        | undefined                                                             |
+
+#### Example
+
+### RouteStep
+
+A step consists of a maneuver such as a turn or merge, followed
+by a distance of travel along a single way to the subsequent
+step.
+
+#### Properties
+
+- `distance`: The distance of travel from the maneuver to the
+  subsequent step, in integer meters.
+- `duration`: The estimated travel time, in integer number of
+  seconds.
+- `way_name`: The name of the way along which travel proceeds.
+- `direction`: The approximate cardinal direction of travel
+  following the maneuver ('N', 'NE', 'E', 'SE', 'S', 'SW',
+  'W', or 'NW')
+- `heading`: The clockwise angle from true north to the
+  direction of travel immediately following the maneuver.
+- `maneuver`: A `StepManeuver` object representing the maneuver.
+
+#### Example
+
+### StepManeuver
+
+#### Properties
+
+- `type`: A string enumerating the type of maneuver.
+  
+  | `type`            | Description                               |
+  |-------------------|-------------------------------------------|
+  | `continue`        | Continue straight on a new road.          |
+  | `bear right`      | Turn slightly right.                      |
+  | `turn right`      | Turn right.                               |
+  | `sharp right`     | Turn sharp right.                         |
+  | `u-turn`          | Do a U-Turn.                              |
+  | `sharp left`      | Turn slightly left.                       |
+  | `turn left`       | Turn left.                                |
+  | `bear left`       | Turn sharp left.                          |
+  | `waypoint`        | Reached a waypoint.                       |
+  | `depart`          | Depart at current location.               |
+  | `enter roundabout`| Enter a roundabout.                       |
+  | `arrive`          | Arrive at the target location.            |
+  
+  New maneuver types may be introduced in the future without an API version change.
+- `location`: A `lat, lon` pair describing the location of the turn.
+- `mode`: A string signifying the mode of transportation.
+
+New properties (potentially depending on `type`) may be introduced in the future without an API version change.
