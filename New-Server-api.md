@@ -8,6 +8,7 @@ http://{server}/{service}/{version}/{profile}.json?parameter=value&parameter=val
 
 - `server`: location of the server. Example: `127.0.0.1:5000` (default)
 - `service`: Name of the service to be used. Support are the following services:
+
     | Service     |           Description                                     |
     |-------------|-----------------------------------------------------------|
     | `route`     | shortest path between given coordinates                   |
@@ -15,6 +16,7 @@ http://{server}/{service}/{version}/{profile}.json?parameter=value&parameter=val
     | `table`     | computes distance tables for given coordinates            |
     | `match`     | matches given coordinates to the road network             |
     | `trip`      | Compute the shortest round trip between given coordinates |
+
 - `version`: Version of the protocoll implemented by the service.
 - `profile`: Mode of transportation, is determinded by the profile that is used to prepare the data
 
