@@ -7,9 +7,9 @@ git clone https://github.com/Project-OSRM/osrm-backend.git
 cd osrm-backend
 mkdir -p build
 cd build
-cmake ..
-make
-sudo make install
+cmake .. -DCMAKE_BUILD_TYPE=Release
+cmake --build .
+sudo cmake --build . --target install
 ```
 If you have multiple cores available to build you can also pass '-j x' to the make command where x is the number of cores to use.
 
