@@ -119,6 +119,14 @@ http://{server}/route/v1/{profile}.json?loc={lat,lon}[&hint={hint}&bearing={valu
     -   `duration`: The estimated travel time, in integer number of seconds.
     -   `summary`: A short, human-readable summary of of the route (e.g., major roads traversed).
     -   `geometry`: The geometry of the route, depending on the `geometry` parameter.
+        
+        | geometry |                 |
+        |----------|-----------------|
+        | none     | undefined       |
+        | polyline | [polyline](https://www.npmjs.com/package/polyline) with precision 6 in [lat,lon] encoding |
+        | array    | `[[lat,lon], ...]`|
+        | geojson  | GeoJSON Feature with `LineString` geometry |
+        
     -   `steps`: An array of route steps, the smallest unit of a route.
         A step consists of a maneuver such as a turn or merge, followed
         by a distance of travel along a single way to the subsequent
