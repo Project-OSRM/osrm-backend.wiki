@@ -31,6 +31,12 @@ options that need to be specified _after_ the corresponding `loc` paramater.
 |radius      |`integer >= 0` or `unlimited` (default)         |Specify after each `loc`. Limits the search to given radius in meters.     |
 |hint        |Base64 `string`                                 |Specify after each `loc`. Hint to derive position in street network.       |
 
+If the `hint` parameter is use the following needs to be passed as well:
+
+|Parameter   |Values                                          |Description                                                                |
+|------------|------------------------------------------------|---------------------------------------------------------------------------|
+|checksum    |`integer`                                       |Checksum of the `hint` parameters.                                         |
+
 For efficiency multiple locations can be passed using a polyline:
 
 |Parameter   |Values                                          |Description                                                                |
@@ -74,10 +80,7 @@ Snapps a coordinate to the street network.
 http://{server}/nearest/v1/{profile}.json?loc={lat,lon}
 ```
 
-|Parameter   |Values                                          |Description                                                                |
-|------------|------------------------------------------------|---------------------------------------------------------------------------|
-|loc         |lat,lon                                         |Location of the via point                                                  |
-|bearing     |value,range                                     |Specify after each `loc`. Limits the search to segments with given bearing.|
+See options for `loc` parameter.
 
 ### Response
 
@@ -95,16 +98,10 @@ http://{server}/route/v1/{profile}.json?loc={lat,lon}[&hint={hint}&bearing={valu
 
 |Parameter   |Values                                          |Description                                                                |
 |------------|------------------------------------------------|---------------------------------------------------------------------------|
-|loc         |lat,lon `float,float`                           |Location of the via point                                                  |
-|locs        |Encoded polyline                                |Location of the via point encoded as [polyline](https://www.npmjs.com/package/polyline) |
 |uturn       |`false` (default), `true`                       |Specify after each `loc`. Enables/disables u-turn at the via.              |
-|bearing     |value,range `integer 0 .. 360,interger 0 .. 360`|Specify after each `loc`. Limits the search to segments with given bearing.|
-|radius      |`integer >= 0` or `unlimited` (default)         |Specify after each `loc`. Limits the search to given radius in meters.     |
-|hint        |Base64 `string`                                 |Specify after each `loc`. Hint to derive position in street network.       |
-|instructions|`true`, `false` (default)                       |Return route instructions for each route                                   |
 |alternative |`true`, `false` (default)                       |Return an alternative route                                                |
+|instructions|`true`, `false` (default)                       |Return route instructions for each route                                   |
 |geometry    |`none` (default), `polyline`, `array`, `geojson`|Return route geometry                                                      |
-|checksum    |`integer`                                       |Checksum of the `hint` parameters.                                         |
 |z           |`0 ... 18` (default)                            |Zoom level used for compressing the route geometry accordingly             |
 
 ### Response
@@ -169,10 +166,12 @@ http://{server}/table/v1/{profile}.json?loc={lat,lon}
 
 |Parameter   |Values                                          |Description                                                                                                         |
 |------------|------------------------------------------------|--------------------------------------------------------------------------------------------------------------------|
-|loc         |lat,lon `float,float`                           |Location of the via point                                                                                           |
 |t           |`integer` UNIX-like timestamp                   |Specify after each `loc`. Timestamp of the preceding point.                                                         |
-|classify    |`true`, `false` (default)                       |Return a confidence value for this matching.                                                                        |
 |radius      |`integer >= 0` (default 5m)                     |Specify after each `loc`. Standart deviation of GPS precision used for map matching. If applicable use GPS accuracy.|
+|classify    |`true`, `false` (default)                       |Return a confidence value for this matching.                                                                        |
+|instructions|`true`, `false` (default)                       |Return route instructions for each route                                                                            |
+|geometry    |`none` (default), `polyline`, `array`, `geojson`|Return route geometry                                                                                               |
+|z           |`0 ... 18` (default)                            |Zoom level used for compressing the route geometry accordingly                                                      |
 
 ### Response
 - `tracepoints`: Contains all points of the trace in order. Each element is a JSON object representing a point of the trace. They have at least the followin properites:
@@ -194,6 +193,39 @@ In case of error the following `error_type`s are supported:
 | `no-segment`      | No matching street segment found.             |
 | `no-matchings`    | No matchings found.                           |
 
+## Service `trip`
+
+The trip plugin solves the Traveling Salesman Problem using a greedy heuristic (farest-insertion algorithm).
+The returned path does not have to be the shortest path, as TSP is NP-hard it is only an approximation.
+Note that if the input coordinates can not be joined by a single trip (e.g. the coordinates are on several disconnecte islands)
+multiple trips for each connected component are returned.
+
+### Request
+
+```
+http://{server}/trip/v1/{profile}.json?loc={lat,lon}
+```
+|Parameter   |Values                                          |Description                                                                                                         |
+|------------|------------------------------------------------|--------------------------------------------------------------------------------------------------------------------|
+|instructions|`true`, `false` (default)                       |Return route instructions for each route                                                                            |
+|geometry    |`none` (default), `polyline`, `array`, `geojson`|Return route geometry                                                                                               |
+|z           |`0 ... 18` (default)                            |Zoom level used for compressing the route geometry accordingly                                                      |
+
+### Response
+
+- `waypoints`: Contains all points of the trip in input order. Each element is a JSON object representing a point of the input trip. They have at least the followin properites:
+  - `point`: An array of `[lat, lon]` describing the coordinate of the snapped point.
+  - `name`: Name of the street the via is placed on.
+  - `trips_index`: Index to `trips` of the sub-trip the point was matched to.
+  - `position_index`: Index of the point in the trip.
+- `trips`: An array of `Route` objects that assemble the trace.
+
+In case of error the following `error_type`s are supported:
+
+| Type              | Description                                   |
+|-------------------|-----------------------------------------------|
+| `no-segment`      | No matching street segment found.             |
+| `no-trips`        | No trips found.                               |
 
 ## Result objects
 
