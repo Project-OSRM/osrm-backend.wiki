@@ -58,8 +58,6 @@ with `-G "Visual Studio 12 Win64"` (VS2013) or `-G "Visual Studio 11 Win64"` (VS
 - For testing you need to install Ruby:\\
 http://rubyinstaller.org/news/2013/11/24/rubyinstaller-1-9-3-p484-and-2-0-0-p353-released/
 (then `gem install bundle`, `bundle install`)
- - Most tests use xml import. To test protobuffer import, you need to install Java and place Osmosis somewhere in system path
-http://bretth.dev.openstreetmap.org/osmosis-build/osmosis-latest.zip.
 ---
 
 - Batch files and source code patches are [available here](https://gist.github.com/DennisOSRM/23c17c4cb0d890f00cb7).
