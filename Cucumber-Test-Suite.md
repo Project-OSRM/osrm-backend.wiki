@@ -26,9 +26,6 @@ Whenever you are doing a change to osrm-backend, you should run the test suite l
 ## Install dependencies
 
 - Have `osrm-backend` built locally as explained [here](https://github.com/Project-OSRM/osrm-backend/wiki/Building-OSRM)
-- Install [osmosis](http://wiki.openstreetmap.org/wiki/Osmosis)
-    - On ubuntu: `apt-get install osmosis`
-    - On mac via homebrew: `brew install osmosis`
 - Install [ruby](https://www.ruby-lang.org/en/documentation/installation/)
     - We need at least version 1.9. Some system come with 1.8, so you might need to update
 - Install ruby gems
@@ -96,7 +93,7 @@ Actual test runs are performed inside the folder `test/`. The folder contain a .
 
 ## Mechanics
 
-For each test scenario, an `.osm` data file is constructed based on the description in the test scenario. The `.osm` file is then converted to `.pbf` format using the `osmosis` command line tool.
+For each test scenario, an `.osm` data file is constructed based on the description in the test scenario.
 
 It's then preprocessed with `osrm-extract` and `osrm-prepare`. The relevant profile script is copied to `test/profile.ini` before each preprocessing, so the binaries pick it up.
 
