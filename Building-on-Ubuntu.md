@@ -23,7 +23,7 @@ _**On Ubuntu 12.04 you will be limited to OSRM tag v0.3.10 because later version
 
 To be able to run cucumber tests, run these as well:
 
-    sudo apt-get install rubygems osmosis
+    sudo apt-get install rubygems
     sudo gem install bundler
     bundle install  #must be run from the OSRM root folder
 
