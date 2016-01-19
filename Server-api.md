@@ -116,8 +116,8 @@ http://{server}/viaroute?loc={lat,lon}&loc={lat,lon}<&loc={lat,lon} ...>
   * `post-turn direction` abbreviation N: north, S: south, E: east, W: west, NW: North West, ... as `string`
   * `post-turn azimuth` as `float`
   * `mode` of transportation as defined in the profile as integer (usually 1 means the default mode, e.g. 'car' for the car profile, 'bike' for the bicycle profile etc.)
-  * `pre-turn direction` abbreviation N: north, S: south, E: east, W: west, NW: North West, ... as `string`
-  * `pre-turn azimuth` as `float`
+  * `pre-turn direction` abbreviation N: north, S: south, E: east, W: west, NW: North West, ... as `string`  (**new in 4.9.0**)
+  * `pre-turn azimuth` as `float` (**new in 4.9.0**)
 * `route_summary`
   * `total_distance` total length in meters as `integer`
   * `total_time` total trip time in seconds as `integer`
