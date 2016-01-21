@@ -275,6 +275,7 @@ step.
 - `heading`: The clockwise angle from true north to the
   direction of travel immediately following the maneuver.
 - `maneuver`: A `StepManeuver` object representing the maneuver.
+- `mode`: A string signifying the mode of transportation.
 
 #### Example
 
@@ -301,6 +302,5 @@ step.
   
   New maneuver types may be introduced in the future without an API version change.
 - `location`: A `lat, lon` pair describing the location of the turn.
-- `mode`: A string signifying the mode of transportation.
 
 New properties (potentially depending on `type`) may be introduced in the future without an API version change.
