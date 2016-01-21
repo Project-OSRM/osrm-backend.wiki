@@ -269,13 +269,8 @@ step.
 - `duration`: The estimated travel time, in integer number of
   seconds.
 - `way_name`: The name of the way along which travel proceeds.
-- `direction`: The approximate cardinal direction of travel
-  following the maneuver ('N', 'NE', 'E', 'SE', 'S', 'SW',
-  'W', or 'NW')
-- `heading`: The clockwise angle from true north to the
-  direction of travel immediately following the maneuver.
-- `maneuver`: A `StepManeuver` object representing the maneuver.
 - `mode`: A string signifying the mode of transportation.
+- `maneuver`: A `StepManeuver` object representing the maneuver.
 
 #### Example
 
@@ -302,5 +297,9 @@ step.
   
   New maneuver types may be introduced in the future without an API version change.
 - `location`: A `lat, lon` pair describing the location of the turn.
+- `heading_before`: The clockwise angle from true north to the
+  direction of travel immediately before the maneuver.
+- `heading_after`: The clockwise angle from true north to the
+  direction of travel immediately after the maneuver.
 
 New properties (potentially depending on `type`) may be introduced in the future without an API version change.
