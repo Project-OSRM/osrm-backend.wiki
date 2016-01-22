@@ -51,24 +51,26 @@ http://{server}/{service}/{version}/{profile}.json?loc=54.1,34.02&radius=1000&be
 
 ### Response
 
-On error the following object is returned.
+Every response object has a `status` field.
 
 ```
 {
-error: error_type
+code: status_type
 }
 ```
 
-Where `error_type` is on one of the strings below or service dependent:
+Where `status_type` is on one of the strings below or service dependent:
 
-| Type              | Description                                   |
-|-------------------|-----------------------------------------------|
-| `invalid-service` | Service name is invalid.                      |
-| `invalid-paramter`| Parameter name is invalid.                    |
-| `invalid-version` | Version is not found.                         |
-| `invalid-value`   | Value of parameter is invalid.                |
+| Type              | Description                                                             |
+|-------------------|-------------------------------------------------------------------------|
+| `ok`              | Request could be processed as expected.                                 |
+| `invalid-service` | Service name is invalid.                                                |
+| `invalid-paramter`| Parameter name is invalid.                                              |
+| `invalid-version` | Version is not found.                                                   |
+| `invalid-value`   | Value of parameter is invalid.                                          |
+| `no-segment`      | One of the supplied input coordinates could not snap to street segment. |
 
-All other error types are service dependent.
+All other status types are service dependent.
 
 ## Service `nearest`
 
@@ -84,9 +86,10 @@ See options for `loc` parameter.
 
 ### Response
 
-* `name` Name of the street the coordinate snapped to
-* `point` Array that contains the `[lat, lon]` pair of the snapped coordinate
-* `hint` Unique internal identifier of the segment.
+- `code` if the request was successfull `ok` otherwise see the service dependent and general status codes.
+- `name` Name of the street the coordinate snapped to
+- `point` Array that contains the `[lat, lon]` pair of the snapped coordinate
+- `hint` Unique internal identifier of the segment.
 
 ## Service `route`
 
@@ -106,17 +109,19 @@ http://{server}/route/v1/{profile}.json?loc={lat,lon}[&hint={hint}&bearing={valu
 
 ### Response
 
+- `code` if the request was successfull `ok` otherwise see the service dependent and general status codes.
 - `waypoints`: Contains all waypoints in order. Each element is a JSON object representing a via of the route. They have at least the followin properites:
   - `point`: An array of `[lat, lon]` describing the coordinate of the route
   - `name`: Name of the street the via is placed on.
 - `routes`: An array of `Route` objects, ordered by descending recommendation rank.
 
-In case of error the following `error_type`s are supported:
+In case of error the following `status_type`s are supported in addition to the general ones:
 
-| Type              | Description                                   |
-|-------------------|-----------------------------------------------|
-| `no-segment`      | No matching street segment found.             |
-| `no-route`        | No route found.                               |
+| Type              | Description     |
+|-------------------|-----------------|
+| `no-route`        | No route found. |
+
+All other fields might be undefined.
 
 ## Service `table`
 
@@ -128,29 +133,42 @@ This computes duration tables for the given via points. Allows for both symmetri
 http://{server}/table/v1/{profile}.json?loc={lat,lon}&src={lat,lon}&dst={lat,lon}
 ```
 
-In addition to the bi-directional `loc` parameter `table` supports `src` and `dst` parameters for asymmetrical tables.
+In addition to the general parameters outlined above the following are supported by this service.
+`table` supports `src` and `dst` parameters for asymmetrical tables in addition to the general bi-directional `loc` parameter .
 
 |Parameter   |Values                    |Description                                                   |
 |------------|--------------------------|--------------------------------------------------------------|
 |src         |lat,lon                   |Location of the via point for rectangular matrix              |
 |dst         |lat,lon                   |Location of the via point for rectangular matrix              |
 
-Options for `loc` work just as well for `src` and `dst`.
+Using the `src` and `dst` parameters excludes the usage of `loc`. If `src` is used at least one `dst` needs to be supplied and reciprocal.
+All options for `loc` work just as well for `src` and `dst`.
 
 For efficiency the following poyline-based parameters are supproted as well:
 
 |Parameter   |Values                                          |Description                                                                |
 |------------|------------------------------------------------|---------------------------------------------------------------------------|
 |srcs        |Encoded polyline                                |Location of the via point encoded as [polyline](https://www.npmjs.com/package/polyline) |
-|dests       |Encoded polyline                                |Location of the via point encoded as [polyline](https://www.npmjs.com/package/polyline) |
+|dsts        |Encoded polyline                                |Location of the via point encoded as [polyline](https://www.npmjs.com/package/polyline) |
 
+Usage of the polyline parameters excludes usage of of the single coordinate parameters like `dst`, `src` and `loc`.
+`srcs` and `dsts` exclude the usage of `locs`.
 
 ### Response
 
-* `durations` array of arrays that stores the matrix in row-major order. `durations[i][j]` gives the travel time from
+- `code` if the request was successfull `ok` otherwise see the service dependent and general status codes.
+- `durations` array of arrays that stores the matrix in row-major order. `durations[i][j]` gives the travel time from
   the i-th via to the j-th via point. Values are given in seconds.
-* `destinations` array of arrays that contains the `[lat, lon]` pair of the snapped coordinate
-* `sources` array of arrays that contains the `[lat, lon]` pair of the snapped coordinate
+- `destinations` array of arrays that contains the `[lat, lon]` pair of the snapped coordinate
+- `sources` array of arrays that contains the `[lat, lon]` pair of the snapped coordinate
+
+In case of error the following `status_type`s are supported in addition to the general ones:
+
+| Type              | Description     |
+|-------------------|-----------------|
+| `no-table`        | No route found. |
+
+All other fields might be undefined.
 
 ## Service `match`
 
@@ -164,6 +182,8 @@ The algorithm might not be able to match all points. Outliers are removed if the
 http://{server}/table/v1/{profile}.json?loc={lat,lon}
 ```
 
+In addition to the general parameters outlined above the following are supported by this service.
+
 |Parameter   |Values                                          |Description                                                                                                         |
 |------------|------------------------------------------------|--------------------------------------------------------------------------------------------------------------------|
 |t           |`integer` UNIX-like timestamp                   |Specify after each `loc`. Timestamp of the preceding point.                                                         |
@@ -174,6 +194,7 @@ http://{server}/table/v1/{profile}.json?loc={lat,lon}
 |z           |`0 ... 18` (default)                            |Zoom level used for compressing the route geometry accordingly                                                      |
 
 ### Response
+- `code` if the request was successfull `ok` otherwise see the service dependent and general status codes.
 - `tracepoints`: Contains all points of the trace in order. Each element is a JSON object representing a point of the trace. They have at least the followin properites:
   - `point`: An array of `[lat, lon]` describing the coordinate of the matched point.
   - `name`: Name of the street the via is placed on.
@@ -186,12 +207,13 @@ http://{server}/table/v1/{profile}.json?loc={lat,lon}
      | true     | `float` value between 0 and 1. 1 is very confident. |
      | false    | undefined                                           |
 
-In case of error the following `error_type`s are supported:
+In case of error the following `status_type`s are supported in addition to the general ones:
 
-| Type              | Description                                   |
-|-------------------|-----------------------------------------------|
-| `no-segment`      | No matching street segment found.             |
-| `no-matchings`    | No matchings found.                           |
+| Type              | Description         |
+|-------------------|---------------------|
+| `no-matchings`    | No matchings found. |
+
+All other fields might be undefined.
 
 ## Service `trip`
 
@@ -213,6 +235,7 @@ http://{server}/trip/v1/{profile}.json?loc={lat,lon}
 
 ### Response
 
+- `code` if the request was successfull `ok` otherwise see the service dependent and general status codes.
 - `waypoints`: Contains all points of the trip in input order. Each element is a JSON object representing a point of the input trip. They have at least the followin properites:
   - `point`: An array of `[lat, lon]` describing the coordinate of the snapped point.
   - `name`: Name of the street the via is placed on.
@@ -220,12 +243,13 @@ http://{server}/trip/v1/{profile}.json?loc={lat,lon}
   - `position_index`: Index of the point in the trip.
 - `trips`: An array of `Route` objects that assemble the trace.
 
-In case of error the following `error_type`s are supported:
+In case of error the following `status_type`s are supported in addition to the general ones:
 
-| Type              | Description                                   |
-|-------------------|-----------------------------------------------|
-| `no-segment`      | No matching street segment found.             |
-| `no-trips`        | No trips found.                               |
+| Type              | Description         |
+|-------------------|---------------------|
+| `no-trips`        | No trips found.     |
+
+All other fields might be undefined.
 
 ## Result objects
 
