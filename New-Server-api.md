@@ -237,8 +237,21 @@ Represents a route through (potentially multiple) via points.
 
 - `distance`: The distance traveled by the route, in integer meters.
 - `duration`: The estimated travel time, in integer number of seconds.
+- `geometry`: The geometry of the route, depending on the `geometry` parameter. See `RouteLeg`'s `geometry` field for a parameter documentation.
+- `legs`: The legs between the given waypoints, an arrray of `RouteLeg` objects.
+
+#### Example
+
+### RouteLeg
+
+Represents a route between two waypoints.
+
+#### Properties
+
+- `distance`: The distance traveled by this route leg, in integer meters.
+- `duration`: The estimated travel time, in integer number of seconds.
 - `summary`: A short, human-readable summary of of the route (e.g., major roads traversed).
-- `geometry`: The geometry of the route, depending on the `geometry` parameter.
+- `geometry`: The geometry of the route leg, depending on the `geometry` parameter.
   
   | geometry |                 |
   |----------|-----------------|
@@ -264,10 +277,8 @@ step.
 
 #### Properties
 
-- `distance`: The distance of travel from the maneuver to the
-  subsequent step, in integer meters.
-- `duration`: The estimated travel time, in integer number of
-  seconds.
+- `distance`: The distance of travel from the maneuver to the subsequent step, in integer meters.
+- `duration`: The estimated travel time, in integer number of seconds.
 - `way_name`: The name of the way along which travel proceeds.
 - `mode`: A string signifying the mode of transportation.
 - `maneuver`: A `StepManeuver` object representing the maneuver.
