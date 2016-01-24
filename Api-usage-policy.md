@@ -1,4 +1,4 @@
-We are in principle happy for our demo server to be queried from external users. We don't give any guarantees though and expect anyone to adhere to the following rules:
+We are in principle happy for our demo server to be queried from external users. We don't give any guarantees though and expect everyone to adhere to the following rules:
 
 * Excessive use (e.g. distance tables by requesting individual distances) is not allowed. See below for how to do this properly.
 * Clearly display appropriate data license attribution ([ODbL](http://opendatacommons.org/licenses/odbl/)) and the source of your routes ([OSRM](http://project-osrm.org)).
