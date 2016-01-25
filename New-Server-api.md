@@ -344,8 +344,8 @@ Object used to describe waypoint on a route.
 
 #### Properties
 
-- `name` Name of the street the coordinate snapped to
-- `point` Array that contains the `[lat, lon]` pair of the snapped coordinate
+- `way_name` Name of the street the coordinate snapped to
+- `location` Array that contains the `[lat, lon]` pair of the snapped coordinate
 - `hint` Unique internal identifier of the segment (ephemeral, not constant over data updates)
    This can be used on subsequent request to significantly speed up the query and to connect multiple services.
    E.g. you can use the `hint` value obtained by the `nearest` query as `hint` values for `route` inputs.
