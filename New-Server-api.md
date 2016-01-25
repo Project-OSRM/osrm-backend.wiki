@@ -74,22 +74,25 @@ All other status types are service dependent.
 
 ## Service `nearest`
 
-Snapps a coordinate to the street network.
+Snapps a coordinate to the street network and returns the nearest n matches.
 
-### Query
+### Request
 
 ```
-http://{server}/nearest/v1/{profile}.json?loc={lat,lon}
+http://{server}/nearest/v1/{profile}.json?loc={lat,lon}&number={number}
 ```
 
-See options for `loc` parameter.
+In addition to the general parameters outlined above the following are supported by this service.
+
+|Parameter   |Values                        |Description                                         |
+|------------|------------------------------|----------------------------------------------------|
+|number      |`integer >= 1` (default `1`)  |Number of nearest segments that should be returned. |
 
 ### Response
 
 - `code` if the request was successfull `ok` otherwise see the service dependent and general status codes.
-- `name` Name of the street the coordinate snapped to
-- `point` Array that contains the `[lat, lon]` pair of the snapped coordinate
-- `hint` Unique internal identifier of the segment.
+- `waypoints` array of `Waypoint` objects sorted by distance to the input coordinate. Each object has at least the following additional properties:
+  - `distance`: Distance in meters to the supplied input coordinate.
 
 ## Service `route`
 
@@ -98,6 +101,8 @@ See options for `loc` parameter.
 ```
 http://{server}/route/v1/{profile}.json?loc={lat,lon}[&hint={hint}&bearing={value,range}&radius={radius}&uturn={}]&loc={lat,lon}...
 ```
+
+In addition to the general parameters outlined above the following are supported by this service.
 
 |Parameter   |Values                                          |Description                                                                |
 |------------|------------------------------------------------|---------------------------------------------------------------------------|
@@ -110,9 +115,7 @@ http://{server}/route/v1/{profile}.json?loc={lat,lon}[&hint={hint}&bearing={valu
 ### Response
 
 - `code` if the request was successfull `ok` otherwise see the service dependent and general status codes.
-- `waypoints`: Contains all waypoints in order. Each element is a JSON object representing a via of the route. They have at least the followin properites:
-  - `point`: An array of `[lat, lon]` describing the coordinate of the route
-  - `name`: Name of the street the via is placed on.
+- `waypoints`: Array of `Waypoint` objects representing all waypoints in order:
 - `routes`: An array of `Route` objects, ordered by descending recommendation rank.
 
 In case of error the following `status_type`s are supported in addition to the general ones:
@@ -159,8 +162,8 @@ Usage of the polyline parameters excludes usage of of the single coordinate para
 - `code` if the request was successfull `ok` otherwise see the service dependent and general status codes.
 - `durations` array of arrays that stores the matrix in row-major order. `durations[i][j]` gives the travel time from
   the i-th via to the j-th via point. Values are given in seconds.
-- `destinations` array of arrays that contains the `[lat, lon]` pair of the snapped coordinate
-- `sources` array of arrays that contains the `[lat, lon]` pair of the snapped coordinate
+- `sources` array of `Waypoint` objects describing all sources in order
+- `destinations` array of `Waypoint` objects describing all destinations in order
 
 In case of error the following `status_type`s are supported in addition to the general ones:
 
@@ -195,9 +198,7 @@ In addition to the general parameters outlined above the following are supported
 
 ### Response
 - `code` if the request was successfull `ok` otherwise see the service dependent and general status codes.
-- `tracepoints`: Contains all points of the trace in order. Each element is a JSON object representing a point of the trace. They have at least the followin properites:
-  - `point`: An array of `[lat, lon]` describing the coordinate of the matched point.
-  - `name`: Name of the street the via is placed on.
+- `tracepoints`: Array of `Ẁaypoint` objects representing all points of the trace in order. Each `Waypoint` object has the following additional properites:
   - `matchings_index`: Index to `matchings` of the sub-trace the point was matched to. `undefined` if the point was ommited.
 - `matchings`: An array of `Route` objects that assemble the trace. Each `Route` object has the following additional properties:
   - `confidence`: Confidence of the matching. Depends on the `classify` parameter.
@@ -236,9 +237,7 @@ http://{server}/trip/v1/{profile}.json?loc={lat,lon}
 ### Response
 
 - `code` if the request was successfull `ok` otherwise see the service dependent and general status codes.
-- `waypoints`: Contains all points of the trip in input order. Each element is a JSON object representing a point of the input trip. They have at least the followin properites:
-  - `point`: An array of `[lat, lon]` describing the coordinate of the snapped point.
-  - `name`: Name of the street the via is placed on.
+- `waypoints`: Array of `Waypoint` objects representing all waypoints in input order. Each `Waypoint` object has the following additional properties:
   - `trips_index`: Index to `trips` of the sub-trip the point was matched to.
   - `position_index`: Index of the point in the trip.
 - `trips`: An array of `Route` objects that assemble the trace.
@@ -338,3 +337,15 @@ step.
   direction of travel immediately after the maneuver.
 
 New properties (potentially depending on `type`) may be introduced in the future without an API version change.
+
+### Waypoint
+
+Object used to describe waypoint on a route.
+
+#### Properties
+
+- `name` Name of the street the coordinate snapped to
+- `point` Array that contains the `[lat, lon]` pair of the snapped coordinate
+- `hint` Unique internal identifier of the segment (ephemeral, not constant over data updates)
+   This can be used on subsequent request to significantly speed up the query and to connect multiple services.
+   E.g. you can use the `hint` value obtained by the `nearest` query as `hint` values for `route` inputs.
