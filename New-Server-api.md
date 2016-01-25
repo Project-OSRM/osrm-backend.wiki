@@ -281,7 +281,7 @@ Represents a route between two waypoints.
   | none     | undefined       |
   | polyline | [polyline](https://www.npmjs.com/package/polyline) with precision 6 in [lat,lon] encoding |
   | array    | `[[lat,lon], ...]`|
-  | geojson  | GeoJSON Feature with `LineString` geometry |
+  | geojson  | GeoJSON `LineString` geometry (not wrapped by a GeoJSON feature!)|
   
 - `steps`: Depends on the `instructions` parameter.
    
