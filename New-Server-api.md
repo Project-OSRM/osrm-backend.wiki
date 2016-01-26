@@ -259,9 +259,10 @@ Represents a route through (potentially multiple) via points.
 
 #### Properties
 
-- `distance`: The distance traveled by the route, in integer meters.
-- `duration`: The estimated travel time, in integer number of seconds.
-- `geometry`: The geometry of the route, depending on the `geometry` parameter. See `RouteLeg`'s `geometry` field for a parameter documentation.
+- `distance`: The distance traveled by the route, in double meters.
+- `duration`: The estimated travel time, in double number of seconds.
+- `overview_geometry`: The simplified geometry of the route, depending on the `geometry` parameter. See `RouteStep`'s `geometry` field for a parameter documentation.
+  Simplification level is governed by the `z` parameter.
 - `legs`: The legs between the given waypoints, an array of `RouteLeg` objects.
 
 #### Example
@@ -272,18 +273,9 @@ Represents a route between two waypoints.
 
 #### Properties
 
-- `distance`: The distance traveled by this route leg, in integer meters.
-- `duration`: The estimated travel time, in integer number of seconds.
+- `distance`: The distance traveled by this route leg, in double meters.
+- `duration`: The estimated travel time, in double number of seconds.
 - `summary`: A short, human-readable summary of of the route (e.g., major roads traversed).
-- `geometry`: The geometry of the route leg, depending on the `geometry` parameter.
-  
-  | geometry |                 |
-  |----------|-----------------|
-  | none     | undefined       |
-  | polyline | [polyline](https://www.npmjs.com/package/polyline) with precision 6 in [lat,lon] encoding |
-  | array    | `[[lat,lon], ...]`|
-  | geojson  | GeoJSON `LineString` geometry (not wrapped by a GeoJSON feature!)|
-  
 - `steps`: Depends on the `instructions` parameter.
    
    | instructions |                                                                       |
@@ -301,8 +293,17 @@ step.
 
 #### Properties
 
-- `distance`: The distance of travel from the maneuver to the subsequent step, in integer meters.
-- `duration`: The estimated travel time, in integer number of seconds.
+- `distance`: The distance of travel from the maneuver to the subsequent step, in double meters.
+- `duration`: The estimated travel time, in double number of seconds.
+- `geometry`: The geometry of the route segment, depending on the `geometry` parameter.
+  
+  | geometry |                 |
+  |----------|-----------------|
+  | none     | undefined       |
+  | polyline | [polyline](https://www.npmjs.com/package/polyline) with precision 6 in [lat,lon] encoding |
+  | array    | `[[lat,lon], ...]`|
+  | geojson  | GeoJSON `LineString` geometry (not wrapped by a GeoJSON feature!)|
+  
 - `way_name`: The name of the way along which travel proceeds.
 - `mode`: A string signifying the mode of transportation.
 - `maneuver`: A `StepManeuver` object representing the maneuver.
