@@ -17,10 +17,10 @@ http://{server}/{service}/{version}/{profile}.json?parameter=value&parameter=val
     | `match`     | matches given coordinates to the road network             |
     | `trip`      | Compute the shortest round trip between given coordinates |
   
-- `version`: Version of the protocoll implemented by the service.
-- `profile`: Mode of transportation, is determinded by the profile that is used to prepare the data
+- `version`: Version of the protocol implemented by the service.
+- `profile`: Mode of transportation, is determined by the profile that is used to prepare the data
 
-A paramter that is supported by all plugins is the `loc` parameter that specifies a coordinate on a street segment.
+A parameter that is supported by all plugins is the `loc` parameter that specifies a coordinate on a street segment.
 To have more control over which street segment the nearest neighbour search will snap to, there exist a few common
 options that need to be specified _after_ the corresponding `loc` paramater.
 
@@ -31,7 +31,7 @@ options that need to be specified _after_ the corresponding `loc` paramater.
 |radius      |`integer >= 0` or `unlimited` (default)         |Specify after each `loc`. Limits the search to given radius in meters.     |
 |hint        |Base64 `string`                                 |Specify after each `loc`. Hint to derive position in street network.       |
 
-If the `hint` parameter is use the following needs to be passed as well:
+If the `hint` parameter is used the following needs to be passed as well:
 
 |Parameter   |Values                                          |Description                                                                |
 |------------|------------------------------------------------|---------------------------------------------------------------------------|
@@ -61,21 +61,21 @@ code: status_type
 
 Where `status_type` is on one of the strings below or service dependent:
 
-| Type              | Description                                                                      |
-|-------------------|----------------------------------------------------------------------------------|
-| `ok`              | Request could be processed as expected.                                          |
-| `invalid-service` | Service name is invalid.                                                         |
-| `invalid-paramter`| Parameter name is invalid.                                                       |
-| `invalid-version` | Version is not found.                                                            |
-| `invalid-value`   | Value of parameter is invalid.                                                   |
-| `no-segment`      | One of the supplied input coordinates could not snap to street segment.          |
-| `too-big`         | The request size violates one of the service specific request size restrictions. |
+| Type               | Description                                                                      |
+|--------------------|----------------------------------------------------------------------------------|
+| `ok`               | Request could be processed as expected.                                          |
+| `invalid-service`  | Service name is invalid.                                                         |
+| `invalid-parameter`| Parameter name is invalid.                                                       |
+| `invalid-version`  | Version is not found.                                                            |
+| `invalid-value`    | Value of parameter is invalid.                                                   |
+| `no-segment`       | One of the supplied input coordinates could not snap to street segment.          |
+| `too-big`          | The request size violates one of the service specific request size restrictions. |
 
 All other status types are service dependent.
 
 ## Service `nearest`
 
-Snapps a coordinate to the street network and returns the nearest n matches.
+Snaps a coordinate to the street network and returns the nearest n matches.
 
 ### Request
 
@@ -91,7 +91,7 @@ In addition to the general parameters outlined above the following are supported
 
 ### Response
 
-- `code` if the request was successfull `ok` otherwise see the service dependent and general status codes.
+- `code` if the request was successful `ok` otherwise see the service dependent and general status codes.
 - `waypoints` array of `Waypoint` objects sorted by distance to the input coordinate. Each object has at least the following additional properties:
   - `distance`: Distance in meters to the supplied input coordinate.
 
@@ -115,7 +115,7 @@ In addition to the general parameters outlined above the following are supported
 
 ### Response
 
-- `code` if the request was successfull `ok` otherwise see the service dependent and general status codes.
+- `code` if the request was successful `ok` otherwise see the service dependent and general status codes.
 - `waypoints`: Array of `Waypoint` objects representing all waypoints in order:
 - `routes`: An array of `Route` objects, ordered by descending recommendation rank.
 
@@ -148,7 +148,7 @@ In addition to the general parameters outlined above the following are supported
 Using the `src` and `dst` parameters excludes the usage of `loc`. If `src` is used at least one `dst` needs to be supplied and reciprocal.
 All options for `loc` work just as well for `src` and `dst`.
 
-For efficiency the following poyline-based parameters are supproted as well:
+For efficiency the following poyline-based parameters are supported as well:
 
 |Parameter   |Values                                          |Description                                                                |
 |------------|------------------------------------------------|---------------------------------------------------------------------------|
@@ -160,7 +160,7 @@ Usage of the polyline parameters excludes usage of of the single coordinate para
 
 ### Response
 
-- `code` if the request was successfull `ok` otherwise see the service dependent and general status codes.
+- `code` if the request was successful `ok` otherwise see the service dependent and general status codes.
 - `durations` array of arrays that stores the matrix in row-major order. `durations[i][j]` gives the travel time from
   the i-th via to the j-th via point. Values are given in seconds.
 - `sources` array of `Waypoint` objects describing all sources in order
@@ -198,9 +198,9 @@ In addition to the general parameters outlined above the following are supported
 |z           |`0 ... 18` (default)                            |Zoom level used for compressing the route geometry accordingly                                                      |
 
 ### Response
-- `code` if the request was successfull `ok` otherwise see the service dependent and general status codes.
-- `tracepoints`: Array of `Ẁaypoint` objects representing all points of the trace in order. Each `Waypoint` object has the following additional properites:
-  - `matchings_index`: Index to `matchings` of the sub-trace the point was matched to. `undefined` if the point was ommited.
+- `code` if the request was successful `ok` otherwise see the service dependent and general status codes.
+- `tracepoints`: Array of `Ẁaypoint` objects representing all points of the trace in order. Each `Waypoint` object has the following additional properties:
+  - `matchings_index`: Index to `matchings` of the sub-trace the point was matched to. `undefined` if the point was omited.
 - `matchings`: An array of `Route` objects that assemble the trace. Each `Route` object has the following additional properties:
   - `confidence`: Confidence of the matching. Depends on the `classify` parameter.
     
@@ -219,9 +219,9 @@ All other fields might be undefined.
 
 ## Service `trip`
 
-The trip plugin solves the Traveling Salesman Problem using a greedy heuristic (farest-insertion algorithm).
+The trip plugin solves the Traveling Salesman Problem using a greedy heuristic (farthest-insertion algorithm).
 The returned path does not have to be the shortest path, as TSP is NP-hard it is only an approximation.
-Note that if the input coordinates can not be joined by a single trip (e.g. the coordinates are on several disconnecte islands)
+Note that if the input coordinates can not be joined by a single trip (e.g. the coordinates are on several disconnected islands)
 multiple trips for each connected component are returned.
 
 ### Request
@@ -237,7 +237,7 @@ http://{server}/trip/v1/{profile}.json?loc={lat,lon}
 
 ### Response
 
-- `code` if the request was successfull `ok` otherwise see the service dependent and general status codes.
+- `code` if the request was successful `ok` otherwise see the service dependent and general status codes.
 - `waypoints`: Array of `Waypoint` objects representing all waypoints in input order. Each `Waypoint` object has the following additional properties:
   - `trips_index`: Index to `trips` of the sub-trip the point was matched to.
   - `position_index`: Index of the point in the trip.
@@ -262,7 +262,7 @@ Represents a route through (potentially multiple) via points.
 - `distance`: The distance traveled by the route, in integer meters.
 - `duration`: The estimated travel time, in integer number of seconds.
 - `geometry`: The geometry of the route, depending on the `geometry` parameter. See `RouteLeg`'s `geometry` field for a parameter documentation.
-- `legs`: The legs between the given waypoints, an arrray of `RouteLeg` objects.
+- `legs`: The legs between the given waypoints, an array of `RouteLeg` objects.
 
 #### Example
 
