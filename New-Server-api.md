@@ -61,14 +61,15 @@ code: status_type
 
 Where `status_type` is on one of the strings below or service dependent:
 
-| Type              | Description                                                             |
-|-------------------|-------------------------------------------------------------------------|
-| `ok`              | Request could be processed as expected.                                 |
-| `invalid-service` | Service name is invalid.                                                |
-| `invalid-paramter`| Parameter name is invalid.                                              |
-| `invalid-version` | Version is not found.                                                   |
-| `invalid-value`   | Value of parameter is invalid.                                          |
-| `no-segment`      | One of the supplied input coordinates could not snap to street segment. |
+| Type              | Description                                                                      |
+|-------------------|----------------------------------------------------------------------------------|
+| `ok`              | Request could be processed as expected.                                          |
+| `invalid-service` | Service name is invalid.                                                         |
+| `invalid-paramter`| Parameter name is invalid.                                                       |
+| `invalid-version` | Version is not found.                                                            |
+| `invalid-value`   | Value of parameter is invalid.                                                   |
+| `no-segment`      | One of the supplied input coordinates could not snap to street segment.          |
+| `too-big`         | The request size violates one of the service specific request size restrictions. |
 
 All other status types are service dependent.
 
