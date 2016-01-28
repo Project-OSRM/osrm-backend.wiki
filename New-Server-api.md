@@ -3,7 +3,7 @@
 ### Request
 
 ```
-http://{server}/{service}/{version}/{profile}.json?parameter=value&parameter=value
+http://{server}/{service}/{version}/{profile}/{query}.json?option=value&option=value
 ```
 
 - `server`: location of the server. Example: `127.0.0.1:5000` (default)
@@ -19,34 +19,42 @@ http://{server}/{service}/{version}/{profile}.json?parameter=value&parameter=val
   
 - `version`: Version of the protocol implemented by the service.
 - `profile`: Mode of transportation, is determined by the profile that is used to prepare the data
+- `query`: String of format `{location};{location}[;{location} ...]` or `locs:{polyline}`. The format of `location` is discussed below.
 
-A parameter that is supported by all plugins is the `loc` parameter that specifies a coordinate on a street segment.
-To have more control over which street segment the nearest neighbour search will snap to, there exist a few common
-options that need to be specified _after_ the corresponding `loc` paramater.
+Passing any `option=value` is optional. The `location` field is has the following syntax:
 
-|Parameter   |Values                                          |Description                                                                |
-|------------|------------------------------------------------|---------------------------------------------------------------------------|
-|loc         |lat,lon `float,float`                           |Location of the via point                                                  |
-|bearing     |value,range `integer 0 .. 360,interger 0 .. 360`|Specify after each `loc`. Limits the search to segments with given bearing.|
-|radius      |`integer >= 0` or `unlimited` (default)         |Specify after each `loc`. Limits the search to given radius in meters.     |
-|hint        |Base64 `string`                                 |Specify after each `loc`. Hint to derive position in street network.       |
+```
+lat:{lat},lon:{lon},parameter:value,..
+```
 
-If the `hint` parameter is used the following needs to be passed as well:
+Ordering of `parmater:value` pairs does not matter.
 
-|Parameter   |Values                                          |Description                                                                |
-|------------|------------------------------------------------|---------------------------------------------------------------------------|
-|checksum    |`integer`                                       |Checksum of the `hint` parameters.                                         |
+|Parameter   |Short name|Values                                                  |Description                                                                |
+|------------|----------|--------------------------------------------------------|---------------------------------------------------------------------------|
+|lat         |la        |`float`                                                 |**Required** Latitude of the location point                                             |
+|lon         |lo        |`float`                                                 |**Required** Longitude of the location point                                            |
+|bearing     |b         |`{value}+-{range}` `integer 0 .. 360+-interger 0 .. 360`|Limits the search to segments with given bearing.                          |
+|radius      |r         |`integer >= 0` or `unlimited` (default)                 |Limits the search to given radius in meters.                               |
+|hint        |h         |Base64 `string`                                         |Hint to derive position in street network.                                 |
 
 For efficiency multiple locations can be passed using a polyline:
 
 |Parameter   |Values                                          |Description                                                                |
 |------------|------------------------------------------------|---------------------------------------------------------------------------|
-|locs        |Encoded polyline                                |Location of the via point encoded as [polyline](https://www.npmjs.com/package/polyline) |
+|locs        |Encoded polyline                                |Locations encoded as [polyline](https://www.npmjs.com/package/polyline)    |
 
 #### Examples
 
 ```
-http://{server}/{service}/{version}/{profile}.json?loc=54.1,34.02&radius=1000&bearing=270,10&loc=54.4,41.2&radius=100
+http://router.project-osrm.org/route/v1/driving/lat:52.517037,lon:13.388860;lat:52.529407,lon:13.397634,bearing:0;lat:52.523219,lon:13.428555.json?geometry=false
+```
+
+```
+http://router.project-osrm.org/route/v1/driving/la:52.517037,lo:13.388860;la:52.529407,lo:13.397634,b:0;la:52.523219,lo:13.428555.json?geometry=false
+```
+
+```
+http://router.project-osrm.org/route/v1/driving/locs:qikdcB}~dpXkkHzp@ac@hE{gHxi@qlC}iS{I}fFYoKrgD{aZfIqMcQwQawA_lArN}oKpGqvA~`EgqI|jBtrBjson?geometry=false
 ```
 
 ### Response
@@ -80,12 +88,14 @@ Snaps a coordinate to the street network and returns the nearest n matches.
 ### Request
 
 ```
-http://{server}/nearest/v1/{profile}.json?loc={lat,lon}&number={number}
+http://{server}/nearest/v1/{profile}/{query}.json?number={number}
 ```
 
-In addition to the general parameters outlined above the following are supported by this service.
+Where `query` only supports a single `location` entry.
 
-|Parameter   |Values                        |Description                                         |
+The following options are supported for this service:
+
+|Option      |Values                        |Description                                         |
 |------------|------------------------------|----------------------------------------------------|
 |number      |`integer >= 1` (default `1`)  |Number of nearest segments that should be returned. |
 
@@ -95,23 +105,36 @@ In addition to the general parameters outlined above the following are supported
 - `waypoints` array of `Waypoint` objects sorted by distance to the input coordinate. Each object has at least the following additional properties:
   - `distance`: Distance in meters to the supplied input coordinate.
 
+### Examples
+
+Querying nearest three snapped locations of `52.517037,13.388860` with a bearing between `20° - 340°`.
+
+```
+http://router.project-osrm.org/nearest/v1/driving/lat:52.517037,lon:13.388860,b:0+-20.json?number=3
+```
+
 ## Service `route`
 
 ### Request
 
 ```
-http://{server}/route/v1/{profile}.json?loc={lat,lon}[&hint={hint}&bearing={value,range}&radius={radius}&uturn={}]&loc={lat,lon}...
+http://{server}/route/v1/{profile}/{query}.json?alternative={true|false}&instructions={true|false}&geometry={none|polyline|array|geojson}&zoom={0..18}
 ```
 
-In addition to the general parameters outlined above the following are supported by this service.
+In addition to the general `query` parameters outlined above the following `location` paramters are supported by this service.
 
-|Parameter   |Values                                          |Description                                                                |
+|Parameter   |Short name|Values                                          |Description                                                                |
+|------------|----------|------------------------------------------------|---------------------------------------------------------------------------|
+|uturn       |u         |`false` (default), `true`                       |Enables/disables u-turn at the location.                                   |
+
+The following options are supported:
+
+|Option      |Values                                          |Description                                                                |
 |------------|------------------------------------------------|---------------------------------------------------------------------------|
-|uturn       |`false` (default), `true`                       |Specify after each `loc`. Enables/disables u-turn at the via.              |
 |alternative |`true`, `false` (default)                       |Return an alternative route                                                |
 |instructions|`true`, `false` (default)                       |Return route instructions for each route                                   |
 |geometry    |`none` (default), `polyline`, `array`, `geojson`|Return route geometry                                                      |
-|z           |`0 ... 18` (default)                            |Zoom level used for compressing the route geometry accordingly             |
+|zoom        |`0 ... 18` (default)                            |Zoom level used for compressing the route geometry accordingly             |
 
 ### Response
 
@@ -129,42 +152,22 @@ All other fields might be undefined.
 
 ## Service `table`
 
-This computes duration tables for the given via points. Allows for both symmetric and asymmetric tables.
+This computes duration tables for the given locations. Allows for both symmetric and asymmetric tables.
 
 ### Query
 
-Symmetrical:
+In addition to the general `location` parameters outlined above the following are supported by this service.
 
-```
-http://{server}/table/v1/{profile}.json?loc={lat,lon}&loc={lat,lon}
-```
+|Parameter   |Short name|Values                             |Description                                                                                                          |
+|------------|----------|-----------------------------------|---------------------------------------------------------------------------------------------------------------------|
+|dir         |d         |`orig`, `dest` and `both` (default)|Direction in which the location should be used. `orig`/`dest` only enable usage origin and destination respecitively |
 
-Asymmetrical:
+For efficiency the following poyline-based parameters are supported as well instead of the `location` encoding:
 
-```
-http://{server}/table/v1/{profile}.json?src={lat,lon}&src={lat,lon}&dst={lat,lon}
-```
-
-In addition to the general parameters outlined above the following are supported by this service.
-`table` supports `src` and `dst` parameters for asymmetrical tables in addition to the general bi-directional `loc` parameter .
-
-|Parameter   |Values                    |Description                                                   |
-|------------|--------------------------|--------------------------------------------------------------|
-|src         |lat,lon                   |Location of the via point for rectangular matrix              |
-|dst         |lat,lon                   |Location of the via point for rectangular matrix              |
-
-Using the `src` and `dst` parameters excludes the usage of `loc`. If `src` is used at least one `dst` needs to be supplied and reciprocal.
-All options for `loc` work just as well for `src` and `dst`.
-
-For efficiency the following poyline-based parameters are supported as well:
-
-|Parameter   |Values                                          |Description                                                                |
-|------------|------------------------------------------------|---------------------------------------------------------------------------|
-|srcs        |Encoded polyline                                |Location of the via point encoded as [polyline](https://www.npmjs.com/package/polyline) |
-|dsts        |Encoded polyline                                |Location of the via point encoded as [polyline](https://www.npmjs.com/package/polyline) |
-
-Usage of the polyline parameters excludes usage of of the single coordinate parameters like `dst`, `src` and `loc`.
-`srcs` and `dsts` exclude the usage of `locs`.
+|Parameter   |Values                                          |Description                                                                         |
+|------------|------------------------------------------------|------------------------------------------------------------------------------------|
+|origs       |Encoded polyline                                |Origin locations encoded as [polyline](https://www.npmjs.com/package/polyline)      |
+|dests       |Encoded polyline                                |Destination locations encoded as [polyline](https://www.npmjs.com/package/polyline) |
 
 ### Response
 
@@ -182,6 +185,23 @@ In case of error the following `status_type`s are supported in addition to the g
 
 All other fields might be undefined.
 
+#### Examples
+
+Returns a `3x3` matrix:
+```
+http://router.project-osrm.org/table/v1/driving/lat:52.517037,lon:13.388860;lat:52.529407,lon:13.397634,bearing:0;lat:52.523219,lon:13.428555.json
+```
+
+Returns a `1x3` matrix:
+```
+http://router.project-osrm.org/table/v1/driving/lat:52.517037,lon:13.388860;lat:52.529407,lon:13.397634,d:dest;lat:52.523219,lon:13.428555,d:dest.json
+```
+
+Returns a asymmetric matrix with `qikdcB}~dpXkkHzp@ac@hE{gHxi@qlC}iS{I}fFYoKrgD` origins and ```{aZfIqMcQwQawA_lArN}oKpGqvA~`EgqI|jBtrB``` destinations:
+```
+http://router.project-osrm.org/table/v1/driving/origs:qikdcB}~dpXkkHzp@ac@hE{gHxi@qlC}iS{I}fFYoKrgD;dests:{aZfIqMcQwQawA_lArN}oKpGqvA~`EgqI|jBtrB.json
+```
+
 ## Service `match`
 
 Map matching matches given GPS points to the road network in the most plausible way.
@@ -191,19 +211,24 @@ The algorithm might not be able to match all points. Outliers are removed if the
 ### Request
 
 ```
-http://{server}/table/v1/{profile}.json?loc={lat,lon}
+http://{server}/match/v1/{profile}/{query}.json?classify={true|false}&instructions={true|false}&geometry={none|polyline|array|geojson}&zoom={0..18}
 ```
 
-In addition to the general parameters outlined above the following are supported by this service.
+In addition to the general `location` parameters outlined above the following are supported by this service.
 
-|Parameter   |Values                                          |Description                                                                                                         |
-|------------|------------------------------------------------|--------------------------------------------------------------------------------------------------------------------|
-|t           |`integer` UNIX-like timestamp                   |Specify after each `loc`. Timestamp of the preceding point.                                                         |
-|radius      |`integer >= 0` (default 5m)                     |Specify after each `loc`. Standart deviation of GPS precision used for map matching. If applicable use GPS accuracy.|
-|classify    |`true`, `false` (default)                       |Return a confidence value for this matching.                                                                        |
-|instructions|`true`, `false` (default)                       |Return route instructions for each route                                                                            |
-|geometry    |`none` (default), `polyline`, `array`, `geojson`|Return route geometry                                                                                               |
-|z           |`0 ... 18` (default is `18`, no simplification) |Zoom level used for compressing the route geometry accordingly                                                      |
+|Parameter   |Short name|Values                        |Description                                                                               |
+|------------|----------|------------------------------|------------------------------------------------------------------------------------------|
+|timestamp   |t         |`integer` UNIX-like timestamp |Timestamp of the preceding point.                                                         |
+|radius      |r         |`integer >= 0` (default 5m)   |Standart deviation of GPS precision used for map matching. If applicable use GPS accuracy.|
+
+The following options are supported for this service:
+
+|Option      |Values                                          |Description                                                   |
+|------------|------------------------------------------------|--------------------------------------------------------------|
+|classify    |`true`, `false` (default)                       |Return a confidence value for this matching.                  |
+|instructions|`true`, `false` (default)                       |Return route instructions for each route                      |
+|geometry    |`none` (default), `polyline`, `array`, `geojson`|Return route geometry                                         |
+|zoom        |`0 ... 18` (default is `18`, no simplification) |Zoom level used for compressing the route geometry accordingly|
 
 ### Response
 - `code` if the request was successful `ok` otherwise see the service dependent and general status codes.
@@ -235,13 +260,14 @@ multiple trips for each connected component are returned.
 ### Request
 
 ```
-http://{server}/trip/v1/{profile}.json?loc={lat,lon}
+http://{server}/trip/v1/{profile}/{query}.json?instructions={true|false}&geometry={none|polyline|array|geojson}&zoom={0..18}
 ```
-|Parameter   |Values                                          |Description                                                                                                         |
-|------------|------------------------------------------------|--------------------------------------------------------------------------------------------------------------------|
-|instructions|`true`, `false` (default)                       |Return route instructions for each route                                                                            |
-|geometry    |`none` (default), `polyline`, `array`, `geojson`|Return route geometry                                                                                               |
-|z           |`0 ... 18` (default)                            |Zoom level used for compressing the route geometry accordingly                                                      |
+
+|Parameter   |Values                                          |Description                                                    |
+|------------|------------------------------------------------|---------------------------------------------------------------|
+|instructions|`true`, `false` (default)                       |Return route instructions for each route                       |
+|geometry    |`none` (default), `polyline`, `array`, `geojson`|Return route geometry                                          |
+|zoom        |`0 ... 18` (default)                            |Zoom level used for compressing the route geometry accordingly |
 
 ### Response
 
@@ -270,7 +296,7 @@ Represents a route through (potentially multiple) via points.
 - `distance`: The distance traveled by the route, in `float` meters.
 - `duration`: The estimated travel time, in `float` number of seconds.
 - `overview_geometry`: The simplified geometry of the route, depending on the `geometry` parameter. See `RouteStep`'s `geometry` field for a parameter documentation.
-  Simplification level is governed by the `z` parameter.
+  Simplification level is governed by the `zoom` parameter.
 - `legs`: The legs between the given waypoints, an array of `RouteLeg` objects.
 
 #### Example
