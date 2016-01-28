@@ -133,8 +133,16 @@ This computes duration tables for the given via points. Allows for both symmetri
 
 ### Query
 
+Symmetrical:
+
 ```
-http://{server}/table/v1/{profile}.json?loc={lat,lon}&src={lat,lon}&dst={lat,lon}
+http://{server}/table/v1/{profile}.json?loc={lat,lon}&loc={lat,lon}
+```
+
+Asymmetrical:
+
+```
+http://{server}/table/v1/{profile}.json?src={lat,lon}&src={lat,lon}&dst={lat,lon}
 ```
 
 In addition to the general parameters outlined above the following are supported by this service.
@@ -195,7 +203,7 @@ In addition to the general parameters outlined above the following are supported
 |classify    |`true`, `false` (default)                       |Return a confidence value for this matching.                                                                        |
 |instructions|`true`, `false` (default)                       |Return route instructions for each route                                                                            |
 |geometry    |`none` (default), `polyline`, `array`, `geojson`|Return route geometry                                                                                               |
-|z           |`0 ... 18` (default)                            |Zoom level used for compressing the route geometry accordingly                                                      |
+|z           |`0 ... 18` (default is `18`, no simplification) |Zoom level used for compressing the route geometry accordingly                                                      |
 
 ### Response
 - `code` if the request was successful `ok` otherwise see the service dependent and general status codes.
@@ -259,8 +267,8 @@ Represents a route through (potentially multiple) via points.
 
 #### Properties
 
-- `distance`: The distance traveled by the route, in double meters.
-- `duration`: The estimated travel time, in double number of seconds.
+- `distance`: The distance traveled by the route, in `float` meters.
+- `duration`: The estimated travel time, in `float` number of seconds.
 - `overview_geometry`: The simplified geometry of the route, depending on the `geometry` parameter. See `RouteStep`'s `geometry` field for a parameter documentation.
   Simplification level is governed by the `z` parameter.
 - `legs`: The legs between the given waypoints, an array of `RouteLeg` objects.
@@ -273,8 +281,8 @@ Represents a route between two waypoints.
 
 #### Properties
 
-- `distance`: The distance traveled by this route leg, in double meters.
-- `duration`: The estimated travel time, in double number of seconds.
+- `distance`: The distance traveled by this route leg, in `float` meters.
+- `duration`: The estimated travel time, in `float` number of seconds.
 - `summary`: A short, human-readable summary of of the route (e.g., major roads traversed).
 - `steps`: Depends on the `instructions` parameter.
    
@@ -293,9 +301,9 @@ step.
 
 #### Properties
 
-- `distance`: The distance of travel from the maneuver to the subsequent step, in double meters.
-- `duration`: The estimated travel time, in double number of seconds.
-- `geometry`: The geometry of the route segment, depending on the `geometry` parameter.
+- `distance`: The distance of travel from the maneuver to the subsequent step, in `float` meters.
+- `duration`: The estimated travel time, in `float` number of seconds.
+- `geometry`: The unsimplified geometry of the route segment, depending on the `geometry` parameter.
   
   | geometry |                 |
   |----------|-----------------|
