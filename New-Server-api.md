@@ -72,6 +72,7 @@ Where `status_type` is on one of the strings below or service dependent:
 | Type               | Description                                                                      |
 |--------------------|----------------------------------------------------------------------------------|
 | `ok`               | Request could be processed as expected.                                          |
+| `invalid-query`    | Query string is invalid.                                                         |
 | `invalid-service`  | Service name is invalid.                                                         |
 | `invalid-parameter`| Parameter name is invalid.                                                       |
 | `invalid-version`  | Version is not found.                                                            |
