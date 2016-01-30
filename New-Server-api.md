@@ -63,7 +63,8 @@ Every response object has a `status` field.
 
 ```
 {
-code: status_type
+code: {status_type},
+message: {message}
 }
 ```
 
@@ -80,7 +81,7 @@ Where `status_type` is on one of the strings below or service dependent:
 | `no-segment`       | One of the supplied input coordinates could not snap to street segment.          |
 | `too-big`          | The request size violates one of the service specific request size restrictions. |
 
-All other status types are service dependent.
+`message` is a **optional** human-readable error message. All other status types are service dependent.
 
 ## Service `nearest`
 
