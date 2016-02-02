@@ -31,8 +31,8 @@ Ordering of `parmater:value` pairs does not matter.
 
 |Parameter   |Short name|Values                                                  |Description                                                                |
 |------------|----------|--------------------------------------------------------|---------------------------------------------------------------------------|
-|lat         |la        |`float`                                                 |**Required** Latitude of the location point                                             |
-|lon         |lo        |`float`                                                 |**Required** Longitude of the location point                                            |
+|lat         |lt        |`float`                                                 |**Required** Latitude of the location point                                             |
+|lon         |ln        |`float`                                                 |**Required** Longitude of the location point                                            |
 |bearing     |b         |`{value}+-{range}` `integer 0 .. 360+-interger 0 .. 360`|Limits the search to segments with given bearing.                          |
 |radius      |r         |`double >= 0` or `unlimited` (default)                  |Limits the search to given radius in meters.                               |
 |hint        |h         |Base64 `string`                                         |Hint to derive position in street network.                                 |
@@ -50,7 +50,7 @@ http://router.project-osrm.org/route/v1/driving/lat:52.517037,lon:13.388860;lat:
 ```
 
 ```
-http://router.project-osrm.org/route/v1/driving/la:52.517037,lo:13.388860;la:52.529407,lo:13.397634,b:0;la:52.523219,lo:13.428555.json?geometry=false
+http://router.project-osrm.org/route/v1/driving/lt:52.517037,ln:13.388860;lt:52.529407,ln:13.397634,b:0;lt:52.523219,ln:13.428555.json?geometry=false
 ```
 
 ```
