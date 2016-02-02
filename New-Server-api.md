@@ -34,7 +34,7 @@ Ordering of `parmater:value` pairs does not matter.
 |lat         |la        |`float`                                                 |**Required** Latitude of the location point                                             |
 |lon         |lo        |`float`                                                 |**Required** Longitude of the location point                                            |
 |bearing     |b         |`{value}+-{range}` `integer 0 .. 360+-interger 0 .. 360`|Limits the search to segments with given bearing.                          |
-|radius      |r         |`integer >= 0` or `unlimited` (default)                 |Limits the search to given radius in meters.                               |
+|radius      |r         |`double >= 0` or `unlimited` (default)                  |Limits the search to given radius in meters.                               |
 |hint        |h         |Base64 `string`                                         |Hint to derive position in street network.                                 |
 
 For efficiency multiple locations can be passed using a polyline:
@@ -221,7 +221,7 @@ In addition to the general `location` parameters outlined above the following ar
 |Parameter   |Short name|Values                        |Description                                                                               |
 |------------|----------|------------------------------|------------------------------------------------------------------------------------------|
 |timestamp   |t         |`integer` UNIX-like timestamp |Timestamp of the preceding point.                                                         |
-|radius      |r         |`integer >= 0` (default 5m)   |Standart deviation of GPS precision used for map matching. If applicable use GPS accuracy.|
+|radius      |r         |`double >= 0` (default 5m)    |Standart deviation of GPS precision used for map matching. If applicable use GPS accuracy.|
 
 The following options are supported for this service:
 
