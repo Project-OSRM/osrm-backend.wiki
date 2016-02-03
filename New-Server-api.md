@@ -3,7 +3,7 @@
 ### Request
 
 ```
-http://{server}/{service}/{version}/{profile}/{query}.json?option=value&option=value
+http://{server}/{service}/{version}/{profile}/{query}?option=value&option=value
 ```
 
 - `server`: location of the server. Example: `127.0.0.1:5000` (default)
@@ -19,42 +19,49 @@ http://{server}/{service}/{version}/{profile}/{query}.json?option=value&option=v
   
 - `version`: Version of the protocol implemented by the service.
 - `profile`: Mode of transportation, is determined by the profile that is used to prepare the data
-- `query`: String of format `{location};{location}[;{location} ...]` or `locs:{polyline}`. The format of `location` is discussed below.
+- `query`: String of format `{lon},{lat};{lon},{lat}[;{lon},{lat} ...]` or `{polyline}`.
 
-Passing any `option=value` is optional. The `location` field is has the following syntax:
+Passing any `option=value` is optional. `polyline` follows Google's polyline format and can be generated using [this package](https://www.npmjs.com/package/polyline).
+To pass parameters to each location some options support an array like encoding:
 
 ```
-lat:{lat},lon:{lon},parameter:value,..
+{option}={element};{element}[;{element} ... ]
 ```
 
-Ordering of `parmater:value` pairs does not matter.
+The number of elements must match exactly the number of locations. If you don't want to pass a value but instead use the default you can pass an empty `element`.
 
-|Parameter   |Short name|Values                                                  |Description                                                                |
-|------------|----------|--------------------------------------------------------|---------------------------------------------------------------------------|
-|lat         |lt        |`float`                                                 |**Required** Latitude of the location point                                             |
-|lon         |ln        |`float`                                                 |**Required** Longitude of the location point                                            |
-|bearing     |b         |`{value}+-{range}` `integer 0 .. 360+-interger 0 .. 360`|Limits the search to segments with given bearing.                          |
-|radius      |r         |`double >= 0` or `unlimited` (default)                  |Limits the search to given radius in meters.                               |
-|hint        |h         |Base64 `string`                                         |Hint to derive position in street network.                                 |
+Example: 2nd location use the default value for `option`:
 
-For efficiency multiple locations can be passed using a polyline:
+```
+{option}={element};;{element}
+```
 
-|Parameter   |Values                                          |Description                                                                |
-|------------|------------------------------------------------|---------------------------------------------------------------------------|
-|locs        |Encoded polyline                                |Locations encoded as [polyline](https://www.npmjs.com/package/polyline)    |
+| Option     | Values                                                 | Descritpion                                      |
+|------------|--------------------------------------------------------|--------------------------------------------------|
+|bearings    |`{bearing};{bearing}[;{bearing} ...]`                   |Limits the search to segments with given bearing. |
+|radii       |`{radius};{radius}[;{radius} ...]`                      |Limits the search to given radius in meters.      |
+|hints       |`{hint};{hint}[;{hint} ...]`                            |Hint to derive position in street network.        |
+
+Where the elements follow the following format:
+
+| Element    | Values                                                 |
+|------------|--------------------------------------------------------|
+|bearing     |`{value},{range}` `integer 0 .. 360,interger 0 .. 360`  |
+|radius      |`double >= 0` or `unlimited` (default)                  |
+|hint        |Base64 `string`                                         |
 
 #### Examples
 
-```
-http://router.project-osrm.org/route/v1/driving/lat:52.517037,lon:13.388860;lat:52.529407,lon:13.397634,bearing:0;lat:52.523219,lon:13.428555.json?geometry=false
-```
+Query on Berlin with three coordinates:
 
 ```
-http://router.project-osrm.org/route/v1/driving/lt:52.517037,ln:13.388860;lt:52.529407,ln:13.397634,b:0;lt:52.523219,ln:13.428555.json?geometry=false
+http://router.project-osrm.org/route/v1/driving/13.388860,52.517037;13.397634,52.529407;13.428555,52.523219?geometry=false
 ```
 
+Using polyline:
+
 ```
-http://router.project-osrm.org/route/v1/driving/locs:qikdcB}~dpXkkHzp@ac@hE{gHxi@qlC}iS{I}fFYoKrgD{aZfIqMcQwQawA_lArN}oKpGqvA~`EgqI|jBtrBjson?geometry=false
+http://router.project-osrm.org/route/v1/driving/qikdcB}~dpXkkHzp@ac@hE?geometry=false
 ```
 
 ### Response
@@ -93,9 +100,9 @@ Snaps a coordinate to the street network and returns the nearest n matches.
 http://{server}/nearest/v1/{profile}/{query}.json?number={number}
 ```
 
-Where `query` only supports a single `location` entry.
+Where `query` only supports a single `{lon},{lat}` entry.
 
-The following options are supported for this service:
+In addition to the general options outline above the following options are supported for this service:
 
 |Option      |Values                        |Description                                         |
 |------------|------------------------------|----------------------------------------------------|
@@ -109,10 +116,10 @@ The following options are supported for this service:
 
 ### Examples
 
-Querying nearest three snapped locations of `52.517037,13.388860` with a bearing between `20° - 340°`.
+Querying nearest three snapped locations of `13.388860,52.517037` with a bearing between `20° - 340°`.
 
 ```
-http://router.project-osrm.org/nearest/v1/driving/lat:52.517037,lon:13.388860,b:0+-20.json?number=3
+http://router.project-osrm.org/nearest/v1/driving/13.388860,52.517037?number=3&bearings=0,20
 ```
 
 ## Service `route`
@@ -120,23 +127,22 @@ http://router.project-osrm.org/nearest/v1/driving/lat:52.517037,lon:13.388860,b:
 ### Request
 
 ```
-http://{server}/route/v1/{profile}/{query}.json?alternative={true|false}&instructions={true|false}&geometry={none|polyline|array|geojson}&zoom={0..18}
+http://{server}/route/v1/{profile}/{query}?alternative={true|false}&instructions={true|false}&geometry={none|polyline|geojson}&simplify={true|false}
 ```
 
-In addition to the general `query` parameters outlined above the following `location` paramters are supported by this service.
-
-|Parameter   |Short name|Values                                          |Description                                                                |
-|------------|----------|------------------------------------------------|---------------------------------------------------------------------------|
-|uturn       |u         |`false` (default), `true`                       |Enables/disables u-turn at the location.                                   |
-
-The following options are supported:
+In addition to the general options outline above the following options are supported for this service:
 
 |Option      |Values                                          |Description                                                                |
 |------------|------------------------------------------------|---------------------------------------------------------------------------|
+|uturns      |`{uturn};{uturn}[;{uturn} ...]`                 |Enables/disables u-turn at the location.                                   |
 |alternative |`true`, `false` (default)                       |Return an alternative route                                                |
 |instructions|`true`, `false` (default)                       |Return route instructions for each route                                   |
-|geometry    |`none` (default), `polyline`, `array`, `geojson`|Return route geometry                                                      |
-|zoom        |`0 ... 18` (default)                            |Zoom level used for compressing the route geometry accordingly             |
+|geometry    |`none` (default), `polyline`, `geojson`         |Return route geometry                                                      |
+|simplify    |`true` (default), `false`                       |Simplify geometry according to highest zoom level it could be display on.  |
+
+|Element     |Values                    |
+|------------|--------------------------|
+|uturn       |`false` (default), `true` |
 
 ### Response
 
@@ -158,18 +164,25 @@ This computes duration tables for the given locations. Allows for both symmetric
 
 ### Query
 
-In addition to the general `location` parameters outlined above the following are supported by this service.
+In addition to the general options outline above the following options are supported for this service:
 
-|Parameter   |Short name|Values                             |Description                                                                                                          |
-|------------|----------|-----------------------------------|---------------------------------------------------------------------------------------------------------------------|
-|dir         |d         |`orig`, `dest` and `both` (default)|Direction in which the location should be used. `orig`/`dest` only enable usage origin and destination respecitively |
+|Option      |Values                                            |Description                                  |
+|------------|--------------------------------------------------|---------------------------------------------|
+|sources     |`{index};{index}[;{index} ...]` or `all` (default)|Use location with given index as source.     |
+|destinations|`{index};{index}[;{index} ...]` or `all` (default)|Use location with given index as destination.|
 
-For efficiency the following poyline-based parameters are supported as well instead of the `location` encoding:
+Please not the unlike other array encoded option the length of `sources` and `destinations` can be **smaller or equal**
+to number of locations;
 
-|Parameter   |Values                                          |Description                                                                         |
-|------------|------------------------------------------------|------------------------------------------------------------------------------------|
-|origs       |Encoded polyline                                |Origin locations encoded as [polyline](https://www.npmjs.com/package/polyline)      |
-|dests       |Encoded polyline                                |Destination locations encoded as [polyline](https://www.npmjs.com/package/polyline) |
+Example:
+
+```
+sources=0;5;7&destinations=5;1;4;2;3;6
+```
+
+|Element     |Values                       |
+|------------|-----------------------------|
+|index       |`0 <= integer < #locations`  |
 
 ### Response
 
@@ -191,17 +204,17 @@ All other fields might be undefined.
 
 Returns a `3x3` matrix:
 ```
-http://router.project-osrm.org/table/v1/driving/lat:52.517037,lon:13.388860;lat:52.529407,lon:13.397634,bearing:0;lat:52.523219,lon:13.428555.json
+http://router.project-osrm.org/table/v1/driving/13.388860,52.517037;13.397634,52.529407;13.428555,52.523219
 ```
 
 Returns a `1x3` matrix:
 ```
-http://router.project-osrm.org/table/v1/driving/lat:52.517037,lon:13.388860;lat:52.529407,lon:13.397634,d:dest;lat:52.523219,lon:13.428555,d:dest.json
+http://router.project-osrm.org/table/v1/driving/13.388860,52.517037;13.397634,52.529407;13.428555,52.523219?sources=0
 ```
 
-Returns a asymmetric matrix with `qikdcB}~dpXkkHzp@ac@hE{gHxi@qlC}iS{I}fFYoKrgD` origins and ```{aZfIqMcQwQawA_lArN}oKpGqvA~`EgqI|jBtrB``` destinations:
+Returns a asymmetric 3x2 matrix with from the polyline encoded locations `qikdcB}~dpXkkHz`:
 ```
-http://router.project-osrm.org/table/v1/driving/origs:qikdcB}~dpXkkHzp@ac@hE{gHxi@qlC}iS{I}fFYoKrgD;dests:{aZfIqMcQwQawA_lArN}oKpGqvA~`EgqI|jBtrB.json
+http://router.project-osrm.org/table/v1/driving/qikdcB}~dpXkkHz?sources=0;1;3&destinations=2;4
 ```
 
 ## Service `match`
@@ -213,24 +226,25 @@ The algorithm might not be able to match all points. Outliers are removed if the
 ### Request
 
 ```
-http://{server}/match/v1/{profile}/{query}.json?classify={true|false}&instructions={true|false}&geometry={none|polyline|array|geojson}&zoom={0..18}
+http://{server}/match/v1/{profile}/{query}?classify={true|false}&instructions={true|false}&geometry={none|polyline|geojson}&simplify={true|false}
 ```
 
-In addition to the general `location` parameters outlined above the following are supported by this service.
+In addition to the general options outline above the following options are supported for this service:
 
-|Parameter   |Short name|Values                        |Description                                                                               |
-|------------|----------|------------------------------|------------------------------------------------------------------------------------------|
-|timestamp   |t         |`integer` UNIX-like timestamp |Timestamp of the preceding point.                                                         |
-|radius      |r         |`double >= 0` (default 5m)    |Standart deviation of GPS precision used for map matching. If applicable use GPS accuracy.|
 
-The following options are supported for this service:
+|Option      |Values                                          |Description                                                                               |
+|------------|------------------------------------------------|------------------------------------------------------------------------------------------|
+|classify    |`true`, `false` (default)                       |Return a confidence value for this matching.                                              |
+|instructions|`true`, `false` (default)                       |Return route instructions for each route                                                  |
+|geometry    |`none` (default), `polyline`, `array`, `geojson`|Return route geometry                                                                     |
+|simplify    |`true` (default), `false`                       |Simplify geometry according to highest zoom level it could be display on.                 |
+|timestamps  |`{timestamp};{timestamp}[;{timestamp} ...]`     |Timestamp of the input location.                                                          |
+|radii       |`{radius};{radius}[;{radius} ...]`              |Standart deviation of GPS precision used for map matching. If applicable use GPS accuracy.|
 
-|Option      |Values                                          |Description                                                   |
-|------------|------------------------------------------------|--------------------------------------------------------------|
-|classify    |`true`, `false` (default)                       |Return a confidence value for this matching.                  |
-|instructions|`true`, `false` (default)                       |Return route instructions for each route                      |
-|geometry    |`none` (default), `polyline`, `array`, `geojson`|Return route geometry                                         |
-|zoom        |`0 ... 18` (default is `18`, no simplification) |Zoom level used for compressing the route geometry accordingly|
+|Parameter   |Values                        |
+|------------|------------------------------|
+|timestamp   |`integer` UNIX-like timestamp |
+|radius      |`double >= 0` (default 5m)    |
 
 ### Response
 - `code` if the request was successful `ok` otherwise see the service dependent and general status codes.
@@ -262,14 +276,16 @@ multiple trips for each connected component are returned.
 ### Request
 
 ```
-http://{server}/trip/v1/{profile}/{query}.json?instructions={true|false}&geometry={none|polyline|array|geojson}&zoom={0..18}
+http://{server}/trip/v1/{profile}/{query}?alternative={true|false}&instructions={true|false}&geometry={none|polyline|geojson}&simplify={true|false}
 ```
 
-|Parameter   |Values                                          |Description                                                    |
-|------------|------------------------------------------------|---------------------------------------------------------------|
-|instructions|`true`, `false` (default)                       |Return route instructions for each route                       |
-|geometry    |`none` (default), `polyline`, `array`, `geojson`|Return route geometry                                          |
-|zoom        |`0 ... 18` (default)                            |Zoom level used for compressing the route geometry accordingly |
+In addition to the general options outline above the following options are supported for this service:
+
+|Option      |Values                                          |Description                                                                |
+|------------|------------------------------------------------|---------------------------------------------------------------------------|
+|instructions|`true` (default), `false`                       |Return route instructions for each route                                   |
+|geometry    |`none` (default), `polyline`, `geojson`         |Return route geometry                                                      |
+|simplify    |`true` (default), `false`                       |Simplify geometry according to highest zoom level it could be display on.  |
 
 ### Response
 
@@ -298,7 +314,7 @@ Represents a route through (potentially multiple) via points.
 - `distance`: The distance traveled by the route, in `float` meters.
 - `duration`: The estimated travel time, in `float` number of seconds.
 - `overview_geometry`: The simplified geometry of the route, depending on the `geometry` parameter. See `RouteStep`'s `geometry` field for a parameter documentation.
-  Simplification level is governed by the `zoom` parameter.
+  Simplification is governed by the `simplify` parameter.
 - `legs`: The legs between the given waypoints, an array of `RouteLeg` objects.
 
 #### Example
@@ -336,8 +352,7 @@ step.
   | geometry |                 |
   |----------|-----------------|
   | none     | undefined       |
-  | polyline | [polyline](https://www.npmjs.com/package/polyline) with precision 6 in [lat,lon] encoding |
-  | array    | `[[lat,lon], ...]`|
+  | polyline | [polyline](https://www.npmjs.com/package/polyline) with precision 5 in [lat,lon] encoding |
   | geojson  | GeoJSON `LineString` geometry (not wrapped by a GeoJSON feature!)|
   
 - `way_name`: The name of the way along which travel proceeds.
