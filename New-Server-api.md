@@ -55,13 +55,13 @@ Where the elements follow the following format:
 Query on Berlin with three coordinates:
 
 ```
-http://router.project-osrm.org/route/v1/driving/13.388860,52.517037;13.397634,52.529407;13.428555,52.523219?geometry=false
+http://router.project-osrm.org/route/v1/driving/13.388860,52.517037;13.397634,52.529407;13.428555,52.523219?overview=false
 ```
 
 Using polyline:
 
 ```
-http://router.project-osrm.org/route/v1/driving/qikdcB}~dpXkkHzp@ac@hE?geometry=false
+http://router.project-osrm.org/route/v1/driving/qikdcB}~dpXkkHzp@ac@hE?overview=false
 ```
 
 ### Response
@@ -127,7 +127,7 @@ http://router.project-osrm.org/nearest/v1/driving/13.388860,52.517037?number=3&b
 ### Request
 
 ```
-http://{server}/route/v1/{profile}/{query}?alternative={true|false}&instructions={true|false}&geometry={none|polyline|geojson}&simplify={true|false}
+http://{server}/route/v1/{profile}/{query}?alternative={true|false}&instructions={true|false}&geometries={polyline|geojson}&overview={full|simplified|false}
 ```
 
 In addition to the general options outline above the following options are supported for this service:
@@ -137,8 +137,8 @@ In addition to the general options outline above the following options are suppo
 |uturns      |`{uturn};{uturn}[;{uturn} ...]`                 |Enables/disables u-turn at the location.                                   |
 |alternative |`true`, `false` (default)                       |Return an alternative route                                                |
 |instructions|`true`, `false` (default)                       |Return route instructions for each route                                   |
-|geometry    |`none` (default), `polyline`, `geojson`         |Return route geometry                                                      |
-|simplify    |`true` (default), `false`                       |Simplify geometry according to highest zoom level it could be display on.  |
+|geometries  |`polyline` (default), `geojson`                 |Return route geometries                                                    |
+|overview    |`simplified` (default), `full`, `false`         |Add overview geometry either full, simplified according to highest zoom level it could be display on, or not at all.|
 
 |Element     |Values                    |
 |------------|--------------------------|
@@ -226,7 +226,7 @@ The algorithm might not be able to match all points. Outliers are removed if the
 ### Request
 
 ```
-http://{server}/match/v1/{profile}/{query}?classify={true|false}&instructions={true|false}&geometry={none|polyline|geojson}&simplify={true|false}
+http://{server}/match/v1/{profile}/{query}?classify={true|false}&instructions={true|false}&geometries={none|polyline|geojson}&overview={simplified|full|false}
 ```
 
 In addition to the general options outline above the following options are supported for this service:
@@ -236,8 +236,8 @@ In addition to the general options outline above the following options are suppo
 |------------|------------------------------------------------|------------------------------------------------------------------------------------------|
 |classify    |`true`, `false` (default)                       |Return a confidence value for this matching.                                              |
 |instructions|`true`, `false` (default)                       |Return route instructions for each route                                                  |
-|geometry    |`none` (default), `polyline`, `array`, `geojson`|Return route geometry                                                                     |
-|simplify    |`true` (default), `false`                       |Simplify geometry according to highest zoom level it could be display on.                 |
+|geometries  |`polyline` (default), `geojson`                 |Return route geometries                                                                   |
+|overview    |`simplified` (default), `full`, `false`         |Add overview geometry either full, simplified according to highest zoom level it could be display on, or not at all.|
 |timestamps  |`{timestamp};{timestamp}[;{timestamp} ...]`     |Timestamp of the input location.                                                          |
 |radii       |`{radius};{radius}[;{radius} ...]`              |Standart deviation of GPS precision used for map matching. If applicable use GPS accuracy.|
 
@@ -276,7 +276,7 @@ multiple trips for each connected component are returned.
 ### Request
 
 ```
-http://{server}/trip/v1/{profile}/{query}?alternative={true|false}&instructions={true|false}&geometry={none|polyline|geojson}&simplify={true|false}
+http://{server}/trip/v1/{profile}/{query}?alternative={true|false}&instructions={true|false}&geometries={none|polyline|geojson}&overview={simplified|full|false}
 ```
 
 In addition to the general options outline above the following options are supported for this service:
@@ -284,8 +284,8 @@ In addition to the general options outline above the following options are suppo
 |Option      |Values                                          |Description                                                                |
 |------------|------------------------------------------------|---------------------------------------------------------------------------|
 |instructions|`true` (default), `false`                       |Return route instructions for each route                                   |
-|geometry    |`none` (default), `polyline`, `geojson`         |Return route geometry                                                      |
-|simplify    |`true` (default), `false`                       |Simplify geometry according to highest zoom level it could be display on.  |
+|geometries  |`none` (default), `polyline`, `geojson`         |Return route geometries                                                    |
+|overview    |`simplified` (default), `full`, `false`         |Add overview geometry either full, simplified according to highest zoom level it could be display on, or not at all.|
 
 ### Response
 
@@ -313,8 +313,12 @@ Represents a route through (potentially multiple) via points.
 
 - `distance`: The distance traveled by the route, in `float` meters.
 - `duration`: The estimated travel time, in `float` number of seconds.
-- `overview_geometry`: The simplified geometry of the route, depending on the `geometry` parameter. See `RouteStep`'s `geometry` field for a parameter documentation.
-  Simplification is governed by the `simplify` parameter.
+- `overview_geometry`: The whole geometry of the route value depending on `overview` parameter, format depending on the `geometries` parameter. See `RouteStep`'s `geometries` field for a parameter documentation.
+  | overview   | Description                 |
+  |------------|-----------------------------|
+  | simplified | Geometry is simplified according to the highest zoom level it can still be displayed on full. |
+  | full       | Geometry is not simplified. |
+  | false      | Geometry is not added.      |
 - `legs`: The legs between the given waypoints, an array of `RouteLeg` objects.
 
 #### Example
@@ -347,13 +351,12 @@ step.
 
 - `distance`: The distance of travel from the maneuver to the subsequent step, in `float` meters.
 - `duration`: The estimated travel time, in `float` number of seconds.
-- `geometry`: The unsimplified geometry of the route segment, depending on the `geometry` parameter.
+- `geometries`: The unsimplified geometries of the route segment, depending on the `geometries` parameter.
   
-  | geometry |                 |
-  |----------|-----------------|
-  | none     | undefined       |
-  | polyline | [polyline](https://www.npmjs.com/package/polyline) with precision 5 in [lat,lon] encoding |
-  | geojson  | GeoJSON `LineString` geometry (not wrapped by a GeoJSON feature!)|
+  | geometries |                                                                    |
+  |------------|--------------------------------------------------------------------|
+  | polyline   | [polyline](https://www.npmjs.com/package/polyline) with precision 5 in [lat,lon] encoding |
+  | geojson    | GeoJSON `LineString` geometries (not wrapped by a GeoJSON feature!)|
   
 - `way_name`: The name of the way along which travel proceeds.
 - `mode`: A string signifying the mode of transportation.
