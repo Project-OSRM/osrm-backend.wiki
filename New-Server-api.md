@@ -80,11 +80,10 @@ Where `status_type` is on one of the strings below or service dependent:
 | Type               | Description                                                                      |
 |--------------------|----------------------------------------------------------------------------------|
 | `ok`               | Request could be processed as expected.                                          |
-| `invalid-query`    | Query string is invalid.                                                         |
+| `invalid-url`      | URL string is invalid.                                                           |
 | `invalid-service`  | Service name is invalid.                                                         |
-| `invalid-parameter`| Parameter name is invalid.                                                       |
 | `invalid-version`  | Version is not found.                                                            |
-| `invalid-value`    | Value of parameter is invalid.                                                   |
+| `invalid-options`  | Options are invalid.                                                             |
 | `no-segment`       | One of the supplied input coordinates could not snap to street segment.          |
 | `too-big`          | The request size violates one of the service specific request size restrictions. |
 
@@ -127,7 +126,7 @@ http://router.project-osrm.org/nearest/v1/driving/13.388860,52.517037?number=3&b
 ### Request
 
 ```
-http://{server}/route/v1/{profile}/{query}?alternative={true|false}&instructions={true|false}&geometries={polyline|geojson}&overview={full|simplified|false}
+http://{server}/route/v1/{profile}/{query}?alternative={true|false}&steps={true|false}&geometries={polyline|geojson}&overview={full|simplified|false}
 ```
 
 In addition to the general options outline above the following options are supported for this service:
@@ -135,9 +134,9 @@ In addition to the general options outline above the following options are suppo
 |Option      |Values                                          |Description                                                                |
 |------------|------------------------------------------------|---------------------------------------------------------------------------|
 |uturns      |`{uturn};{uturn}[;{uturn} ...]`                 |Enables/disables u-turn at the location.                                   |
-|alternative |`true`, `false` (default)                       |Return an alternative route                                                |
-|instructions|`true`, `false` (default)                       |Return route instructions for each route                                   |
-|geometries  |`polyline` (default), `geojson`                 |Return route geometries                                                    |
+|alternative |`true` (default), `false`                       |Return an alternative route                                                |
+|steps       |`true` (default), `false`                       |Return route steps for each route leg                                      |
+|geometries  |`polyline` (default), `geojson`                 |Returned route geometry format (influcences overview and per step)         |
 |overview    |`simplified` (default), `full`, `false`         |Add overview geometry either full, simplified according to highest zoom level it could be display on, or not at all.|
 
 |Element     |Values                    |
@@ -226,7 +225,7 @@ The algorithm might not be able to match all points. Outliers are removed if the
 ### Request
 
 ```
-http://{server}/match/v1/{profile}/{query}?classify={true|false}&instructions={true|false}&geometries={none|polyline|geojson}&overview={simplified|full|false}
+http://{server}/match/v1/{profile}/{query}?classify={true|false}&steps={true|false}&geometries={polyline|geojson}&overview={simplified|full|false}
 ```
 
 In addition to the general options outline above the following options are supported for this service:
@@ -235,8 +234,8 @@ In addition to the general options outline above the following options are suppo
 |Option      |Values                                          |Description                                                                               |
 |------------|------------------------------------------------|------------------------------------------------------------------------------------------|
 |classify    |`true`, `false` (default)                       |Return a confidence value for this matching.                                              |
-|instructions|`true`, `false` (default)                       |Return route instructions for each route                                                  |
-|geometries  |`polyline` (default), `geojson`                 |Return route geometries                                                                   |
+|steps       |`true`, `false` (default)                       |Return route steps for each route                                                         |
+|geometries  |`polyline` (default), `geojson`                 |Returned route geometry format (influcences overview and per step)                        |
 |overview    |`simplified` (default), `full`, `false`         |Add overview geometry either full, simplified according to highest zoom level it could be display on, or not at all.|
 |timestamps  |`{timestamp};{timestamp}[;{timestamp} ...]`     |Timestamp of the input location.                                                          |
 |radii       |`{radius};{radius}[;{radius} ...]`              |Standart deviation of GPS precision used for map matching. If applicable use GPS accuracy.|
@@ -276,15 +275,15 @@ multiple trips for each connected component are returned.
 ### Request
 
 ```
-http://{server}/trip/v1/{profile}/{query}?alternative={true|false}&instructions={true|false}&geometries={none|polyline|geojson}&overview={simplified|full|false}
+http://{server}/trip/v1/{profile}/{query}?steps={true|false}&geometries={polyline|geojson}&overview={simplified|full|false}
 ```
 
 In addition to the general options outline above the following options are supported for this service:
 
 |Option      |Values                                          |Description                                                                |
 |------------|------------------------------------------------|---------------------------------------------------------------------------|
-|instructions|`true` (default), `false`                       |Return route instructions for each route                                   |
-|geometries  |`none` (default), `polyline`, `geojson`         |Return route geometries                                                    |
+|steps       |`true` (default), `false`                       |Return route instructions for each trip                                    |
+|geometries  |`polyline` (default), `geojson`                 |Returned route geometry format (influcences overview and per step)         |
 |overview    |`simplified` (default), `full`, `false`         |Add overview geometry either full, simplified according to highest zoom level it could be display on, or not at all.|
 
 ### Response
@@ -332,12 +331,12 @@ Represents a route between two waypoints.
 - `distance`: The distance traveled by this route leg, in `float` meters.
 - `duration`: The estimated travel time, in `float` number of seconds.
 - `summary`: A short, human-readable summary of of the route (e.g., major roads traversed).
-- `steps`: Depends on the `instructions` parameter.
+- `steps`: Depends on the `steps` parameter.
    
-   | instructions |                                                                       |
+   | steps        |                                                                       |
    |--------------|-----------------------------------------------------------------------|
    | true         | array of `RouteStep` objects describing the turn-by-turn instructions |
-   | false        | undefined                                                             |
+   | false        | empty array                                                           |
 
 #### Example
 
