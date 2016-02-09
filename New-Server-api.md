@@ -39,7 +39,7 @@ Example: 2nd location use the default value for `option`:
 | Option     | Values                                                 | Descritpion                                      |
 |------------|--------------------------------------------------------|--------------------------------------------------|
 |bearings    |`{bearing};{bearing}[;{bearing} ...]`                   |Limits the search to segments with given bearing. |
-|radii       |`{radius};{radius}[;{radius} ...]`                      |Limits the search to given radius in meters.      |
+|radiuses    |`{radius};{radius}[;{radius} ...]`                      |Limits the search to given radius in meters.      |
 |hints       |`{hint};{hint}[;{hint} ...]`                            |Hint to derive position in street network.        |
 
 Where the elements follow the following format:
@@ -60,15 +60,13 @@ http://router.project-osrm.org/route/v1/driving/13.388860,52.517037;13.397634,52
 
 Using polyline:
 
-''
-
 ```
 http://router.project-osrm.org/route/v1/driving/polyline(ofp_Ik_vpAilAyu@te@g`E)?overview=false
 ```
 
 ### Response
 
-Every response object has a `status` field.
+Every response object has a `code` field.
 
 ```
 {
@@ -240,7 +238,7 @@ In addition to the general options outline above the following options are suppo
 |geometries  |`polyline` (default), `geojson`                 |Returned route geometry format (influcences overview and per step)                        |
 |overview    |`simplified` (default), `full`, `false`         |Add overview geometry either full, simplified according to highest zoom level it could be display on, or not at all.|
 |timestamps  |`{timestamp};{timestamp}[;{timestamp} ...]`     |Timestamp of the input location.                                                          |
-|radii       |`{radius};{radius}[;{radius} ...]`              |Standart deviation of GPS precision used for map matching. If applicable use GPS accuracy.|
+|radiuses    |`{radius};{radius}[;{radius} ...]`              |Standart deviation of GPS precision used for map matching. If applicable use GPS accuracy.|
 
 |Parameter   |Values                        |
 |------------|------------------------------|
