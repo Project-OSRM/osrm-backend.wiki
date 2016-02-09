@@ -19,7 +19,7 @@ http://{server}/{service}/{version}/{profile}/{query}?option=value&option=value
   
 - `version`: Version of the protocol implemented by the service.
 - `profile`: Mode of transportation, is determined by the profile that is used to prepare the data
-- `query`: String of format `{lon},{lat};{lon},{lat}[;{lon},{lat} ...]` or `[{polyline}]`.
+- `query`: String of format `{lon},{lat};{lon},{lat}[;{lon},{lat} ...]` or `polyline({polyline})`.
 
 Passing any `option=value` is optional. `polyline` follows Google's polyline format and can be generated using [this package](https://www.npmjs.com/package/polyline).
 To pass parameters to each location some options support an array like encoding:
@@ -60,8 +60,10 @@ http://router.project-osrm.org/route/v1/driving/13.388860,52.517037;13.397634,52
 
 Using polyline:
 
+''
+
 ```
-http://router.project-osrm.org/route/v1/driving/[qikdcB}~dpXkkHzp@ac@hE]?overview=false
+http://router.project-osrm.org/route/v1/driving/polyline(ofp_Ik_vpAilAyu@te@g`E)?overview=false
 ```
 
 ### Response
