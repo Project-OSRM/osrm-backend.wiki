@@ -315,11 +315,13 @@ Represents a route through (potentially multiple) via points.
 - `distance`: The distance traveled by the route, in `float` meters.
 - `duration`: The estimated travel time, in `float` number of seconds.
 - `overview_geometry`: The whole geometry of the route value depending on `overview` parameter, format depending on the `geometries` parameter. See `RouteStep`'s `geometries` field for a parameter documentation.
+  
   | overview   | Description                 |
   |------------|-----------------------------|
   | simplified | Geometry is simplified according to the highest zoom level it can still be displayed on full. |
   | full       | Geometry is not simplified. |
   | false      | Geometry is not added.      |
+  
 - `legs`: The legs between the given waypoints, an array of `RouteLeg` objects.
 
 #### Example
