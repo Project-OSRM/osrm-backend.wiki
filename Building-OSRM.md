@@ -6,7 +6,7 @@ To download OSRM using git and build it with CMake run the following commands.
 git clone https://github.com/Project-OSRM/osrm-backend.git
 cd osrm-backend
 ```
-If you would like to build a specific release, you can list the release tags with `git tag -l` and then checkout a specific tag using `git checkout tags/<tag_name>`
+If you would like to build a specific release (optional), you can list the release tags with `git tag -l` and then checkout a specific tag using `git checkout tags/<tag_name>`
 ```
 mkdir -p build
 cd build
