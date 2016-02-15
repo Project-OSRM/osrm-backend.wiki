@@ -5,6 +5,9 @@ Instructions for compiling OSRM can be found [here](Building OSRM).
 Instructions for compiling and running OSRM on a Amazon EC2 Micro Instance [here](Building and Running OSRM on EC2).
 
 **Getting a city up and running in 4 steps:**
+
+Note: You must select a profile before running `osrm-extract`. You can select the car profile by running `ln -s ../profiles/car.lua profile.lua`
+
 ``` BASH
 wget http://download.geofabrik.de/europe/germany/bremen-latest.osm.pbf
 ./osrm-extract bremen-latest.osm.pbf
