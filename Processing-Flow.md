@@ -8,7 +8,7 @@ Date:   Sat Apr 6 17:49:37 2013 +0200
 # Extraction
 The osrm-extract binary parses the raw OSM data, and stores it in an intermediate format.
 
-* Settings: .lua and extractor.ini files.
+* Settings: .lua file
 * Input: Raw OSM data. (.xml or .pbf file)
 * Output: Intermediate OSRM format. (.osrm and .names files)
 
@@ -207,7 +207,7 @@ The temporary STXXL disk vector files are deleted.
 # Preparation
 The osrm-prepare binary preprocesses the intermediate data, and stores the result in an internal format that allows fast route calculation.
 
-* Settings: .lua and contractor.ini files.
+* Settings: .lua file
 * Input: Intermediate OSRM format. (.osrm and .names files)
 * Output: OSRM server data. (.hgsr, .edges, .nodes, .ramIndex, .ramFiles files)
 
@@ -444,7 +444,7 @@ GetEdges::GetEdges() is then called to get a list of the contracted edges, which
 # Route Server
 osrm-routed is the routing server that handles HTTP request, and returns computed paths. It reads the prepared data produced by osrm-prepare.
 
-* Settings: server.ini file.
+* Settings: command line flags (ip, port, shared memory, max table size, max num matching locations)
 * Input: OSRM server data (.hgsr, .edges, .nodes, .ramIndex, .ramFiles files), incoming HTTP requests.
 * Output: HTTP replies.
 
