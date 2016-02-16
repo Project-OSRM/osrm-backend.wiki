@@ -36,7 +36,7 @@ sudo dpkg-reconfigure locales<br />
 export LANG="en_US.UTF-8"<br />
 export LC_ALL="en_US.UTF-8"_
 
-The last problem, are correcting the names of map files in the server.ini file. And the well-known problem of the missing timestamp file, when starting the OSRM server. Here is also a quick fix for missing timestamp file.
+The last problem is the well-known problem of the missing timestamp file, when starting the OSRM server. Here is a quick fix for missing timestamp file.
 
 _date +%s > denmark.osrm.timestamp_
 
