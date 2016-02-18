@@ -11,11 +11,11 @@ http://{server}/{service}/{version}/{profile}/{query}?option=value&option=value
   
     | Service     |           Description                                     |
     |-------------|-----------------------------------------------------------|
-    | `route`     | shortest path between given coordinates                   |
-    | `nearest`   | returns the nearest street segment for a given coordinate |
-    | `table`     | computes distance tables for given coordinates            |
-    | `match`     | matches given coordinates to the road network             |
-    | `trip`      | Compute the shortest round trip between given coordinates |
+    | [`route`](#service-route)     | shortest path between given coordinates                   |
+    | [`nearest`](#service-nearest)   | returns the nearest street segment for a given coordinate |
+    | [`table`](#service-table)     | computes distance tables for given coordinates            |
+    | [`match`](#service-match)     | matches given coordinates to the road network             |
+    | [`trip`](#service-trip)      | Compute the shortest round trip between given coordinates |
   
 - `version`: Version of the protocol implemented by the service.
 - `profile`: Mode of transportation, is determined by the profile that is used to prepare the data
