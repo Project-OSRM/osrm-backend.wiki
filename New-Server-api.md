@@ -3,7 +3,7 @@
 ### Request
 
 ```
-http://{server}/{service}/{version}/{profile}/{query}?option=value&option=value
+http://{server}/{service}/{version}/{profile}/{query}[.{format}]?option=value&option=value
 ```
 
 - `server`: location of the server. Example: `127.0.0.1:5000` (default)
@@ -20,6 +20,7 @@ http://{server}/{service}/{version}/{profile}/{query}?option=value&option=value
 - `version`: Version of the protocol implemented by the service.
 - `profile`: Mode of transportation, is determined by the profile that is used to prepare the data
 - `query`: String of format `{lon},{lat};{lon},{lat}[;{lon},{lat} ...]` or `polyline({polyline})`.
+- `format`: Only `json` is supportest at the moment. This parameter is optional and defaults to `json`.
 
 Passing any `option=value` is optional. `polyline` follows Google's polyline format and can be generated using [this package](https://www.npmjs.com/package/polyline).
 To pass parameters to each location some options support an array like encoding:
@@ -70,22 +71,22 @@ Every response object has a `code` field.
 
 ```
 {
-code: {status_type},
+code: {code},
 message: {message}
 }
 ```
 
-Where `status_type` is on one of the strings below or service dependent:
+Where `code` is on one of the strings below or service dependent:
 
-| Type               | Description                                                                      |
-|--------------------|----------------------------------------------------------------------------------|
-| `ok`               | Request could be processed as expected.                                          |
-| `invalid-url`      | URL string is invalid.                                                           |
-| `invalid-service`  | Service name is invalid.                                                         |
-| `invalid-version`  | Version is not found.                                                            |
-| `invalid-options`  | Options are invalid.                                                             |
-| `no-segment`       | One of the supplied input coordinates could not snap to street segment.          |
-| `too-big`          | The request size violates one of the service specific request size restrictions. |
+| Type              | Description                                                                      |
+|-------------------|----------------------------------------------------------------------------------|
+| `Ok`              | Request could be processed as expected.                                          |
+| `InvalidUrl`      | URL string is invalid.                                                           |
+| `InvalidService`  | Service name is invalid.                                                         |
+| `InvalidVersion`  | Version is not found.                                                            |
+| `InvalidOptions`  | Options are invalid.                                                             |
+| `NoSegment`       | One of the supplied input coordinates could not snap to street segment.          |
+| `TooBig`          | The request size violates one of the service specific request size restrictions. |
 
 `message` is a **optional** human-readable error message. All other status types are service dependent.
 
@@ -153,7 +154,7 @@ In case of error the following `status_type`s are supported in addition to the g
 
 | Type              | Description     |
 |-------------------|-----------------|
-| `no-route`        | No route found. |
+| `NoRoute`        | No route found. |
 
 All other fields might be undefined.
 
@@ -195,7 +196,7 @@ In case of error the following `status_type`s are supported in addition to the g
 
 | Type              | Description     |
 |-------------------|-----------------|
-| `no-table`        | No route found. |
+| `NoTable`        | No route found. |
 
 All other fields might be undefined.
 
@@ -261,7 +262,7 @@ In case of error the following `status_type`s are supported in addition to the g
 
 | Type              | Description         |
 |-------------------|---------------------|
-| `no-matchings`    | No matchings found. |
+| `NoMatchings`    | No matchings found. |
 
 All other fields might be undefined.
 
@@ -298,7 +299,7 @@ In case of error the following `status_type`s are supported in addition to the g
 
 | Type              | Description         |
 |-------------------|---------------------|
-| `no-trips`        | No trips found.     |
+| `NoTrips`        | No trips found.     |
 
 All other fields might be undefined.
 
