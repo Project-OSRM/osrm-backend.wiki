@@ -7,7 +7,7 @@ NAME
 
 SYNOPSIS
        osrm-extract data [profile.lua]
-       osrm-prepare file.osrm file.osrm.resctictions profile.lua
+       osrm-contract file.osrm file.osrm.resctictions profile.lua
        osrm-routed server.ini
        osrm-components data.osrm data.osrm.restrictions
 
@@ -16,7 +16,7 @@ DESCRIPTION
        engine for road networks.
 
        Firstly, you must take OSM data, and create the files  that  OSM  uses.
-       This  is done through the use of the osrm-extract and osrm-prepare com-
+       This  is done through the use of the osrm-extract and osrm-contract com-
        mands.
 
 EXAMPLE
@@ -49,10 +49,9 @@ EXAMPLE
        also have some stxxl related files, but these are not directly  related
        to osrm.
 
-       To proceed, use osrm-prepare to generate the hierarchy:
+       To proceed, use osrm-contract to generate the hierarchy:
 
-             osrm-prepare  planet-latest.osrm  planet-latest.osrm.restrictions
-       /etc/osrm/profiles/car.lua
+             osrm-contract planet-latest.osrm
 
        In the working directory, you should now have in addition to the  above
        files  planet-latest.osrm.hsgr,  planet-latest.osrm.edges,  planet-lat-
@@ -86,7 +85,7 @@ SERVER API
                      distance matrix for each point.
 
 SEE ALSO
-       osrm-extract(1), osrm-prepare(1), osrm-routed(1), osrm-components(1)
+       osrm-extract(1), osrm-contract(1), osrm-routed(1), osrm-components(1)
 
 
 
