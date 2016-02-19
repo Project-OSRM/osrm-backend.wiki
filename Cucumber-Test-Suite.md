@@ -69,7 +69,7 @@ Tests are evaluated by parsing the output returned by `osrm-routed`. Results are
 
 During the tests, several log files are used:
 
-- Output from `osrm-extract` and `osrm-prepare` are redirected to `test/preprocess.log`
+- Output from `osrm-extract` and `osrm-contract` are redirected to `test/preprocess.log`
 - Output from `osrm-routed` is redirected to `test/osrm-routed.log`
 - Additional information about failed tests is logged to `fail.log`, containing details about the osm data used, the profile, expected and returned routes, as well as actual query and response involved.
 
@@ -78,7 +78,7 @@ During the tests, several log files are used:
 The general structure of executing one cucumber test scenario is this:
 
 - Create an OSM fixture file
-- Run the OSM fixture file through `osrm-extract` and `osrm-prepare`
+- Run the OSM fixture file through `osrm-extract` and `osrm-contract`
 - Start `osrm-routed` with the generated dataset
 - Make a request against `osrm-routed`
 - Compare request results with expectations
@@ -95,13 +95,13 @@ Actual test runs are performed inside the folder `test/`. The folder contain a .
 
 For each test scenario, an `.osm` data file is constructed based on the description in the test scenario.
 
-It's then preprocessed with `osrm-extract` and `osrm-prepare`. The relevant profile script is copied to `test/profile.ini` before each preprocessing, so the binaries pick it up.
+It's then preprocessed with `osrm-extract` and `osrm-contract`. The relevant profile script is copied to `test/profile.ini` before each preprocessing, so the binaries pick it up.
 
 The resulting `.osrm` files are cached, so that preprocessing is only repeated if either the `.osm` data, the profile or the binaries have changed. This helps to speed up re-running of tests.
 
 `test/server.ini` is now rewritten to ensure that the right configuration is used. `osrm-routed` is then launched, and routes are requested via http calls to `localhost:5000`, and the response is compared to the expected result. All request are timed out after 10 seconds. Both timeouts and crashes are caught and reported. 
 
-To ensure a clean run of every test, all processes named `osrm-extract`, `osrm-prepare` and `osrm-routed` are killed before and after each test, using a signal 9, no matter who launched them. 
+To ensure a clean run of every test, all processes named `osrm-extract`, `osrm-contract` and `osrm-routed` are killed before and after each test, using a signal 9, no matter who launched them. 
 
 # Writing tests
 
