@@ -17,7 +17,7 @@ CONFIGURATION
 
 DESCRIPTION
   osrm-extract reads OpenStreetMap (OSM) data and generates an .osrm
-  and an .osrm.restricions file which can be passed to osrm-prepare.
+  and an .osrm.restricions file which can be passed to osrm-contract.
   The OSM input data can be in either XML, bzipped XML or PBF format.
   The extraction is controlled by an OSRM profile written in the LUA
   scripting language. The profile determines what types of ways are
@@ -26,6 +26,6 @@ DESCRIPTION
   The input file should be passed in from the command line.
 
 SEE ALSO
-       osrm(7), osrm-prepare(1), osrm-routed(1)
+       osrm(7), osrm-contract(1), osrm-routed(1)
 
 osrm-extract                     October 18, 2013                 OSRM-EXTRACT(1)
