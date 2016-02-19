@@ -205,7 +205,7 @@ The temporary STXXL disk vector files are deleted.
 
 
 # Preparation
-The osrm-prepare binary preprocesses the intermediate data, and stores the result in an internal format that allows fast route calculation.
+The osrm-contract binary preprocesses the intermediate data, and stores the result in an internal format that allows fast route calculation.
 
 * Settings: .lua file
 * Input: Intermediate OSRM format. (.osrm and .names files)
@@ -442,7 +442,7 @@ GetEdges::GetEdges() is then called to get a list of the contracted edges, which
 
 
 # Route Server
-osrm-routed is the routing server that handles HTTP request, and returns computed paths. It reads the prepared data produced by osrm-prepare.
+osrm-routed is the routing server that handles HTTP request, and returns computed paths. It reads the prepared data produced by osrm-contract.
 
 * Settings: command line flags (ip, port, shared memory, max table size, max num matching locations)
 * Input: OSRM server data (.hgsr, .edges, .nodes, .ramIndex, .ramFiles files), incoming HTTP requests.
