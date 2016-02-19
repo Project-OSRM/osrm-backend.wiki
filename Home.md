@@ -29,7 +29,7 @@ Check out the [online demo](http://map.project-osrm.org/). To contact us use the
   * [[osrm.7]]
   * Unix Man Pages
     * [[osrm-extract.1]]
-    * [[osrm-prepare.1]]
+    * [[osrm-contract.1]]
     * [[osrm-routed.1]]
   * Internals
     * [[Graph representation|Graph-representation]]
