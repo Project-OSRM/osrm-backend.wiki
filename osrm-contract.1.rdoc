@@ -1,11 +1,11 @@
-OSRM-PREPARE(1)           Open Source Routing Machine          OSRM-PREPARE(1)
+OSRM-CONTRACT(1)           Open Source Routing Machine          OSRM-CONTRACT(1)
 
 
 NAME
-       osrm-prepare -  read extracted data and prepare them for osrm-routed
+       osrm-contract -  read extracted data and prepare them for osrm-routed
 
 SYNOPSIS
-  osrm-prepare <input.osrm> [options]
+  osrm-contract <input.osrm> [options]
 
 OPTIONS
   -v [ --version ]                      Show version
@@ -19,7 +19,7 @@ CONFIGURATION
   -k [ --core ] arg (=1)                Percentage of the graph (in vertices)
                                         to contract [0.1]
 DESCRIPTION
-  The osrm-prepare tool takes the .osrm and .osrm.restrictions files generated 
+  The osrm-contract tool takes the .osrm and .osrm.restrictions files generated 
   by osrm-extract and creates the precomputed files required to run the
   osrm-routed server:
   .osrm.edges, .osrm.fileIndex, .osrm.hsgr, .osrm.names, .osrm.nodes and
@@ -39,4 +39,4 @@ SEE ALSO
   osrm(7), osrm-extract(1), osrm-routed(1)
 
 
-osrm-prepare                     October 18, 2013                 OSRM-PREPARE(1)
+osrm-contract                     October 18, 2013                 OSRM-CONTRACT(1)
