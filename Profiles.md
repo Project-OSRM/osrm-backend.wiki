@@ -10,7 +10,7 @@ Alternatively commands will take a lua profile specified with an explicit -p par
 
 `osrm-extract -p ../profiles/car.lua planet-latest.osm.pbf`
 
-And then **you will need to extract and prepare again** (A change to the profile will typically affect the extract step as well as the prepare step. See [[Processing Flow]])
+And then **you will need to extract and contract again** (A change to the profile will typically affect the extract step as well as the contract step. See [[Processing Flow]])
 
 ## lua scripts?
 
