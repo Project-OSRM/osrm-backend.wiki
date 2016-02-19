@@ -13,14 +13,14 @@ Hardware:
 
 `car.lua`:
 
-|Measurement    |extract|prepare|routed|
+|Measurement    |extract|contract|routed|
 |---------------|-------|-------|------|
 |time/hours     |06:06  |07:58  |  /   |
 |peak memory/GB |8      |120    |29    |
 
 `cbf-routing-profiles/bike-touring.lua`:
 
-|Measurement    |extract|prepare|routed|
+|Measurement    |extract|contract|routed|
 |---------------|-------|-------|------|
 |time/hours     |07:36  |20:35  |  /   |
 |peak memory/GB |8      |146    |40    |
@@ -28,7 +28,7 @@ Hardware:
 
 `bicycle.lua`
 
-|Measurement    |extract|prepare|routed|
+|Measurement    |extract|contract|routed|
 |---------------|-------|-------|------|
 |time/hours     |07:56  |13:57  |  /   |
 |peak memory/GB |8      |138    |43    |
