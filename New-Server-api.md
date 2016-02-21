@@ -234,7 +234,6 @@ In addition to the general options outline above the following options are suppo
 
 |Option      |Values                                          |Description                                                                               |
 |------------|------------------------------------------------|------------------------------------------------------------------------------------------|
-|classify    |`true`, `false` (default)                       |Return a confidence value for this matching.                                              |
 |steps       |`true`, `false` (default)                       |Return route steps for each route                                                         |
 |geometries  |`polyline` (default), `geojson`                 |Returned route geometry format (influcences overview and per step)                        |
 |overview    |`simplified` (default), `full`, `false`         |Add overview geometry either full, simplified according to highest zoom level it could be display on, or not at all.|
@@ -248,15 +247,13 @@ In addition to the general options outline above the following options are suppo
 
 ### Response
 - `code` if the request was successful `ok` otherwise see the service dependent and general status codes.
-- `tracepoints`: Array of `Ẁaypoint` objects representing all points of the trace in order. Each `Waypoint` object has the following additional properties:
-  - `matchings_index`: Index to `matchings` of the sub-trace the point was matched to. `undefined` if the point was omited.
+- `tracepoints`: Array of `Ẁaypoint` objects representing all points of the trace in order.
+  If the trace point was ommited by map matching because it is an outlier, the entry will be `null`.
+  Each `Waypoint` object has the following additional properties:
+  - `matchings_index`: Index to the `Route` object in `matchings` the sub-trace was matched to.
+  - `waypoint_index`: Index of the waypoint inside the matched route.
 - `matchings`: An array of `Route` objects that assemble the trace. Each `Route` object has the following additional properties:
-  - `confidence`: Confidence of the matching. Depends on the `classify` parameter.
-    
-     | classify |                                                     |
-     |----------|-----------------------------------------------------|
-     | true     | `float` value between 0 and 1. 1 is very confident. |
-     | false    | undefined                                           |
+  - `confidence`: Confidence of the matching. `float` value between 0 and 1. 1 is very confident that the matching is correct.
 
 In case of error the following `status_type`s are supported in addition to the general ones:
 
