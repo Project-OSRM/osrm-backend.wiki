@@ -22,7 +22,7 @@ http://{server}/{service}/{version}/{profile}/{coordinates}[.{format}]?option=va
 - `coordinates`: String of format `{lon},{lat};{lon},{lat}[;{lon},{lat} ...]` or `polyline({polyline})`.
 - `format`: Only `json` is supportest at the moment. This parameter is optional and defaults to `json`.
 
-Passing any `option=value` is optional. `polyline` follows Google's polyline format and can be generated using [this package](https://www.npmjs.com/package/polyline).
+Passing any `option=value` is optional. `polyline` follows Google's polyline format with precision 5 and can be generated using [this package](https://www.npmjs.com/package/polyline).
 To pass parameters to each location some options support an array like encoding:
 
 ```
@@ -37,7 +37,7 @@ Example: 2nd location use the default value for `option`:
 {option}={element};;{element}
 ```
 
-| Option     | Values                                                 | Descritpion                                      |
+| Option     | Values                                                 | Description                                      |
 |------------|--------------------------------------------------------|--------------------------------------------------|
 |bearings    |`{bearing};{bearing}[;{bearing} ...]`                   |Limits the search to segments with given bearing. |
 |radiuses    |`{radius};{radius}[;{radius} ...]`                      |Limits the search to given radius in meters.      |
