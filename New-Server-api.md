@@ -393,9 +393,9 @@ step.
 These modifiers indicate a proposed direction symbol. A possible example is merging onto a highway: While the turn bearings will indicate a slight turn to the right, the actual instruction should indicate a merge to the left. Segregated roads might indicate a sharp turn, where actually we would like to announce a reversal of direction. New maneuver `type` and `modifier` may be introduced in the future without an API version change.
 
 - `location`: A `lat, lon` pair describing the location of the turn.
-- `heading_before`: The clockwise angle from true north to the
+- `bearing_before`: The clockwise angle from true north to the
   direction of travel immediately before the maneuver.
-- `heading_after`: The clockwise angle from true north to the
+- `bearing_after`: The clockwise angle from true north to the
   direction of travel immediately after the maneuver.
 
 New properties (potentially depending on `type`) may be introduced in the future without an API version change.
