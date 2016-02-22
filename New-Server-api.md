@@ -369,20 +369,34 @@ step.
 
 - `type`: A string enumerating the type of maneuver.
   
+  | `type`            | Description                                                |
+  |-------------------|------------------------------------------------------------|
+  | turn              | a basic turn into direction of the modifier                |
+  | new name          | the road name changes (after a mandatory turn)             |
+  | waypoint          | reached one of the waypoints                               |
+  | suppressed        | indicates a silent turn, can be used for advanced guidance |
+  | merge             | merge onto a street                                        |
+  | ramp              | take a ramp                                                |
+  | fork              | fork                                                       |
+  | end of road       | road ends in a T intersection                              |
+  | enter roundabout  | enter roundabout                                           |
+  | exit roundabout   | exit roundabout                                            |
+
+and a modifier indicating a mode of turn:
+
   | `type`            | Description                               |
   |-------------------|-------------------------------------------|
-  | `continue`        | Continue straight on a new road.          |
-  | `bear right`      | Turn slightly right.                      |
-  | `turn right`      | Turn right.                               |
-  | `sharp right`     | Turn sharp right.                         |
-  | `u-turn`          | Do a U-Turn.                              |
-  | `sharp left`      | Turn slightly left.                       |
-  | `turn left`       | Turn left.                                |
-  | `bear left`       | Turn sharp left.                          |
-  | `waypoint`        | Reached a waypoint.                       |
-  | `depart`          | Depart at current location.               |
-  | `enter roundabout`| Enter a roundabout.                       |
-  | `arrive`          | Arrive at the target location.            |
+  | uturn             | indicate the reversal of the direction    |
+  | sharp right       | a sharp right turn                        |
+  | right             | a normal turn to the right                |
+  | slight right      | a slight turn to the right                |
+  | straight          | no relevant change in direction           |
+  | slight left       | a slight turn to the left                 |
+  | left              | a normal turn to the left                 |
+  | sharp left        | a sharp turn to the left                  |
+ 
+These modifiers indicate a proposed direction symbol. A possible example is merging onto a highway: While the turn bearings will indicate a slight turn to the right, the actual instruction should indicate a merge to the left. Segregated roads might indicate a sharp turn, where actually we would like to announce a reversal of direction.
+
   
   New maneuver types may be introduced in the future without an API version change.
 - `location`: A `lat, lon` pair describing the location of the turn.
