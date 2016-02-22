@@ -150,7 +150,7 @@ In addition to the general options outline above the following options are suppo
 - `waypoints`: Array of `Waypoint` objects representing all waypoints in order:
 - `routes`: An array of `Route` objects, ordered by descending recommendation rank.
 
-In case of error the following `status_type`s are supported in addition to the general ones:
+In case of error the following `code`s are supported in addition to the general ones:
 
 | Type              | Description     |
 |-------------------|-----------------|
@@ -192,7 +192,7 @@ sources=0;5;7&destinations=5;1;4;2;3;6
 - `sources` array of `Waypoint` objects describing all sources in order
 - `destinations` array of `Waypoint` objects describing all destinations in order
 
-In case of error the following `status_type`s are supported in addition to the general ones:
+In case of error the following `code`s are supported in addition to the general ones:
 
 | Type              | Description     |
 |-------------------|-----------------|
@@ -255,7 +255,7 @@ In addition to the general options outline above the following options are suppo
 - `matchings`: An array of `Route` objects that assemble the trace. Each `Route` object has the following additional properties:
   - `confidence`: Confidence of the matching. `float` value between 0 and 1. 1 is very confident that the matching is correct.
 
-In case of error the following `status_type`s are supported in addition to the general ones:
+In case of error the following `code`s are supported in addition to the general ones:
 
 | Type              | Description         |
 |-------------------|---------------------|
@@ -292,7 +292,7 @@ In addition to the general options outline above the following options are suppo
   - `position_index`: Index of the point in the trip.
 - `trips`: An array of `Route` objects that assemble the trace.
 
-In case of error the following `status_type`s are supported in addition to the general ones:
+In case of error the following `code`s are supported in addition to the general ones:
 
 | Type              | Description         |
 |-------------------|---------------------|
