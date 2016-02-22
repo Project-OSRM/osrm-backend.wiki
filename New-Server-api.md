@@ -353,7 +353,7 @@ step.
   | polyline   | [polyline](https://www.npmjs.com/package/polyline) with precision 5 in [lat,lon] encoding |
   | geojson    | GeoJSON `LineString` geometries (not wrapped by a GeoJSON feature!)|
   
-- `way_name`: The name of the way along which travel proceeds.
+- `name`: The name of the way along which travel proceeds.
 - `mode`: A string signifying the mode of transportation.
 - `maneuver`: A `StepManeuver` object representing the maneuver.
 
@@ -406,7 +406,7 @@ Object used to describe waypoint on a route.
 
 #### Properties
 
-- `way_name` Name of the street the coordinate snapped to
+- `name` Name of the street the coordinate snapped to
 - `location` Array that contains the `[lat, lon]` pair of the snapped coordinate
 - `hint` Unique internal identifier of the segment (ephemeral, not constant over data updates)
    This can be used on subsequent request to significantly speed up the query and to connect multiple services.
