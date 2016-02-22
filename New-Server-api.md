@@ -39,7 +39,7 @@ Example: 2nd location use the default value for `option`:
 
 | Option     | Values                                                 | Description                                      |
 |------------|--------------------------------------------------------|--------------------------------------------------|
-|bearings    |`{bearing};{bearing}[;{bearing} ...]`                   |Limits the search to segments with given bearing. |
+|bearings    |`{bearing};{bearing}[;{bearing} ...]`                   |Limits the search to segments with given bearing in degrees towards true north in clockwise direction. |
 |radiuses    |`{radius};{radius}[;{radius} ...]`                      |Limits the search to given radius in meters.      |
 |hints       |`{hint};{hint}[;{hint} ...]`                            |Hint to derive position in street network.        |
 
@@ -47,7 +47,7 @@ Where the elements follow the following format:
 
 | Element    | Values                                                 |
 |------------|--------------------------------------------------------|
-|bearing     |`{value},{range}` `integer 0 .. 360,interger 0 .. 360`  |
+|bearing     |`{value},{range}` `integer 0 .. 360,integer 0 .. 180`  |
 |radius      |`double >= 0` or `unlimited` (default)                  |
 |hint        |Base64 `string`                                         |
 
