@@ -374,7 +374,6 @@ step.
   | turn              | a basic turn into direction of the modifier                |
   | new name          | the road name changes (after a mandatory turn)             |
   | waypoint          | reached one of the waypoints                               |
-  | suppressed        | indicates a silent turn, can be used for advanced guidance |
   | merge             | merge onto a street                                        |
   | ramp              | take a ramp                                                |
   | fork              | fork                                                       |
