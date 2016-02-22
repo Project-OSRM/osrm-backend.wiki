@@ -367,7 +367,7 @@ step.
 
 #### Properties
 
-- `type`: A string enumerating the type of maneuver.
+- `type` A string indicating the type of maneuver
   
   | `type`            | Description                                                |
   |-------------------|------------------------------------------------------------|
@@ -382,11 +382,11 @@ step.
   | enter roundabout  | enter roundabout                                           |
   | exit roundabout   | exit roundabout                                            |
 
-- and a modifier indicating a mode of turn.
+- `modifier` indicating a mode of maneuver
 
-  | `type`            | Description                               |
+  | `modifier`        | Description                               |
   |-------------------|-------------------------------------------|
-  | uturn             | indicate the reversal of the direction    |
+  | uturn             | indicates  reversal of direction          |
   | sharp right       | a sharp right turn                        |
   | right             | a normal turn to the right                |
   | slight right      | a slight turn to the right                |
@@ -395,10 +395,8 @@ step.
   | left              | a normal turn to the left                 |
   | sharp left        | a sharp turn to the left                  |
  
-These modifiers indicate a proposed direction symbol. A possible example is merging onto a highway: While the turn bearings will indicate a slight turn to the right, the actual instruction should indicate a merge to the left. Segregated roads might indicate a sharp turn, where actually we would like to announce a reversal of direction.
+These modifiers indicate a proposed direction symbol. A possible example is merging onto a highway: While the turn bearings will indicate a slight turn to the right, the actual instruction should indicate a merge to the left. Segregated roads might indicate a sharp turn, where actually we would like to announce a reversal of direction. New maneuver `type` and `modifier` may be introduced in the future without an API version change.
 
-  
-  New maneuver types may be introduced in the future without an API version change.
 - `location`: A `lat, lon` pair describing the location of the turn.
 - `heading_before`: The clockwise angle from true north to the
   direction of travel immediately before the maneuver.
