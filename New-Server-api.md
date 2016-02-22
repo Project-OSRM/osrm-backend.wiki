@@ -382,7 +382,7 @@ step.
   | enter roundabout  | enter roundabout                                           |
   | exit roundabout   | exit roundabout                                            |
 
-and a modifier indicating a mode of turn:
+- and a modifier indicating a mode of turn.
 
   | `type`            | Description                               |
   |-------------------|-------------------------------------------|
