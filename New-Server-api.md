@@ -140,10 +140,6 @@ In addition to the general options outline above the following options are suppo
 |geometries  |`polyline` (default), `geojson`                 |Returned route geometry format (influcences overview and per step)         |
 |overview    |`simplified` (default), `full`, `false`         |Add overview geometry either full, simplified according to highest zoom level it could be display on, or not at all.|
 
-|Element     |Values                    |
-|------------|--------------------------|
-|uturn       |`false` (default), `true` |
-
 ### Response
 
 - `code` if the request was successful `ok` otherwise see the service dependent and general status codes.
