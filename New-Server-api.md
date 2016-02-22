@@ -188,7 +188,7 @@ sources=0;5;7&destinations=5;1;4;2;3;6
 
 - `code` if the request was successful `ok` otherwise see the service dependent and general status codes.
 - `durations` array of arrays that stores the matrix in row-major order. `durations[i][j]` gives the travel time from
-  the i-th via to the j-th via point. Values are given in seconds.
+  the i-th waypoint to the j-th waypoint. Values are given in seconds.
 - `sources` array of `Waypoint` objects describing all sources in order
 - `destinations` array of `Waypoint` objects describing all destinations in order
 
@@ -304,7 +304,7 @@ All other fields might be undefined.
 
 ### Route
 
-Represents a route through (potentially multiple) via points.
+Represents a route through (potentially multiple) waypoints.
 
 #### Properties
 
