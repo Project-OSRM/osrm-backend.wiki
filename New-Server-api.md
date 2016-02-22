@@ -19,7 +19,7 @@ http://{server}/{service}/{version}/{profile}/{coordinates}[.{format}]?option=va
   
 - `version`: Version of the protocol implemented by the service.
 - `profile`: Mode of transportation, is determined by the profile that is used to prepare the data
-- `coordinates`: String of format `{lon},{lat};{lon},{lat}[;{lon},{lat} ...]` or `polyline({polyline})`.
+- `coordinates`: String of format `{longitude},{latitude};{longitude},{latitude}[;{longitude},{latitude} ...]` or `polyline({polyline})`.
 - `format`: Only `json` is supportest at the moment. This parameter is optional and defaults to `json`.
 
 Passing any `option=value` is optional. `polyline` follows Google's polyline format with precision 5 and can be generated using [this package](https://www.npmjs.com/package/polyline).
@@ -100,7 +100,7 @@ Snaps a coordinate to the street network and returns the nearest n matches.
 http://{server}/nearest/v1/{profile}/{coordinates}.json?number={number}
 ```
 
-Where `coordinates` only supports a single `{lon},{lat}` entry.
+Where `coordinates` only supports a single `{longitude},{latitude}` entry.
 
 In addition to the general options outline above the following options are supported for this service:
 
@@ -350,7 +350,7 @@ step.
   
   | geometries |                                                                    |
   |------------|--------------------------------------------------------------------|
-  | polyline   | [polyline](https://www.npmjs.com/package/polyline) with precision 5 in [lat,lon] encoding |
+  | polyline   | [polyline](https://www.npmjs.com/package/polyline) with precision 5 in [latitude,longitude] encoding |
   | geojson    | [GeoJSON `LineString`](http://geojson.org/geojson-spec.html#linestring) (not wrapped by a GeoJSON feature)|
   
 - `name`: The name of the way along which travel proceeds.
@@ -392,7 +392,7 @@ step.
  
 These modifiers indicate a proposed direction symbol. A possible example is merging onto a highway: While the turn bearings will indicate a slight turn to the right, the actual instruction should indicate a merge to the left. Segregated roads might indicate a sharp turn, where actually we would like to announce a reversal of direction. New maneuver `type` and `modifier` may be introduced in the future without an API version change.
 
-- `location`: A `lat, lon` pair describing the location of the turn.
+- `location`: A `[longitude, latitude]` pair describing the location of the turn.
 - `bearing_before`: The clockwise angle from true north to the
   direction of travel immediately before the maneuver.
 - `bearing_after`: The clockwise angle from true north to the
@@ -407,7 +407,7 @@ Object used to describe waypoint on a route.
 #### Properties
 
 - `name` Name of the street the coordinate snapped to
-- `location` Array that contains the `[lat, lon]` pair of the snapped coordinate
+- `location` Array that contains the `[longitude, latitude]` pair of the snapped coordinate
 - `hint` Unique internal identifier of the segment (ephemeral, not constant over data updates)
    This can be used on subsequent request to significantly speed up the query and to connect multiple services.
    E.g. you can use the `hint` value obtained by the `nearest` query as `hint` values for `route` inputs.
