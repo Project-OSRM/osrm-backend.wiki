@@ -3,7 +3,7 @@
 ### Request
 
 ```
-http://{server}/{service}/{version}/{profile}/{query}[.{format}]?option=value&option=value
+http://{server}/{service}/{version}/{profile}/{coordinates}[.{format}]?option=value&option=value
 ```
 
 - `server`: location of the server. Example: `127.0.0.1:5000` (default)
@@ -19,7 +19,7 @@ http://{server}/{service}/{version}/{profile}/{query}[.{format}]?option=value&op
   
 - `version`: Version of the protocol implemented by the service.
 - `profile`: Mode of transportation, is determined by the profile that is used to prepare the data
-- `query`: String of format `{lon},{lat};{lon},{lat}[;{lon},{lat} ...]` or `polyline({polyline})`.
+- `coordinates`: String of format `{lon},{lat};{lon},{lat}[;{lon},{lat} ...]` or `polyline({polyline})`.
 - `format`: Only `json` is supportest at the moment. This parameter is optional and defaults to `json`.
 
 Passing any `option=value` is optional. `polyline` follows Google's polyline format and can be generated using [this package](https://www.npmjs.com/package/polyline).
@@ -97,10 +97,10 @@ Snaps a coordinate to the street network and returns the nearest n matches.
 ### Request
 
 ```
-http://{server}/nearest/v1/{profile}/{query}.json?number={number}
+http://{server}/nearest/v1/{profile}/{coordinates}.json?number={number}
 ```
 
-Where `query` only supports a single `{lon},{lat}` entry.
+Where `coordinates` only supports a single `{lon},{lat}` entry.
 
 In addition to the general options outline above the following options are supported for this service:
 
@@ -127,7 +127,7 @@ http://router.project-osrm.org/nearest/v1/driving/13.388860,52.517037?number=3&b
 ### Request
 
 ```
-http://{server}/route/v1/{profile}/{query}?alternative={true|false}&steps={true|false}&geometries={polyline|geojson}&overview={full|simplified|false}
+http://{server}/route/v1/{profile}/{coordinates}?alternative={true|false}&steps={true|false}&geometries={polyline|geojson}&overview={full|simplified|false}
 ```
 
 In addition to the general options outline above the following options are supported for this service:
@@ -162,7 +162,7 @@ All other fields might be undefined.
 
 This computes duration tables for the given locations. Allows for both symmetric and asymmetric tables.
 
-### Query
+### Coordinates
 
 In addition to the general options outline above the following options are supported for this service:
 
@@ -226,7 +226,7 @@ The algorithm might not be able to match all points. Outliers are removed if the
 ### Request
 
 ```
-http://{server}/match/v1/{profile}/{query}?classify={true|false}&steps={true|false}&geometries={polyline|geojson}&overview={simplified|full|false}
+http://{server}/match/v1/{profile}/{coordinates}?classify={true|false}&steps={true|false}&geometries={polyline|geojson}&overview={simplified|full|false}
 ```
 
 In addition to the general options outline above the following options are supported for this service:
@@ -273,7 +273,7 @@ multiple trips for each connected component are returned.
 ### Request
 
 ```
-http://{server}/trip/v1/{profile}/{query}?steps={true|false}&geometries={polyline|geojson}&overview={simplified|full|false}
+http://{server}/trip/v1/{profile}/{coordinates}?steps={true|false}&geometries={polyline|geojson}&overview={simplified|full|false}
 ```
 
 In addition to the general options outline above the following options are supported for this service:
