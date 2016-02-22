@@ -306,7 +306,7 @@ Represents a route through (potentially multiple) waypoints.
 
 - `distance`: The distance traveled by the route, in `float` meters.
 - `duration`: The estimated travel time, in `float` number of seconds.
-- `geometry`: The whole geometry of the route value depending on `overview` parameter, format depending on the `geometries` parameter. See `RouteStep`'s `geometries` field for a parameter documentation.
+- `geometry`: The whole geometry of the route value depending on `overview` parameter, format depending on the `geometries` parameter. See `RouteStep`'s `geometry` field for a parameter documentation.
   
   | overview   | Description                 |
   |------------|-----------------------------|
@@ -346,12 +346,12 @@ step.
 
 - `distance`: The distance of travel from the maneuver to the subsequent step, in `float` meters.
 - `duration`: The estimated travel time, in `float` number of seconds.
-- `geometries`: The unsimplified geometries of the route segment, depending on the `geometries` parameter.
+- `geometry`: The unsimplified geometry of the route segment, depending on the `geometries` parameter.
   
   | geometries |                                                                    |
   |------------|--------------------------------------------------------------------|
   | polyline   | [polyline](https://www.npmjs.com/package/polyline) with precision 5 in [lat,lon] encoding |
-  | geojson    | GeoJSON `LineString` geometries (not wrapped by a GeoJSON feature!)|
+  | geojson    | [GeoJSON `LineString`](http://geojson.org/geojson-spec.html#linestring) (not wrapped by a GeoJSON feature)|
   
 - `name`: The name of the way along which travel proceeds.
 - `mode`: A string signifying the mode of transportation.
