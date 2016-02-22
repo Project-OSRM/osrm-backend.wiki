@@ -382,7 +382,7 @@ step.
   | enter roundabout  | enter roundabout                                           |
   | exit roundabout   | exit roundabout                                            |
 
-- `modifier` indicating a mode of maneuver
+- `modifier` An optional string indicating the mode of the maneuver
 
   | `modifier`        | Description                               |
   |-------------------|-------------------------------------------|
