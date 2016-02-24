@@ -400,6 +400,7 @@ These modifiers indicate a proposed direction symbol. A possible example is merg
   direction of travel immediately before the maneuver.
 - `bearing_after`: The clockwise angle from true north to the
   direction of travel immediately after the maneuver.
+- `exit` and `roundabouts`: In cases of roundabouts, an exit indicates the number of the exit to take. If the field is missing, the roundabout will be the final destination. If the route starts on the roundabout, the roundabout instruction, with appropriate exit number, will be given as the first instruction after the first waypoint.
 
 New properties (potentially depending on `type`) may be introduced in the future without an API version change.
 
