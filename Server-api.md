@@ -13,7 +13,7 @@ Example:
 http://127.0.0.1:5000/nearest?loc=52.4224,13.333086
 ```
 
-The response is returned as JSON object by default. If you call from within Javascript and want to specify a callback function that should be called use the `jsonp={callback name}` parameter.
+The response is returned as JSON object by default. If you call from within Javascript and want to specify a callback function that should be called use the `jsonp={callback name}` parameter. Until **4.9.1** and `output={json|gpx}` parameter was supported, which is now removed.
 
 Each response has the following general structure:
 
@@ -92,7 +92,6 @@ http://{server}/viaroute?loc={lat,lon}&loc={lat,lon}<&loc={lat,lon} ...>
 |loc         |lat,lon                   |Location of the via point                                              |
 |locs        |Encoded polyline          |Location of the via point encoded as [polyline](https://www.npmjs.com/package/polyline) |
 |z           | `0 ... 18` (default)     |Zoom level used for compressing the route geometry accordingly         |
-|output      |`json` (default), `gpx`   |Format of the response                                                 |
 |instructions|`true`, `false` (default) |Return route instructions for each route                               |
 |alt         |`true` (default), `false` |Return an alternative route                                            |
 |geometry    |`true` (default), `false` |Return route geometry                                                  |
