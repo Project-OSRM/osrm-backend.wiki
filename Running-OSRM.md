@@ -110,17 +110,23 @@ OSRM comes with a number of tests using the cucumber framework. Further informat
 
 ## File overview
 
-| File type     | Producer     | Consumer     |         Description                                     |
-|---------------|--------------|--------------|---------------------------------------------------------|
-|`.osrm`        |`osrm-extract`|`osrm-contract`| Original filtered graph data (nodes and edges)          |
-|`.restrictions`|`osrm-extract`|`osrm-contract`| Intermediate representation of turn restrictions        |
-|`.names`       |`osrm-extract`|`osrm-routed` | Street names and index                                  |
-|`.nodes`       |`osrm-contract`|`osrm-routed` | Original graph nodes (compressed geometry)              |
-|`.edges`       |`osrm-contract`|`osrm-routed` | Original graph edges (compressed geometry)              |
-|`.geometry`    |`osrm-contract`|`osrm-routed` | Geometry that was removed from the original graph       |
-|`.hsgr`        |`osrm-contract`|`osrm-routed` | Contraced edge-expanded graph (nodes and edges)         |
-|`.ramIndex`    |`osrm-contract`|`osrm-routed` | Index of the R-Tree to to segment lookups               |
-|`.fileIndex`   |`osrm-contract`|`osrm-routed` | Leaves of the R-Tree that are loaded on-demand to memory|
-|`.core`        |`osrm-contract`|`osrm-routed` | Indicates which nodes of the graph have been contracted |
+| File type            | Producer      | Consumer                      |         Description                                        |
+|----------------------|---------------|-------------------------------|------------------------------------------------------------|
+|`.restrictions`       |`osrm-extract` |Temporary                      | Intermediate representation of turn restrictions           |
+|`.osrm`               |`osrm-extract` |Temporary                      | Original filtered graph data (nodes and edges)             |
+|`.nodes`              |`osrm-extract` |`osrm-contract`, `osrm-routed` | Original graph nodes (compressed geometry)                 |
+|`.enw`                |`osrm-extract` |`osrm-contract`                | Contains the edge weights of the compressed EdgeBasedNodes |
+|`.ebg`                |`osrm-extract` |`osrm-contract`                | Uncontracted edge based graph used as input for contractor |
+|`.edge_segment_lookup`|`osrm-extract` |`osrm-contract`                | Lookup file that translates between OSM ids and internal segment ids. Only created when `--generate-edge-lookup` is passed. |
+|`.edge_penalties`     |`osrm-extract` |`osrm-contract`                | Lookup file contains static edge penalties. Only created when `--generate-edge-lookup` is passed. |
+|`.timestamp`          |`osrm-extract` |`osrm-routed`                  | Contains the timestamps of the OSM extract if the header is set. |
+|`.names`              |`osrm-extract` |`osrm-routed`                  | Street names and index                                     |
+|`.edges`              |`osrm-extract` |`osrm-routed`                  | Original graph edges (compressed geometry)                 |
+|`.geometry`           |`osrm-extract` |`osrm-routed`                  | Geometry that was removed from the original graph          |
+|`.ramIndex`           |`osrm-extract` |`osrm-routed`                  | Index of the R-Tree to to segment lookups                  |
+|`.fileIndex`          |`osrm-extract` |`osrm-routed`                  | Leaves of the R-Tree that are loaded on-demand to memory   |
+|`.level`              |`osrm-contract`|`osrm-contract`                | Cache of the contraction level, speeds up subsequent `osrm-contract` runs |
+|`.hsgr`               |`osrm-contract`|`osrm-routed`                  | Contraced edge-expanded graph (nodes and edges)            |
+|`.core`               |`osrm-contract`|`osrm-routed`                  | Indicates which nodes of the graph have been contracted    |
 
 Only the files consumed by `osrm-routed` need to be conserved after preprocessing.
