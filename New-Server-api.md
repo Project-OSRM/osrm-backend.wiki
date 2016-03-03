@@ -265,7 +265,7 @@ In case of error the following `code`s are supported in addition to the general 
 
 | Type              | Description         |
 |-------------------|---------------------|
-| `NoMatchings`    | No matchings found. |
+| `NoMatch`         | No matchings found. |
 
 All other fields might be undefined.
 
