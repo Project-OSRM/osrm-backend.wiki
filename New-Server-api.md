@@ -173,8 +173,8 @@ In addition to the [general options](#general-options) the following options are
 |sources     |`{index};{index}[;{index} ...]` or `all` (default)|Use location with given index as source.     |
 |destinations|`{index};{index}[;{index} ...]` or `all` (default)|Use location with given index as destination.|
 
-Please not the unlike other array encoded option the length of `sources` and `destinations` can be **smaller or equal**
-to number of locations;
+Unlike other array encoded options, the length of `sources` and `destinations` can be **smaller or equal**
+to number of input locations;
 
 Example:
 
