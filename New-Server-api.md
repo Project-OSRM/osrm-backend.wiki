@@ -37,6 +37,8 @@ Example: 2nd location use the default value for `option`:
 {option}={element};;{element}
 ```
 
+## General options
+
 | Option     | Values                                                 | Description                                      |
 |------------|--------------------------------------------------------|--------------------------------------------------|
 |bearings    |`{bearing};{bearing}[;{bearing} ...]`                   |Limits the search to segments with given bearing in degrees towards true north in clockwise direction. |
@@ -102,7 +104,7 @@ http://{server}/nearest/v1/{profile}/{coordinates}.json?number={number}
 
 Where `coordinates` only supports a single `{longitude},{latitude}` entry.
 
-In addition to the general options outline above the following options are supported for this service:
+In addition to the [general options](#general-options) the following options are supported for this service:
 
 |Option      |Values                        |Description                                         |
 |------------|------------------------------|----------------------------------------------------|
@@ -130,7 +132,7 @@ http://router.project-osrm.org/nearest/v1/driving/13.388860,52.517037?number=3&b
 http://{server}/route/v1/{profile}/{coordinates}?alternative={true|false}&steps={true|false}&geometries={polyline|geojson}&overview={full|simplified|false}
 ```
 
-In addition to the general options outline above the following options are supported for this service:
+In addition to the [general options](#general-options) the following options are supported for this service:
 
 |Option      |Values                                          |Description                                                                |
 |------------|------------------------------------------------|---------------------------------------------------------------------------|
@@ -164,7 +166,7 @@ This computes duration tables for the given locations. Allows for both symmetric
 
 ### Coordinates
 
-In addition to the general options outline above the following options are supported for this service:
+In addition to the [general options](#general-options) the following options are supported for this service:
 
 |Option      |Values                                            |Description                                  |
 |------------|--------------------------------------------------|---------------------------------------------|
@@ -229,7 +231,7 @@ The algorithm might not be able to match all points. Outliers are removed if the
 http://{server}/match/v1/{profile}/{coordinates}?steps={true|false}&geometries={polyline|geojson}&overview={simplified|full|false}
 ```
 
-In addition to the general options outline above the following options are supported for this service:
+In addition to the [general options](#general-options) the following options are supported for this service:
 
 
 |Option      |Values                                          |Description                                                                               |
@@ -276,7 +278,7 @@ multiple trips for each connected component are returned.
 http://{server}/trip/v1/{profile}/{coordinates}?steps={true|false}&geometries={polyline|geojson}&overview={simplified|full|false}
 ```
 
-In addition to the general options outline above the following options are supported for this service:
+In addition to the [general options](#general-options) the following options are supported for this service:
 
 |Option      |Values                                          |Description                                                                |
 |------------|------------------------------------------------|---------------------------------------------------------------------------|
