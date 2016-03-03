@@ -161,6 +161,10 @@ In case of error the following `code`s are supported in addition to the general 
 All other fields might be undefined.
 
 ## Service `table`
+### Request
+```
+http://{server}/table/v1/{profile}/{coordinates}?{sources}=[{elem}...];&destinations=[{elem}...]`
+```
 
 This computes duration tables for the given locations. Allows for both symmetric and asymmetric tables.
 
