@@ -384,6 +384,7 @@ step.
   | ramp              | take a ramp                                                |
   | fork              | fork                                                       |
   | end of road       | road ends in a T intersection                              |
+  | continue          | a turn that follows a road (turn left to stay on ..)       |
   | roundabout        | traverse roundabout, has additional field `exit` with NR   |
 
 - `modifier` An optional string indicating the mode of the maneuver
