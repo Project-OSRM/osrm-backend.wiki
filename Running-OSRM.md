@@ -10,6 +10,7 @@ Note: You must select a profile before running `osrm-extract`. You can select th
 
 ``` BASH
 wget http://download.geofabrik.de/europe/germany/bremen-latest.osm.pbf
+
 ./osrm-extract -p profile.lua bremen-latest.osm.pbf
 ./osrm-contract bremen-latest.osrm
 ./osrm-routed bremen-latest.osrm
@@ -32,6 +33,17 @@ Suppose that you download an OSM data file with the name map.osm (an XML file wi
     ./osrm-extract map.osm
 
 Extracting a file which contains data pertaining to the entire planet will take a few hours, mostly depending on the speed of the harddisks. On a Core i7 with 8GB RAM and (slow) 5400 RPM Samsung SATA hard disks it took about 65 minutes to do so from a PBF formatted planet. Please note that your mileage may vary and the faster your disks and processor the faster it will be. SSDs are certainly an advantage here. Most of the data is kept on disk, because RAM is scarce and extracting the data of a planet file will take up dozens of gigabytes of RAM. Currently about 35 GB or so. The tool is also able to handle bzip2 compressed files as well as PBF files: `./osrm-extract map.osm.bz2` and `./osrm-extract map.osm.pbf` will work fine. PBF is the generally the better choice. Note that preprocessing the planet, i.e. the next step, is much more resource-hungry.
+
+It's best to provide a swapfile so that the out-of-memory situations do not kill OSRM:
+
+```
+fallocate -l 100G /path/to/swapfile
+chmod 600 /path/to/swapfile
+mkswap /path/to/swapfile
+swapon /path/to/swapfile
+```
+
+Note: this does not write 100 GB of zeros. Instead what it does is allocating a certain amount of blocks and just setting the 'uninitialized' flag on them, returning more or less immediately.
 
 External memory accesses are handled by the stxxl library. Although you can run the code without any special configuration you might see a warning similar to `[STXXL-ERRMSG] Warning: no config file found`. Given you have enough free disk space, you can happily ignore the warning or create a config file called `.stxxl` in the same directory where the extractor tool sits. The following is taken from the stxxl manual:
 
