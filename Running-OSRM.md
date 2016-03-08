@@ -42,6 +42,11 @@ Each line of the configuration file describes a disk. A disk description uses th
 disk=full_disk_filename,capacity,access_method
 ```
 
+Example: at the time of writing this (v4.9.1) the demo server uses 250GB stxxl file with the following configuration:
+```
+disk=/path/to/stxxl,250000,syscall
+```
+
 ### Parameters Description
 
 *     full_disk_filename : full disk filename. In order to access disks STXXL uses file access methods. Each disk is respresented as a file. If you have a disk that is mapped in unix to the path /mnt/disk0/, then the correct value for the full_disk_filename would be /mnt/disk0/some_file_name ,
