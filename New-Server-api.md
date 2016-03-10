@@ -380,7 +380,9 @@ step.
   |-------------------|------------------------------------------------------------|
   | turn              | a basic turn into direction of the modifier                |
   | new name          | the road name changes (after a mandatory turn)             |
-  | waypoint          | reached one of the waypoints                               |
+  | depart            | a special waypoint, indicating the departure of the route  |
+  | waypoint          | reached one of the intermediate waypoints                  |
+  | arrive            | a special waypoint, indicating the final destination       |
   | merge             | merge onto a street                                        |
   | ramp              | take a ramp                                                |
   | fork              | fork                                                       |
@@ -410,7 +412,8 @@ These modifiers indicate a proposed direction symbol. A possible example is merg
   direction of travel immediately after the maneuver.
 - `exit` and `roundabouts`: In cases of roundabouts, an exit indicates the number of the exit to take. If the field is missing, the roundabout will be the final destination. If the route starts on the roundabout, the roundabout instruction, with appropriate exit number, will be given as the first instruction after the first waypoint.
 - `exit` for `turn`, `end of road` indicates the number of intersections passed until the turn. This enables instructions like `at the fourth intersection, turn left`
-- 'waypoint' and 'modifiers' all waypoints except the first one (since the start waypoint is opposite to the direction of travel) can offer a direction modifier. If present, the modifier will indicate the relative location of the waypoint to the current path (left, straight (to be interpreted as ahead), or right).
+- 'waypoint'/'depart' and 'modifiers' all waypoints except the first one (since the start waypoint is opposite to the direction of travel) can offer a direction modifier. If present, the modifier will indicate the relative location of the waypoint to the current path (left, straight (to be interpreted as ahead), or right).
+- For the 'arrive' waypoint, if offered, the modifier indicates an additional information similar to the bearing parameter. From the coordinate queried, after reaching the road, you have to turn into the direction of the modifier.
 
 New properties (potentially depending on `type`) may be introduced in the future without an API version change.
 
