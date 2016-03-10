@@ -380,9 +380,8 @@ step.
   |-------------------|------------------------------------------------------------|
   | turn              | a basic turn into direction of the modifier                |
   | new name          | the road name changes (after a mandatory turn)             |
-  | depart            | a special waypoint, indicating the departure of the route  |
-  | waypoint          | reached one of the intermediate waypoints                  |
-  | arrive            | a special waypoint, indicating the final destination       |
+  | depart            | indicates the departure of the leg                         |
+  | arrive            | indicates the destination of the leg                       |
   | merge             | merge onto a street                                        |
   | ramp              | take a ramp                                                |
   | fork              | fork                                                       |
