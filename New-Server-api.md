@@ -374,6 +374,11 @@ step.
 
 #### Properties
 
+- `location`: A `[longitude, latitude]` pair describing the location of the turn.
+- `bearing_before`: The clockwise angle from true north to the
+  direction of travel immediately before the maneuver.
+- `bearing_after`: The clockwise angle from true north to the
+  direction of travel immediately after the maneuver.
 - `type` A string indicating the type of maneuver
   
   | `type`            | Description                                                |
@@ -387,9 +392,9 @@ step.
   | fork              | fork                                                       |
   | end of road       | road ends in a T intersection                              |
   | continue          | a turn that follows a road (turn left to stay on ..)       |
-  | roundabout        | traverse roundabout, has additional field `exit` with NR   |
+  | roundabout        | traverse roundabout, has additional field `exit` with NR if the roundabout is left. |
 
-- `modifier` An optional string indicating the mode of the maneuver
+- `modifier` An optional `string` indicating the direction change of the maneuver.
 
   | `modifier`        | Description                               |
   |-------------------|-------------------------------------------|
@@ -401,20 +406,24 @@ step.
   | slight left       | a slight turn to the left                 |
   | left              | a normal turn to the left                 |
   | sharp left        | a sharp turn to the left                  |
+  
+  The meaning depends on the `type` field.
+    
+  | `type`                 | Description                                                                                                               |
+  |------------------------|---------------------------------------------------------------------------------------------------------------------------|
+  | `turn`                 | `modifier` indicates the change in direction accomplished through the turn                                                |
+  | `depart`/`arrive`      | `modifier` indicates the position of departue point and arrival point in relation to the current direction of travel      |
  
-These modifiers indicate a proposed direction symbol. A possible example is merging onto a highway: While the turn bearings will indicate a slight turn to the right, the actual instruction should indicate a merge to the left. Segregated roads might indicate a sharp turn, where actually we would like to announce a reversal of direction. New maneuver `type` and `modifier` may be introduced in the future without an API version change.
 
-- `location`: A `[longitude, latitude]` pair describing the location of the turn.
-- `bearing_before`: The clockwise angle from true north to the
-  direction of travel immediately before the maneuver.
-- `bearing_after`: The clockwise angle from true north to the
-  direction of travel immediately after the maneuver.
-- `exit` and `roundabouts`: In cases of roundabouts, an exit indicates the number of the exit to take. If the field is missing, the roundabout will be the final destination. If the route starts on the roundabout, the roundabout instruction, with appropriate exit number, will be given as the first instruction after the first waypoint.
-- `exit` for `turn`, `end of road` indicates the number of intersections passed until the turn. This enables instructions like `at the fourth intersection, turn left`
-- 'waypoint'/'depart' and 'modifiers' all waypoints except the first one (since the start waypoint is opposite to the direction of travel) can offer a direction modifier. If present, the modifier will indicate the relative location of the waypoint to the current path (left, straight (to be interpreted as ahead), or right).
-- For the 'arrive' waypoint, if offered, the modifier indicates an additional information similar to the bearing parameter. From the coordinate queried, after reaching the road, you have to turn into the direction of the modifier.
+- `exit` An optional `integer` indicating number of the exit to take. The field exists for the following `type` field:
+  
+  | `type`                 | Description                                                                                                               |
+  |------------------------|---------------------------------------------------------------------------------------------------------------------------|
+  | `roundabout`           | Number of the roundabout exit to take. If exit is `undefined` the destination is on the roundabout.                       |
+  | `turn` or `end of road`| Indicates the number of intersections passed until the turn. Example instruction: `at the fourth intersection, turn left` |
+  
 
-New properties (potentially depending on `type`) may be introduced in the future without an API version change.
+New maneuver `type` and `modifier` and new properties (potentially depending on `type`) may be introduced in the future without an API version change.
 
 ### Waypoint
 
