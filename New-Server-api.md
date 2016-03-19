@@ -135,12 +135,12 @@ http://{server}/route/v1/{profile}/{coordinates}?alternative={true|false}&steps=
 
 In addition to the [general options](#general-options) the following options are supported for this service:
 
-|Option      |Values                                          |Description                                                                |
-|------------|------------------------------------------------|---------------------------------------------------------------------------|
-|uturns      |`{uturn};{uturn}[;{uturn} ...]`                 |Enables/disables u-turn at the location.                                   |
-|alternative |`true` (default), `false`                       |Return an alternative route                                                |
-|steps       |`true` (default), `false`                       |Return route steps for each route leg                                      |
-|geometries  |`polyline` (default), `geojson`                 |Returned route geometry format (influcences overview and per step)         |
+|Option      |Values                                          |Description                                                                    |
+|------------|------------------------------------------------|-------------------------------------------------------------------------------|
+|uturns      |`default` (default), `true`, `false`            |Enables/disables u-turn at the location. Default value depends on the profile. |
+|alternative |`true` (default), `false`                       |Return an alternative route                                                    |
+|steps       |`true` (default), `false`                       |Return route steps for each route leg                                          |
+|geometries  |`polyline` (default), `geojson`                 |Returned route geometry format (influcences overview and per step)             |
 |overview    |`simplified` (default), `full`, `false`         |Add overview geometry either full, simplified according to highest zoom level it could be display on, or not at all.|
 
 |Element     |Values                    |
