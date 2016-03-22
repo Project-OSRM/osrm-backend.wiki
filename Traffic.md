@@ -23,12 +23,12 @@ The from/to ids are OSM node IDs that are directly connected.  To update the spe
 ```
 
 Since this is too slow for big datasets to get meaningful updates cycles, you
-can do a partial contraction using the `--core-factor` parameter.A core factor drastically increases query times. As a result, the alternative-route search is _slowed down_ immensely.  Note that the `viaroute` service calculates alternative routes *by default*, so you should take care to disable them in each request by appending `&alternative=false` to the query.  If you do not, response times will be very slow.
+can do a partial contraction using the `--core` parameter.A core factor drastically increases query times. As a result, the alternative-route search is _slowed down_ immensely.  Note that the `viaroute` service calculates alternative routes *by default*, so you should take care to disable them in each request by appending `&alternative=false` to the query.  If you do not, response times will be very slow.
 .
 
 ```
 ./osrm-extract data.osm.pbf -p profile.lua --generate-edge-lookup
-# about x8 speedup wrt to --core-factor 1.0
+# about x8 speedup wrt to --core 1.0
 ./osrm-contract data.osrm --segment-speed-file updates.csv --core 0.8
 # modify updates.csv
 ./osrm-contract data.osrm --segment-speed-file updates.csv --core 0.8
@@ -39,7 +39,7 @@ For even more speedups use the `--level-cache` option:
 
 ```
 ./osrm-extract data.osm.pbf -p profile.lua --generate-edge-lookup
-# For the first run a core-factor of 1.0 is required
+# For the first run a core of 1.0 is required
 ./osrm-contract data.osrm --segment-speed-file updates.csv --core 1.0
 # modify updates.csv
 ./osrm-contract data.osrm --segment-speed-file updates.csv --core 0.8 --cache-level true`
