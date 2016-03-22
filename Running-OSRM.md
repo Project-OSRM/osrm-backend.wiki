@@ -84,7 +84,7 @@ where map.osrm is the extracted road network and map.osrm.restrictions is a set 
 See also the config files page for additional parameters to configure the extractor.
 ## Running the Engine
 
-If you run the command with the prefix of all the `.osrm.*` files
+If you run the command with the prefix of all the `.osrm` files
 
     ./osrm-routed map.osrm
 
