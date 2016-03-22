@@ -29,9 +29,9 @@ can do a partial contraction using the `--core-factor` parameter.A core factor d
 ```
 ./osrm-extract data.osm.pbf -p profile.lua --generate-edge-lookup
 # about x8 speedup wrt to --core-factor 1.0
-./osrm-contract data.osrm --segment-speed-file updates.csv --core-factor 0.8
+./osrm-contract data.osrm --segment-speed-file updates.csv --core 0.8
 # modify updates.csv
-./osrm-contract data.osrm --segment-speed-file updates.csv --core-factor 0.8
+./osrm-contract data.osrm --segment-speed-file updates.csv --core 0.8
 # Repeat in loop for desired update time
 ```
 
@@ -40,9 +40,9 @@ For even more speedups use the `--level-cache` option:
 ```
 ./osrm-extract data.osm.pbf -p profile.lua --generate-edge-lookup
 # For the first run a core-factor of 1.0 is required
-./osrm-contract data.osrm --segment-speed-file updates.csv --core-factor 1.0
+./osrm-contract data.osrm --segment-speed-file updates.csv --core 1.0
 # modify updates.csv
-./osrm-contract data.osrm --segment-speed-file updates.csv --core-factor 0.8 --cache-level true`
+./osrm-contract data.osrm --segment-speed-file updates.csv --core 0.8 --cache-level true`
 # Repeat in loop for desired update time
 ```
 A level cache should always be generated with a full hierarchy (core=1.0). After this initial generation, any core factor can be specified.
