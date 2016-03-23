@@ -138,7 +138,7 @@ In addition to the [general options](#general-options) the following options are
 |Option      |Values                                          |Description                                                                    |
 |------------|------------------------------------------------|-------------------------------------------------------------------------------|
 |uturns      |`default` (default), `true`, `false`            |Enables/disables u-turn at the location. Default value depends on the profile. |
-|alternative |`true` (default), `false`                       |Return an alternative route                                                    |
+|alternative |`true` (default), `false`                       |Return an alternative route (if one is found)                                                    |
 |steps       |`true` (default), `false`                       |Return route steps for each route leg                                          |
 |geometries  |`polyline` (default), `geojson`                 |Returned route geometry format (influcences overview and per step)             |
 |overview    |`simplified` (default), `full`, `false`         |Add overview geometry either full, simplified according to highest zoom level it could be display on, or not at all.|
@@ -146,6 +146,8 @@ In addition to the [general options](#general-options) the following options are
 |Element     |Values                    |
 |------------|--------------------------|
 |uturn       |`false` (default), `true` |
+
+- even if an alternative route is requested, a result cannot be guaranteed.
 
 ### Response
 
