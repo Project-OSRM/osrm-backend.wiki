@@ -15,23 +15,21 @@ Overview:
 
 # Introduction
 
-Cucumber is the framework we use for writing and running tests. Cucumber is written in Ruby, and is distributed as a Ruby gem. All tests are also written in Ruby using the natural language [Gherkin syntax](https://github.com/cucumber/cucumber/wiki/Gherkin). They run against a compiled version of osrm-backend by using it's commandline tools.
+Cucumber is the framework we use for writing and running tests. We use the [JavaScript port of Cucumber](https://github.com/cucumber/cucumber-js), distributed as an NPM module. All support code and step definitions for the tests are written in JavaScript, and tests are written using the [Gherkin syntax](https://github.com/cucumber/cucumber/wiki/Gherkin). They run against a compiled version of osrm-backend by using its commandline tools.
 
 The test suite currently does not have complete coverage for all osrm-backend functionality, but we are striving for full test coverage.
 
 # Running tests locally
 
-Whenever you are doing a change to osrm-backend, you should run the test suite locally to verify that the test did not include regressions. If your change introduces new or changed behaviour, you need to adjust the test suite accordingly.
+Whenever you are making a change to osrm-backend, you should run the test suite locally to verify that the change does not introduce regressions. If your change introduces new or changed behaviour, you need to adjust the test suite accordingly.
 
 ## Install dependencies
 
 - Have `osrm-backend` built locally as explained [here](https://github.com/Project-OSRM/osrm-backend/wiki/Building-OSRM)
-- Install [ruby](https://www.ruby-lang.org/en/documentation/installation/)
-    - We need at least version 1.9. Some system come with 1.8, so you might need to update
-- Install ruby gems
-    - Once ruby is install you can install gems. We are using [Bundler](http://bundler.io/) as gem package manager
-    - `gem install bundler`
-    - `cd osrm-backend && bundle install`
+- Install Node.js
+    - Tests require Node 4.0+. The [`nvm` project](https://github.com/creationix/nvm) is very helpful for installing and switching between Node versions.
+- Install Node dependencies
+    - Once Node.js 4.0+ is installed you can install modules via `npm`. `npm install` will install all dependencies listed in [`package.json`](https://github.com/Project-OSRM/osrm-backend/blob/develop/package.json), then run `npm link` to link `cucumber` as an executable.
 
 ## Run tests
 
@@ -61,15 +59,15 @@ cucumber -p all -t @weird_bug_7
 
 ### Output
 
-Tests are evaluated by parsing the output returned by `osrm-routed`. Results are shown in the terminal. A passed route will be shown using a green row. A failed row will be shown with two rows: The expected result in a yellow row, followed by the actual result in a grey row.
+Tests are evaluated by parsing the output returned by `osrm-routed`. Results are shown in the terminal. ~A passed route will be shown using a green row. A failed row will be shown with two rows: The expected result in a yellow row, followed by the actual result in a grey row.~
 
-(Note that there's currently an cucumber issue, causing rows below the first failed row to incorrectly be marked as failed.)
+(Note that there's currently an [open cucumber-js issue](https://github.com/cucumber/cucumber-js/issues/534) about implementing formatted diffs)
 
 ### Log files
 
 During the tests, several log files are used:
 
-- Output from `osrm-extract` and `osrm-contract` are redirected to `test/preprocess.log`
+- Output from `osrm-extract` and `osrm-contract` are redirected to `test/preprocessing.log`
 - Output from `osrm-routed` is redirected to `test/osrm-routed.log`
 - Additional information about failed tests is logged to `fail.log`, containing details about the osm data used, the profile, expected and returned routes, as well as actual query and response involved.
 
