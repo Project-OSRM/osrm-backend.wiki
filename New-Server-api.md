@@ -130,7 +130,7 @@ http://router.project-osrm.org/nearest/v1/driving/13.388860,52.517037?number=3&b
 ### Request
 
 ```
-http://{server}/route/v1/{profile}/{coordinates}?alternative={true|false}&steps={true|false}&geometries={polyline|geojson}&overview={full|simplified|false}
+http://{server}/route/v1/{profile}/{coordinates}?alternatives={true|false}&steps={true|false}&geometries={polyline|geojson}&overview={full|simplified|false}
 ```
 
 In addition to the [general options](#general-options) the following options are supported for this service:
@@ -138,7 +138,7 @@ In addition to the [general options](#general-options) the following options are
 |Option      |Values                                          |Description                                                                    |
 |------------|------------------------------------------------|-------------------------------------------------------------------------------|
 |uturns      |`default` (default), `true`, `false`            |Enables/disables u-turn at the location. Default value depends on the profile. |
-|alternative |`true` (default), `false`                       |Return an alternative route (if one is found)                                                    |
+|alternatives|`true` (default), `false`                       |Return an alternatives route                                                   |
 |steps       |`true` (default), `false`                       |Return route steps for each route leg                                          |
 |geometries  |`polyline` (default), `geojson`                 |Returned route geometry format (influcences overview and per step)             |
 |overview    |`simplified` (default), `full`, `false`         |Add overview geometry either full, simplified according to highest zoom level it could be display on, or not at all.|
