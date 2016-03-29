@@ -1,5 +1,9 @@
 ## HTTP API
 
+`osrm-routed` supports only `GET` requests of the form. If you your response size
+exceeds the limits of a simple URL encoding, consider using our [NodeJS bindings](https://github.com/Project-OSRM/node-osrm)
+or using the [C++ library directly](https://github.com/Project-OSRM/osrm-backend/wiki/Library-api).
+
 ### Request
 
 ```
@@ -92,6 +96,8 @@ Where `code` is on one of the strings below or service dependent:
 | `TooBig`          | The request size violates one of the service specific request size restrictions. |
 
 `message` is a **optional** human-readable error message. All other status types are service dependent.
+
+In case of an error the HTTP status code will be `400`. Otherwise the HTTP status code will be `200` and `code` will be `Ok`.
 
 ## Service `nearest`
 
