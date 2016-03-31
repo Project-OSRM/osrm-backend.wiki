@@ -1,13 +1,5 @@
-The demo server, sponsored and hosted by [Karlsruhe Institute of Technology](http://algo2.iti.kit.edu):
+The demo server is reachable at `https://router.project-osrm.org`. It is sponsored by [Mapbox](http://mapbox.com/) and runs on [AWS](https://aws.amazon.com/) in the us-east-1 region on a r3.4xlarge instance.
 
-* 16 Core AMD Opteron 6212
-* 128 GB RAM
-* 2x2TB SATA HDD 7.2K RPM
-* 1x300GB Intel SSD
-* 1GBit/s network connection, 100 Mbit/s network uplink.
+Every day the demo server generates a new datafile from a recent OSM planet file using the code from the [`osrm-backend#develop` branch](https://github.com/Project-OSRM/osrm-backend/tree/develop).
 
-![Server image](http://project-osrm.org/images/server_small.png)
-
-Thanks to Bing for the free USB stick that they handed out at SOTM'EU 2011. Used it as installation stick for Ubuntu. 
-
-![Bing USB stick](http://project-osrm.org/images/install_stick.png)
+Please note the [API Usage Policy](https://github.com/Project-OSRM/osrm-backend/wiki/Api-usage-policy). Especially note that there are no guarantees regarding availability, stability or correctness of results. It's server to demonstrate OSRM, not a production-ready API.
