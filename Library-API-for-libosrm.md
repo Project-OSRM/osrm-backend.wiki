@@ -1,5 +1,3 @@
-# Library API for libosrm
-
 Note: as of OSRM v5 (`rewrite/new-api` branch, to be merged into master in the following weeks).
 
 OSRM can be used as a library (libosrm) via C++ instead of using it through the HTTP interface and `osrm-routed`. This allows for fine-tuning OSRM and has much less overhead. Here is a quick introduction into how to use `libosrm` in the upcoming v5 release.
