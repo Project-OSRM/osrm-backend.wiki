@@ -119,7 +119,7 @@ In addition to the [general options](#general-options) the following options are
 
 ### Response
 
-- `code` if the request was successful `ok` otherwise see the service dependent and general status codes.
+- `code` if the request was successful `Ok` otherwise see the service dependent and general status codes.
 - `waypoints` array of `Waypoint` objects sorted by distance to the input coordinate. Each object has at least the following additional properties:
   - `distance`: Distance in meters to the supplied input coordinate.
 
@@ -157,7 +157,7 @@ In addition to the [general options](#general-options) the following options are
 
 ### Response
 
-- `code` if the request was successful `ok` otherwise see the service dependent and general status codes.
+- `code` if the request was successful `Ok` otherwise see the service dependent and general status codes.
 - `waypoints`: Array of `Waypoint` objects representing all waypoints in order:
 - `routes`: An array of `Route` objects, ordered by descending recommendation rank.
 
@@ -201,7 +201,7 @@ sources=0;5;7&destinations=5;1;4;2;3;6
 
 ### Response
 
-- `code` if the request was successful `ok` otherwise see the service dependent and general status codes.
+- `code` if the request was successful `Ok` otherwise see the service dependent and general status codes.
 - `durations` array of arrays that stores the matrix in row-major order. `durations[i][j]` gives the travel time from
   the i-th waypoint to the j-th waypoint. Values are given in seconds.
 - `sources` array of `Waypoint` objects describing all sources in order
@@ -261,7 +261,7 @@ In addition to the [general options](#general-options) the following options are
 |radius      |`double >= 0` (default 5m)    |
 
 ### Response
-- `code` if the request was successful `ok` otherwise see the service dependent and general status codes.
+- `code` if the request was successful `Ok` otherwise see the service dependent and general status codes.
 - `tracepoints`: Array of `Ẁaypoint` objects representing all points of the trace in order.
   If the trace point was ommited by map matching because it is an outlier, the entry will be `null`.
   Each `Waypoint` object has the following additional properties:
@@ -301,7 +301,7 @@ In addition to the [general options](#general-options) the following options are
 
 ### Response
 
-- `code` if the request was successful `ok` otherwise see the service dependent and general status codes.
+- `code` if the request was successful `Ok` otherwise see the service dependent and general status codes.
 - `waypoints`: Array of `Waypoint` objects representing all waypoints in input order. Each `Waypoint` object has the following additional properties:
   - `trips_index`: Index to `trips` of the sub-trip the point was matched to.
   - `position_index`: Index of the point in the trip.
