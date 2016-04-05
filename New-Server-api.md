@@ -401,6 +401,7 @@ step.
   | end of road       | road ends in a T intersection                              |
   | continue          | a turn that follows a road (turn left to stay on ..)       |
   | roundabout        | traverse roundabout, has additional field `exit` with NR if the roundabout is left. |
+  | rotary            | a larger version of a roundabout, can offer `rotary_name` in addition to the `exit` parameter.  |
 
 
 - `modifier` An optional `string` indicating the direction change of the maneuver.
