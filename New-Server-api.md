@@ -144,8 +144,8 @@ In addition to the [general options](#general-options) the following options are
 |Option      |Values                                          |Description                                                                    |
 |------------|------------------------------------------------|-------------------------------------------------------------------------------|
 |uturns      |`default` (default), `true`, `false`            |Enables/disables u-turn at the location. Default value depends on the profile. |
-|alternatives|`true` (default), `false`                       |Return an alternatives route                                                   |
-|steps       |`true` (default), `false`                       |Return route steps for each route leg                                          |
+|alternatives|`true`, `false` (default)                       |Return an alternatives route                                                   |
+|steps       |`true`, `false` (default)                       |Return route steps for each route leg                                          |
 |geometries  |`polyline` (default), `geojson`                 |Returned route geometry format (influcences overview and per step)             |
 |overview    |`simplified` (default), `full`, `false`         |Add overview geometry either full, simplified according to highest zoom level it could be display on, or not at all.|
 
@@ -295,7 +295,7 @@ In addition to the [general options](#general-options) the following options are
 
 |Option      |Values                                          |Description                                                                |
 |------------|------------------------------------------------|---------------------------------------------------------------------------|
-|steps       |`true` (default), `false`                       |Return route instructions for each trip                                    |
+|steps       |`true`, `false` (default)                       |Return route instructions for each trip                                    |
 |geometries  |`polyline` (default), `geojson`                 |Returned route geometry format (influcences overview and per step)         |
 |overview    |`simplified` (default), `full`, `false`         |Add overview geometry either full, simplified according to highest zoom level it could be display on, or not at all.|
 
