@@ -20,7 +20,7 @@ First script adding repos and install prerequested packages, then enable devtool
     wget -O /etc/yum.repos.d/slc6-devtoolset.repo http://linuxsoft.cern.ch/cern/devtoolset/slc6-devtoolset.repo
 
     #Installing required packages
-    yum -y install gcc-c++ libxml2-devel bzip2-devel protobuf-devel cmake libzip-devel lua-devel protobuf-lite protobuf-lite-devel tbb-devel libzip tbb git pyton python-devel patch openmpi expat-devel --nogpgcheck
+    yum -y install gcc-c++ libxml2-devel bzip2-devel protobuf-devel cmake libzip-devel lua-devel protobuf-lite protobuf-lite-devel tbb-devel libzip tbb git python python-devel patch openmpi expat-devel --nogpgcheck
     yum -y install devtoolset-2 boost-devel --nogpgcheck
     #Enable devtoolset-2 for use GCC 4.8.2
     scl enable devtoolset-2 bash
