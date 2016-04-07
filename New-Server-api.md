@@ -144,7 +144,7 @@ In addition to the [general options](#general-options) the following options are
 |Option      |Values                                          |Description                                                                    |
 |------------|------------------------------------------------|-------------------------------------------------------------------------------|
 |uturns      |`default` (default), `true`, `false`            |Enables/disables u-turn at the location. Default value depends on the profile. |
-|alternatives|`true`, `false` (default)                       |Return an alternatives route                                                   |
+|alternatives|`true`, `false` (default)                       |Search for alternative routes and return as well.\*                            |
 |steps       |`true`, `false` (default)                       |Return route steps for each route leg                                          |
 |geometries  |`polyline` (default), `geojson`                 |Returned route geometry format (influcences overview and per step)             |
 |overview    |`simplified` (default), `full`, `false`         |Add overview geometry either full, simplified according to highest zoom level it could be display on, or not at all.|
@@ -153,7 +153,7 @@ In addition to the [general options](#general-options) the following options are
 |------------|--------------------------|
 |uturn       |`false` (default), `true` |
 
-- even if an alternative route is requested, a result cannot be guaranteed.
+\* Please not that even if an alternative route is requested, a result cannot be guaranteed.
 
 ### Response
 
@@ -337,6 +337,28 @@ Represents a route through (potentially multiple) waypoints.
 
 #### Example
 
+Three input coordinates, `geometry=geojson`, `steps=false`:
+
+```json
+{
+  "distance": 90.,
+  "duration": 300.,
+  "geometry": {"type": "LineString", "coordinates": [[120., 10.], [120.1, 10.], [120.2, 10.], [120.3, 10.]]},
+  "legs": [
+    {
+      "distance": 30.,
+      "duration": 100,
+      steps: []
+    },
+    {
+      "distance": 60.,
+      "duration": 200,
+      steps: []
+    }
+  ]
+}
+```
+
 ### RouteLeg
 
 Represents a route between two waypoints.
@@ -353,6 +375,16 @@ Represents a route between two waypoints.
    | false        | empty array                                                           |
 
 #### Example
+
+With `steps=false`:
+
+```json
+{
+  "distance": 30.,
+  "duration": 100,
+  steps: []
+}
+```
 
 ### RouteStep
 
