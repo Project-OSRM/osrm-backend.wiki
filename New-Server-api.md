@@ -345,7 +345,6 @@ Represents a route between two waypoints.
 
 - `distance`: The distance traveled by this route leg, in `float` meters.
 - `duration`: The estimated travel time, in `float` number of seconds.
-- `summary`: A short, human-readable summary of of the route (e.g., major roads traversed).
 - `steps`: Depends on the `steps` parameter.
    
    | steps        |                                                                       |
