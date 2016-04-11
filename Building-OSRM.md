@@ -1,12 +1,25 @@
 ### General build instructions from source
 
-To download OSRM using git and build it with CMake run the following commands.
+OSRM source is available via git or source archives, and is built with CMake.
 
+#### Git
+To download from Git, run the following commands:
 ```
 git clone https://github.com/Project-OSRM/osrm-backend.git
 cd osrm-backend
 ```
-If you would like to build a specific release (optional), you can list the release tags with `git tag -l` and then checkout a specific tag using `git checkout tags/<tag_name>`
+If you would like to build a specific release (optional), you can list the release tags with `git tag -l` and then checkout a specific tag using `git checkout tags/<tag_name>`.
+
+#### Source Release
+
+OSRM can be built from the source archives available on the [releases page](https://github.com/Project-OSRM/osrm-backend/releases). Example:
+```
+wget wget https://github.com/Project-OSRM/osrm-backend/archive/vX.Y.Z.tar.gz
+tar -xzf vX.Y.Z.tar.gz
+cd osrm-backend-X.Y.Z
+```
+
+#### Building
 ```
 mkdir -p build
 cd build
