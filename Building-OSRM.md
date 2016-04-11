@@ -14,7 +14,7 @@ If you would like to build a specific release (optional), you can list the relea
 
 OSRM can be built from the source archives available on the [releases page](https://github.com/Project-OSRM/osrm-backend/releases). Example:
 ```
-wget wget https://github.com/Project-OSRM/osrm-backend/archive/vX.Y.Z.tar.gz
+wget https://github.com/Project-OSRM/osrm-backend/archive/vX.Y.Z.tar.gz
 tar -xzf vX.Y.Z.tar.gz
 cd osrm-backend-X.Y.Z
 ```
