@@ -32,7 +32,7 @@ CMake accepts several optional parameters.
 
 `-DCMAKE_BUILD_TYPE=Debug` to compile in debug mode. Only needed for development.
 
-`-DWITH_TOOLS=1` to compile any further tools. Usually not needed.
+`-DBUILD_TOOLS=1` to compile any further tools. Usually not needed.
 
 `-DENABLE_JSON_LOGGING=1` to add extensive debug logging to JSON responses. Only needed for development.
 
