@@ -141,17 +141,13 @@ http://{server}/route/v1/{profile}/{coordinates}?alternatives={true|false}&steps
 
 In addition to the [general options](#general-options) the following options are supported for this service:
 
-|Option      |Values                                          |Description                                                                    |
-|------------|------------------------------------------------|-------------------------------------------------------------------------------|
-|uturns      |`default` (default), `true`, `false`            |Enables/disables u-turn at the location. Default value depends on the profile. |
-|alternatives|`true`, `false` (default)                       |Search for alternative routes and return as well.\*                            |
-|steps       |`true`, `false` (default)                       |Return route steps for each route leg                                          |
-|geometries  |`polyline` (default), `geojson`                 |Returned route geometry format (influcences overview and per step)             |
-|overview    |`simplified` (default), `full`, `false`         |Add overview geometry either full, simplified according to highest zoom level it could be display on, or not at all.|
-
-|Element     |Values                    |
-|------------|--------------------------|
-|uturn       |`false` (default), `true` |
+|Option      |Values                                    |Description                                                                    |
+|------------|------------------------------------------|-------------------------------------------------------------------------------|
+|alternatives|`true`, `false` (default)                 |Search for alternative routes and return as well.\*                            |
+|steps       |`true`, `false` (default)                 |Return route steps for each route leg                                          |
+|geometries  |`polyline` (default), `geojson`           |Returned route geometry format (influcences overview and per step)             |
+|overview    |`simplified` (default), `full`, `false`   |Add overview geometry either full, simplified according to highest zoom level it could be display on, or not at all.|
+|continue_straight |`default` (default), `true`, `false`|Forces the route to keep going straight at waypoints and don't do a uturn even if it would be faster. Default value depends on the profile. |
 
 \* Please not that even if an alternative route is requested, a result cannot be guaranteed.
 
