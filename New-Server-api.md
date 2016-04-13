@@ -300,7 +300,7 @@ In addition to the [general options](#general-options) the following options are
 - `code` if the request was successful `Ok` otherwise see the service dependent and general status codes.
 - `waypoints`: Array of `Waypoint` objects representing all waypoints in input order. Each `Waypoint` object has the following additional properties:
   - `trips_index`: Index to `trips` of the sub-trip the point was matched to.
-  - `position_index`: Index of the point in the trip.
+  - `waypoint_index`: Index of the point in the trip.
 - `trips`: An array of `Route` objects that assemble the trace.
 
 In case of error the following `code`s are supported in addition to the general ones:
