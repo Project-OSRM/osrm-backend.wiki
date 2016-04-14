@@ -1,4 +1,6 @@
-# Server API
+# Server API v4 
+
+**NOTE** This API is for OSRM version 4.x and below.  The 5.x API is documented [here](https://github.com/Project-OSRM/osrm-backend/wiki/New-Server-api).  As of 2016-04-08, the `develop` code branch will now give you the 5.x API.  This is the default branch you get if you do a `git clone https://github.com/Project-OSRM/osrm-backend.git`
 
 The HTTP interface provided by `osrm-routed` (partially) implements _HTTP 1.1_ and serves queries much like normal web servers do.
 
