@@ -429,6 +429,7 @@ step.
   | continue          | a turn that follows a road (turn left to stay on ..)       |
   | roundabout        | traverse roundabout, has additional field `exit` with NR if the roundabout is left. |
   | rotary            | a larger version of a roundabout, can offer `rotary_name` in addition to the `exit` parameter.  |
+  | notification      | not an actual turn but a change in the driving conditions. For example the travel mode. |
 
 
 - `modifier` An optional `string` indicating the direction change of the maneuver.
