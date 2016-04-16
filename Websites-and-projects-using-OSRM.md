@@ -17,7 +17,7 @@ It's a Rails app using jQuery, Coffeescript and Backbone.js. OSRM runs on a sepa
 
 ### cycle.travel bicycle route
 http://cycle.travel/map
-Cycle routing for the UK. Custom OSRM installation with elevation and route relation support, bespoke cartography, and ability to export routes as PDF or GPX. Integrated into the wider site for city guide and leisure route guide support.
+Cycle routing for Western Europe and North America. Custom OSRM installation with elevation and route relation support, bespoke cartography, and ability to export routes as PDF or GPX. Integrated into the wider site for city guide and leisure route guide support.
 
 ### Identifying isolated "islands" in the OSM car network.
 http://www.openstreetmap.org/user/DennisL/diary
