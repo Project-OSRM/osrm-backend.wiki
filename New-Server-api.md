@@ -423,20 +423,23 @@ step.
   direction of travel immediately after the maneuver.
 - `type` A string indicating the type of maneuver
   
-  | `type`            | Description                                                |
-  |-------------------|------------------------------------------------------------|
-  | turn              | a basic turn into direction of the modifier                |
-  | new name          | the road name changes (after a mandatory turn)             |
-  | depart            | indicates the departure of the leg                         |
-  | arrive            | indicates the destination of the leg                       |
-  | merge             | merge onto a street                                        |
-  | ramp              | take a ramp                                                |
-  | fork              | fork                                                       |
-  | end of road       | road ends in a T intersection                              |
-  | continue          | a turn that follows a road (turn left to stay on ..)       |
+  | `type`            | Description                                                  |
+  |-------------------|--------------------------------------------------------------|
+  | turn              | a basic turn into direction of the `modifier`                |
+  | new name          | no turn is taken, but the road name changes                  |
+  | depart            | indicates the departure of the leg                           |
+  | arrive            | indicates the destination of the leg                         |
+  | merge             | merge onto a street (e.g. getting on the highway from a ramp |
+  | ramp              | take a ramp to exit a highway                                |
+  | fork              | take the left/right side at a fork depending on `modifier`   |
+  | end of road       | road ends in a T intersection turn in direction of `modifier`|
+  | continue          | Turn in direction of `modifier` to stay on the same road     |
   | roundabout        | traverse roundabout, has additional field `exit` with NR if the roundabout is left. |
   | rotary            | a larger version of a roundabout, can offer `rotary_name` in addition to the `exit` parameter.  |
   | notification      | not an actual turn but a change in the driving conditions. For example the travel mode. |
+
+  Please note that even though there are `new name` and `notification` instructions, the `mode` and `name` can change
+  between all instructions. They only offer a fallback in case nothing else is to report.
 
 
 - `modifier` An optional `string` indicating the direction change of the maneuver.
