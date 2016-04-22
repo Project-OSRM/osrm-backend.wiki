@@ -24,13 +24,9 @@ Check out the [online demo](http://map.project-osrm.org/). To contact us use the
  * [[Data processing timings|Data-processing-timings]]
 4. Documentation
   * [[Profiles]]
-  * `osrm-routed` [[server API|Server-api]]
-  * [[Library API|Library-api]]
-  * [[osrm.7]]
-  * Unix Man Pages
-    * [[osrm-extract.1]]
-    * [[osrm-contract.1]]
-    * [[osrm-routed.1]]
+  * [HTTP API|New-Server-api]] of `osrm-routed` 
+  * [[C++ Library API|Library-api]] of `libosrm`
+  * [[Nodejs Library API|node-osrm-api]] of `node-osrm`
   * Internals
     * [[Graph representation|Graph-representation]]
     * [[Quick start to Code|Quick-start-to-Code]]
