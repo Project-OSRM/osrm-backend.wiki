@@ -3,12 +3,12 @@
 
 | Service     |           Description                                     |
 |-------------|-----------------------------------------------------------|
-| [`route`](#osrm.route)     | shortest path between given coordinates                   |
-| [`nearest`](#osrm.nearest)   | returns the nearest street segment for a given coordinate |
-| [`table`](#osrm.table)     | computes distance tables for given coordinates            |
-| [`match`](#osrm.match)     | matches given coordinates to the road network             |
-| [`trip`](#osrm.trip)      | Compute the shortest round trip between given coordinates |
-| [`tile`](#osrm.tile)      | Return vector tiles containing debugging info             |
+| [`route`](#osrmroute)     | shortest path between given coordinates                   |
+| [`nearest`](#osrmnearest)   | returns the nearest street segment for a given coordinate |
+| [`table`](#osrmtable)     | computes distance tables for given coordinates            |
+| [`match`](#osrmmatch)     | matches given coordinates to the road network             |
+| [`trip`](#osrmtrip)      | Compute the shortest round trip between given coordinates |
+| [`tile`](#osrmtile)      | Return vector tiles containing debugging info             |
 
 ## General options
 
@@ -42,7 +42,7 @@ osrm.route({
 }, (err, result) => {});
 ```
 
-## `OSRM` Contructor
+## `OSRM` Constructor
 
 ### Function
 
