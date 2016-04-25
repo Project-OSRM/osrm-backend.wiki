@@ -5,7 +5,7 @@
 Open Source Routing Machine computes shortest paths in a graph. It was designed to run well with map data from the OpenStreetMap Project. 
 
 * [[General instructions|Running-OSRM]] to get the toolchain up and running.
-* Documentation of the [[server API|Server-api]].
+* Documentation of the [[server API|Server-API-v5,-current]].
 * Projects [[using OSRM|Websites-and-projects-using-OSRM]].
 * See the list of [all wiki pages](https://github.com/DennisOSRM/Project-OSRM/wiki/_pages).
 
@@ -24,7 +24,7 @@ Check out the [online demo](http://map.project-osrm.org/). To contact us use the
  * [[Data processing timings|Data-processing-timings]]
 4. Documentation
   * [[Profiles]]
-  * [[HTTP API|New-Server-api]] of `osrm-routed` 
+  * [[HTTP API|Server-API-v5,-current]] of `osrm-routed` 
   * [[C++ Library API|Library-api]] of `libosrm`
   * [[Nodejs Library API|node-osrm-api]] of `node-osrm`
   * Internals
