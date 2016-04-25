@@ -1,6 +1,6 @@
 # Server API 4.x 
 
-For documentation on the 5.x API, go [here](https://github.com/Project-OSRM/osrm-backend/wiki/New-Server-api).  As of 2016-04-08, the `develop` branch (the default if you clone from Github) will give you the 5.x API.  The demo server will serve both APIs until approximately mid-2016, after which the 4.x API will be shut down.
+For documentation on the 5.x API, go [[here|Server-API-v5,-current]]. As of 2016-04-08, the `master` branch (the default if you clone from Github) will give you the 5.x API.  The demo server will serve both APIs until approximately mid-2016, after which the 4.x API will be shut down.
 
 The HTTP interface provided by `osrm-routed` (partially) implements _HTTP 1.1_ and serves queries much like normal web servers do.
 
