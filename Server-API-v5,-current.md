@@ -426,17 +426,17 @@ step.
   | `type`            | Description                                                  |
   |-------------------|--------------------------------------------------------------|
   | turn              | a basic turn into direction of the `modifier`                |
-  | new name          | no turn is taken, but the road name changes                  |
+  | new name          | no turn is taken, but the road name changes. The Road can take a turn itself, following `modifier`                  |
   | depart            | indicates the departure of the leg                           |
   | arrive            | indicates the destination of the leg                         |
-  | merge             | merge onto a street (e.g. getting on the highway from a ramp |
-  | ramp              | take a ramp to enter/exit a highway                          |
+  | merge             | merge onto a street (e.g. getting on the highway from a ramp) |
+  | ramp              | take a ramp to enter/exit a highway (direction given my `modifier`)                          |
   | fork              | take the left/right side at a fork depending on `modifier`   |
   | end of road       | road ends in a T intersection turn in direction of `modifier`|
   | continue          | Turn in direction of `modifier` to stay on the same road     |
-  | roundabout        | traverse roundabout, has additional field `exit` with NR if the roundabout is left. |
+  | roundabout        | traverse roundabout, has additional field `exit` with NR if the roundabout is left. `the modifier specifies the direction of entering the roundabout` |
   | rotary            | a larger version of a roundabout, can offer `rotary_name` in addition to the `exit` parameter.  |
-  | notification      | not an actual turn but a change in the driving conditions. For example the travel mode. |
+  | notification      | not an actual turn but a change in the driving conditions. For example the travel mode.  If the road takes a turn itself, the `modifier` describes the direction |
 
   Please note that even though there are `new name` and `notification` instructions, the `mode` and `name` can change
   between all instructions. They only offer a fallback in case nothing else is to report.
