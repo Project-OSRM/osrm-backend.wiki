@@ -454,6 +454,8 @@ step.
   | slight left       | a slight turn to the left                 |
   | left              | a normal turn to the left                 |
   | sharp left        | a sharp turn to the left                  |
+
+ The list of turns without a modifier is limited to: depart/arrive. If the source/target location is close enough to the depart/arrival location, no modifier will be given.
   
   The meaning depends on the `type` field.
     
