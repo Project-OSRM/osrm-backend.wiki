@@ -429,7 +429,7 @@ step.
   | new name          | no turn is taken, but the road name changes. The Road can take a turn itself, following `modifier`                  |
   | depart            | indicates the departure of the leg                           |
   | arrive            | indicates the destination of the leg                         |
-  | merge             | merge onto a street (e.g. getting on the highway from a ramp) |
+  | merge             | merge onto a street (e.g. getting on the highway from a ramp, the `modifier specifies the direction of the merge`) |
   | ramp              | take a ramp to enter/exit a highway (direction given my `modifier`)                          |
   | fork              | take the left/right side at a fork depending on `modifier`   |
   | end of road       | road ends in a T intersection turn in direction of `modifier`|
