@@ -30,6 +30,7 @@ Check out the [online demo](http://map.project-osrm.org/). To contact us use the
   * Internals
     * [[Graph representation|Graph-representation]]
     * [[Quick start to Code|Quick-start-to-Code]]
+  * [[Instructions]]
 5. Development
  * [[Coding guidelines|Coding-Standards]]
  * [[Cucumber test suite|Cucumber-Test-Suite]]
