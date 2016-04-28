@@ -129,10 +129,12 @@ Scenario: Zig Zag
 	 | bc    |
 	
 	When I route I should get
-	 | from | to | route |
-	 | a    | c  | ab,bc |
-	 | c    | a  | bc,ab |
+	 | from | to | route    |
+	 | a    | c  | ab,bc,bc |
+	 | c    | a  | bc,ab,ab |
 ```
+
+The final segment of the route appears twice in this response. This is actually desired behaviour. The first part is for a turn onto the segment, the second one is for the arrival operation. The full list of instructions would be `depart`, `new name`, `arrive`. Both the `new name` and `arrive` indicate the same segment, hence the replication of the segment in `route`.
 
 ### Nodes
 
@@ -182,18 +184,18 @@ An OSM file is constructed based on the given nodes, ways and relations, and the
 
 ```gherkin
 	When I route I should get
-	 | from | to | route |
-	 | a    | c  | ab,bc |
-	 | c    | a  | bc,ab |
+	 | from | to | route    |
+	 | a    | c  | ab,bc,bc |
+	 | c    | a  | bc,ab,ab |
 ```
 
 An alternative syntax uses a single `waypoints` column to specify the nodes you want to follow:
 
 ```gherkin
 	When I route I should get
-	 | waypoints | route |
-	 | a,c       | ab,bc | # from a, to b
-	 | a,b,c     | ab,bc | # from a, via b, to c
+	 | waypoints | route    |
+	 | a,c       | ab,bc,bc | # from a, to b
+	 | a,b,c     | ab,bc,bc | # from a, via b, to c
 ```
 
 If you specify more than two waypoints, via points are used.
@@ -207,8 +209,8 @@ In addition to the route itself, you can test for total length or time (or both)
 ```gherkin
 	When I route I should get
 	 | from | to | route | time | distance |
-	 | a    | b  | ab    | 24s  | 100m     |
-	 | c    | d  | cd    | 72s  | 200m     |
+	 | a    | b  | ab,ab | 24s  | 100m     |
+	 | c    | d  | cd,cd | 72s  | 200m     |
 ```
 
 Time is specified in seconds, while length is specified in meters. (Note that OSRM currently quantized length to the nearest 10m, and time to the nearest second)
@@ -221,35 +223,28 @@ You can test the turn instructions by adding a "turns" columns to the test table
 
 ```gherkin
 	When I route I should get
-	 | from | to | route | turns                  |
-	 | a    | c  | ab,bc | head,left,destination  |
-	 | c    | a  | bc,ab | head,right,destination |
+	 | from | to | route    | turns               |
+	 | a    | c  | ab,bc,bc | depart,left,arrive  |
+	 | c    | a  | bc,ab,ab | depart,right,arrive |
 ```
 
-The expected turns are specified using words that correspond to the integer codes that are returned by OSRM:
+The expected turns are specified using words that correspond to the v5 turns and modiffiers that are returned by OSRM:
 
 ```
-0:  none
-1:  straight
-2:  slight_right
-3:  right
-4:  sharp_right
-5:  u_turn
-6:  sharp_left
-7:  left
-8:  slight_left
-9:  via
-10: head
-11: enter_roundabout
-12: leave_roundabout
-13: stay_roundabout
-14: start_end_of_street
-15: destination
-16: enter_contraflow
-17: leave_contraflow
+depart
+arrive
+new name [uturn|sharp right|right|slight right|straight|slight left|left|sharp left]
+continue [uturn|sharp right|right|slight right|straight|slight left|left|sharp left]
+turn [uturn|sharp right|right|slight right|straight|slight left|left|sharp left]
+merge [uturn|sharp right|right|slight right|straight|slight left|left|sharp left]
+ramp [uturn|sharp right|right|slight right|straight|slight left|left|sharp left]
+fork [uturn|sharp right|right|slight right|straight|slight left|left|sharp left]
+end of road [uturn|sharp right|right|slight right|straight|slight left|left|sharp left]
+roundabout[-exit-#]
+rotary[-exit-#]
+roundabout turn [uturn|sharp right|right|slight right|straight|slight left|left|sharp left]
+notification
 ```
-
-Enter_roundabout is special, since OSRM returns a instruction string in the form of `11-2`, where `11` is the actual instruction, and `2` is the exit number. Use a string in the in form `enter_roundabout-2` to test this. OSRM doesn't currently use leave_roundabout.
  
 ### Fuzzy ranges
 
@@ -257,9 +252,9 @@ Fuzzy ranges for expected numerical values can be specified using either a perce
 
 ```gherkin
 	When I route I should get
-	 | from | to | route | distance |
-	 | a    | d  | abcde | 300m +-1 |
-	 | a    | e  | abcde | 700m ~1% |
+	 | from | to | route       | distance |
+	 | a    | d  | abcde,abcde | 300m +-1 |
+	 | a    | e  | abcde,abcde | 700m ~1% |
 ```
 
 ### Comment column
@@ -268,9 +263,9 @@ You can add a comment column by using the column name `#`. The column will be ig
 
 ```gherkin
 	When I route I should get
-	 | from | to | route | time | #                    |
-	 | a    | d  | abcde | 30s  | we're going downhill |
-	 | a    | e  | abcde | 60s  | we're going uphill   |
+	 | from | to | route       | time | #                    |
+	 | a    | d  | abcde,abcde | 30s  | we're going downhill |
+	 | a    | e  | abcde,abcde | 60s  | we're going uphill   |
 ```
 
 ## Lat/Lon Tables
@@ -290,7 +285,7 @@ Lat/lon tables are quite similar to node maps, except the nodes are placed using
 
 		When I route I should get
 		 | from | to | route | distance      |
-		 | c    | d  | cd    | 6028844 ~0.5% |
+		 | c    | d  | cd,cd | 6028844 ~0.5% |
 ```
 
 This is especially useful for testing things related to the Mercator projection and huge distances.
