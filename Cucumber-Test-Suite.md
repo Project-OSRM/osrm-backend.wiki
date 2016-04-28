@@ -240,8 +240,8 @@ merge [uturn|sharp right|right|slight right|straight|slight left|left|sharp left
 ramp [uturn|sharp right|right|slight right|straight|slight left|left|sharp left]
 fork [uturn|sharp right|right|slight right|straight|slight left|left|sharp left]
 end of road [uturn|sharp right|right|slight right|straight|slight left|left|sharp left]
-roundabout[-exit-#]
-rotary[-exit-#]
+roundabout-exit-[#|undefined]
+rotary-exit-[#|undefined]
 roundabout turn [uturn|sharp right|right|slight right|straight|slight left|left|sharp left]
 notification
 ```
