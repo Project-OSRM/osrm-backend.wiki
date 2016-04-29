@@ -1,1 +1,1 @@
-This moved to https://github.com/Project-OSRM/osrm-backend/wiki/Server-API-v5,-current
+This now moved to https://github.com/Project-OSRM/osrm-backend/blob/master/docs/http.md to versioned by OSRM version.
