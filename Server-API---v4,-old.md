@@ -108,7 +108,7 @@ http://{server}/viaroute?loc={lat,lon}&loc={lat,lon}<&loc={lat,lon} ...>
 * `route_geometry` Geometry of the route compressed as [polyline](http://code.google.com/apis/maps/documentation/utilities/polylinealgorithm.html), but with 6 decimals. You can use the `npm` module [polyline](https://www.npmjs.com/package/polyline) to decompress it.
 * `route_instructions` Array containing the instructions for each route segment. Each entry is an array of the following form:
   `[{drive instruction code}, {street name}, {length}, {location index}, {time}, {formated length}, {post-turn direction}, {post-turn azimuth}, {mode}, {pre-turn direction}, {pre-turn azimuth}]`
-  * `driving directions code` integer or string in format `11-{exit_number}` (where `exit_number` is an integer) as defined in the source file [turn\_instructions.hpp](https://github.com/Project-OSRM/osrm-backend/blob/master/data_structures/turn_instructions.hpp).
+  * `driving directions code` integer or string in format `11-{exit_number}` (where `exit_number` is an integer) as defined in the source file [turn\_instructions.hpp](https://github.com/Project-OSRM/osrm-backend/blob/bb49e03435c4f71afbfc2bbbc645af8a8c168bed/data_structures/turn_instructions.hpp).
   * `street name` name of the street as `string`
   * `length` length of the street in meters as `integer`
   * `position` index to the list of coordinates represented by the decoded `route_geometry` as `integer`
