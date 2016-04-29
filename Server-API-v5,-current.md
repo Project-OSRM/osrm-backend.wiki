@@ -76,10 +76,10 @@ http://router.project-osrm.org/route/v1/driving/polyline(ofp_Ik_vpAilAyu@te@g`E)
 
 Every response object has a `code` field.
 
-```
+```json
 {
-code: {code},
-message: {message}
+"code": {code},
+"message": {message}
 }
 ```
 
@@ -337,19 +337,19 @@ Three input coordinates, `geometry=geojson`, `steps=false`:
 
 ```json
 {
-  "distance": 90.,
-  "duration": 300.,
+  "distance": 90.0,
+  "duration": 300.0,
   "geometry": {"type": "LineString", "coordinates": [[120., 10.], [120.1, 10.], [120.2, 10.], [120.3, 10.]]},
   "legs": [
     {
-      "distance": 30.,
-      "duration": 100,
-      steps: []
+      "distance": 30.0,
+      "duration": 100.0,
+      "steps": []
     },
     {
-      "distance": 60.,
-      "duration": 200,
-      steps: []
+      "distance": 60.0,
+      "duration": 200.0,
+      "steps": []
     }
   ]
 }
@@ -383,9 +383,9 @@ With `steps=false`:
 
 ```json
 {
-  "distance": 30.,
-  "duration": 100,
-  steps: []
+  "distance": 30.0,
+  "duration": 100.0,
+  "steps": []
 }
 ```
 
