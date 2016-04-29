@@ -16,7 +16,7 @@ The following options are supported for all methods, except `osrm.tile`.
 
 | Option     | Values                                          | Description                                      |
 |------------|-------------------------------------------------|--------------------------------------------------|
-|coordinates |`array` of `[{lon},{lat}]` elements: `[[{lon},{lat}], ...]` | The coordinates this request will use. |
+|coordinates |`array` of `coordinate` elements: `[{coordinate}, ...]` | The coordinates this request will use. |
 |bearings    |`array` of `bearing` elements: `[{bearing}, ...]`|Limits the search to segments with given bearing in degrees towards true north in clockwise direction. |
 |radiuses    |`array` of `radius` elements: `[{radius}, ...]`  |Limits the search to given radius in meters.      |
 |hints       |`array` of `hint` elements: `[{hint}, ...]`      |Hint to derive position in street network.        |
@@ -25,6 +25,7 @@ Where the elements follow the following format:
 
 | Element    | Values                                                 |
 |------------|--------------------------------------------------------|
+|coordinate  |`array` with `[{lon},{lat}]` values, in decimal degrees |
 |bearing     |`null` or `array` with `[{value},{range}]` `integer 0 .. 360,integer 0 .. 180`  |
 |radius      |`null` or `double >= 0` or `unlimited` (default)        |
 |hint        |Base64 `string`                                         |
