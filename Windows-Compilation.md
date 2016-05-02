@@ -20,7 +20,7 @@ To start compiling following software needs to be installed:
 
 --------------
 
-*Use a stock command prompt, **don't** use a VS2015 command prompt.*
+*Use a stock command prompt, __don't__ use a VS2015 command prompt.*
 
 --------------
 
