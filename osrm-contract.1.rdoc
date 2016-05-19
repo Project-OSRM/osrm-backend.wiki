@@ -1,0 +1,42 @@
+OSRM-CONTRACT(1)           Open Source Routing Machine          OSRM-CONTRACT(1)
+
+
+NAME
+       osrm-contract -  read extracted data and prepare them for osrm-routed
+
+SYNOPSIS
+  osrm-contract <input.osrm> [options]
+
+OPTIONS
+  -v [ --version ]                      Show version
+  -h [ --help ]                         Show this help message
+
+CONFIGURATION
+  -r [ --restrictions ] arg             Restrictions file in .osrm.restrictions
+                                        format
+  -p [ --profile ] arg (="profile.lua") Path to LUA routing profile
+  -t [ --threads ] arg (=4)             Number of threads to use
+  -k [ --core ] arg (=1)                Percentage of the graph (in vertices)
+                                        to contract [0.1]
+DESCRIPTION
+  The osrm-contract tool takes the .osrm and .osrm.restrictions files generated 
+  by osrm-extract and creates the precomputed files required to run the
+  osrm-routed server:
+  .osrm.edges, .osrm.fileIndex, .osrm.hsgr, .osrm.names, .osrm.nodes and
+  .osrm.ramIndex.
+  If the .osrm and .osrm.restrictions files are located in the same folder, you
+  only need to pass the .osrm file, and the .osrm.restrictions file will be found
+  automatically. If the restrictions file is located elsewhere, you can point to
+  it manually using the --restrictions option.
+  Preparation is controlled by an OSRM profile, written in the LUA script
+  language.
+  The output files will be placed in the current working directory, and will use
+  the same basename as the input file. Output files will be placed in the current
+  working directory, and will replace existing files with the same name without
+  warning.
+
+SEE ALSO
+  osrm(7), osrm-extract(1), osrm-routed(1)
+
+
+osrm-contract                     October 18, 2013                 OSRM-CONTRACT(1)
