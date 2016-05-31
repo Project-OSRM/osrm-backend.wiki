@@ -1,3 +1,7 @@
+Note: as of April 2016 we no longer support Windows.
+See https://lists.openstreetmap.org/pipermail/osrm-talk/2016-May/001214.html
+
+
 #### Ready to use `Release` binaries are [available here](http://build.project-osrm.org)
 Currently `Debug` binaries are out of date.
 
