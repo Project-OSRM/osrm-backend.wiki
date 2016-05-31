@@ -16,7 +16,6 @@ Check out the [online demo](http://map.project-osrm.org/). To contact us use the
  * [[Running|Running-OSRM]]
  * Setup [[on EC2|Building-and-Running-OSRM-on-EC2]]
  * Deployment [[using Chef|Deployment-using-Chef]]
- * Monitoring using a [Nagios plugin](https://github.com/rodo/nagios-plugins-osrm)
  * Configuring and using [[Shared Memory|Configuring-and-using-Shared-Memory]]
  * [[Integrating third party raster data|Integrating third party raster data]]
 2. The public demo server
