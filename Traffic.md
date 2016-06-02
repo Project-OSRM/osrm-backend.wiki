@@ -42,7 +42,7 @@ For even more speedups use the `--level-cache` option:
 # For the first run a core of 1.0 is required
 ./osrm-contract data.osrm --segment-speed-file updates.csv --core 1.0
 # modify updates.csv
-./osrm-contract data.osrm --segment-speed-file updates.csv --core 0.8 --cache-level true
+./osrm-contract data.osrm --segment-speed-file updates.csv --core 0.8 --level-cache true
 # Repeat in loop for desired update time
 ```
 A level cache should always be generated with a full hierarchy (core=1.0). After this initial generation, any core factor can be specified.
