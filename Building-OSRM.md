@@ -97,12 +97,11 @@ Your need to specify your boost location for cmake, e.g.:
 In order to run the binaries I specify the LD_LIBRARY_PATH.
 Example:
 
-        LD_LIBRARY_PATH=/home/miguel/boost/boost-1.53/lib/ ./osrm-extract  ~/data/osm/germany.osm 
-
-
+        LD_LIBRARY_PATH=/home/miguel/boost/boost-1.53/lib/ ./osrm-extract  ~/data/osm/germany.osm
 
 
 ### Debian Wheezy
+
 There have been reports that compilation has worked on debian "Wheezy". 
 
 The last release working on Debian Wheezy without compiling gcc is [4.4.0](https://github.com/Project-OSRM/osrm-backend/releases/tag/v4.4.0)
@@ -116,7 +115,10 @@ To compile on Debian you will probably need to install the following dependencie
     liblua5.1-0-dev libluabind-dev pkg-config libtbb-dev libboost-test-dev \
     libprotobuf-dev libosmpbf-dev
 
+In addition, you need a more recent CMake version (2.8.11+).
+
 ### Debian Jessie
+
 Use the following command to install the dependencies (git is used to fetch the source):
 
     sudo apt-get install git g++ cmake libboost-dev libboost-filesystem-dev libboost-thread-dev \
@@ -124,6 +126,8 @@ Use the following command to install the dependencies (git is used to fetch the 
     zlib1g-dev libzip-dev libgomp1 liblua5.1-0-dev \
     libluabind-dev pkg-config libgdal-dev libboost-program-options-dev libboost-iostreams-dev \
     libboost-test-dev libtbb-dev libexpat1-dev
+
+In addition, you need a more recent CMake version (2.8.11+).
 
 ###Ubuntu
 
