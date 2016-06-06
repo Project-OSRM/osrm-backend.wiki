@@ -20,6 +20,6 @@ SET(CMAKE_FIND_ROOT_PATH_MODE_INCLUDE ONLY)
 To compile only `osrm-routed` configure and build:
 ```
 mkdir build && cd build
-cmake -DNOLTO=ON -DSTATIC_LIBSTDCXX=ON -DROUTED_STANDALONE=ON -DCMAKE_TOOLCHAIN_FILE=cmake.armv7 -DCMAKE_BUILD_TYPE=Release ..
+LDFLAGS=-static-libstdc++ cmake -DNOLTO=ON -DROUTED_STANDALONE=ON -DCMAKE_TOOLCHAIN_FILE=~/Downloads/osrm/armv7/cmake.armv7 -DCMAKE_BUILD_TYPE=Release ..
 make osrm-routed
 ```
