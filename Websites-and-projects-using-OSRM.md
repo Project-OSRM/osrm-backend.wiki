@@ -19,6 +19,9 @@ It's a Rails app using jQuery, Coffeescript and Backbone.js. OSRM runs on a sepa
 http://cycle.travel/map
 Cycle routing for Western Europe and North America. Custom OSRM installation with elevation and route relation support, bespoke cartography, and ability to export routes as PDF or GPX. Integrated into the wider site for city guide and leisure route guide support.
 
+### routeyou.com
+The community website RouteYou.com offers different routing profiles (hiking, cycling, ...) made possible by OSRM
+
 ### Identifying isolated "islands" in the OSM car network.
 http://www.openstreetmap.org/user/DennisL/diary
 OSRM is used to identify isolated "islands" in the OSM car network. The layer can be viewed in GeoFabrik's OSM Inspector tool, as well as on the OSRM map page.
