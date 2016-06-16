@@ -20,6 +20,7 @@ http://cycle.travel/map
 Cycle routing for Western Europe and North America. Custom OSRM installation with elevation and route relation support, bespoke cartography, and ability to export routes as PDF or GPX. Integrated into the wider site for city guide and leisure route guide support.
 
 ### routeyou.com
+http://www.routeyou.com/route/planner
 The community website RouteYou.com offers different routing profiles (hiking, cycling, ...) made possible by OSRM
 
 ### Identifying isolated "islands" in the OSM car network.
