@@ -127,7 +127,6 @@ Use the following command to install the dependencies (git is used to fetch the 
     libluabind-dev pkg-config libgdal-dev libboost-program-options-dev libboost-iostreams-dev \
     libboost-test-dev libtbb-dev libexpat1-dev
 
-In addition, you need a more recent CMake version (2.8.11+).
 
 ###Ubuntu
 
