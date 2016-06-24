@@ -1,4 +1,5 @@
 # Building for ARMv7
+Tested with [05dc415](//github.com/Project-OSRM/osrm-backend/commit/05dc415aba16848157e028a467ccb46b6de54b46), gcc-5.3.0-arm-v7 and boost 1.60
 
 ### Toolchain file
 Create CMake toolchain file, for example (`cmake.armv7`):
@@ -20,6 +21,6 @@ SET(CMAKE_FIND_ROOT_PATH_MODE_INCLUDE ONLY)
 To compile only `osrm-routed` configure and build:
 ```
 mkdir build && cd build
-LDFLAGS=-static-libstdc++ cmake -DNOLTO=ON -DROUTED_STANDALONE=ON -DCMAKE_TOOLCHAIN_FILE=~/Downloads/osrm/armv7/cmake.armv7 -DCMAKE_BUILD_TYPE=Release ..
+LDFLAGS=-static-libstdc++ cmake -DENABLE_LTO=OFF -DCMAKE_TOOLCHAIN_FILE=~/arm-cortex_a9-linux-gnueabi/cmake.armv7 -DCMAKE_BUILD_TYPE=Release ..
 make osrm-routed
 ```
