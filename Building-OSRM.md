@@ -146,11 +146,6 @@ To be able to compile tools:
 
 `brew install GDAL`
 
-To be able to run cucumber tests:
-
-    gem install bundler
-    bundle install     #must be run from the OSRM root folder
-
 ### SLES 11 SP3
 
 save following as script and run:
