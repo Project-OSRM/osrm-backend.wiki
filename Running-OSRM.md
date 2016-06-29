@@ -146,5 +146,8 @@ OSRM comes with a number of tests using the cucumber framework. Further informat
 |`.hsgr`               |`osrm-contract`|`osrm-routed`                  | Contraced edge-expanded graph (nodes and edges)            |
 |`.core`               |`osrm-contract`|`osrm-routed`                  | Indicates which nodes of the graph have been contracted    |
 |`.icd`                 | `osrm-extract` | `osrm-routed`               | Data used to generate representations of all intersections for routing steps. |
+|`.datasource_indexes`              | |`osrm-routed` |                 |
+|`.datasource_names`              | |`osrm-routed` |                 |
+
 
 Only the files consumed by `osrm-routed` need to be conserved after preprocessing.
