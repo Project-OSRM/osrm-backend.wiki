@@ -11,6 +11,8 @@ First, we are going to raise the system limits. Second, we are going to raise th
 System Limits
 ---
 
+#### Linux
+
 Append the following lines to `/etc/sysctl.conf`:
 
 ```Txt
@@ -22,6 +24,18 @@ and then run `sysctl -p` with super-user privileges. Then check if settings were
 
 ```
 $ ipcs -lm
+
+#### OS X
+
+On Mac OS X, add the following to `/etc/sysctl.conf`:
+
+```
+kern.sysv.shmmax=1073741824
+kern.sysv.shmall=262144
+```
+
+Then reboot.
+
 
 ------ Shared Memory Limits --------
 max number of segments = 4096
