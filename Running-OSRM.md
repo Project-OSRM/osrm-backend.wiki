@@ -89,7 +89,7 @@ If you run the command with the prefix of all the `.osrm` files
     ./osrm-routed map.osrm
 
 it will pick up all dependent files - assuming they are in the same directory. Please note the actual `.osrm` file is only a itermediate file and is not needed for running the server.
-You can access the API on `localhost:5000`. See the [server API](https://github.com/Project-OSRM/osrm-backend/wiki/Server-api) for details on how to use it.
+You can access the API on `localhost:5000`. See the [server API](https://github.com/Project-OSRM/osrm-backend/blob/master/docs/http.md) for details on how to use it.
 
 If you run
 
