@@ -1,4 +1,4 @@
-Note: as of April 2016 we no longer support Windows.
+Note: as of April 2016 Windows builds may or may not work.
 See https://lists.openstreetmap.org/pipermail/osrm-talk/2016-May/001214.html
 
 
