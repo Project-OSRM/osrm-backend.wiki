@@ -10,6 +10,7 @@ edge weight updates. For convenience, updates can be specified in a csv file; ea
 25296,25295,24
 34491,34494,3
 ```
+_Every line should be a restriction, an empty line will result in an Segment speed file updates.csv malformed error_
 
 The from/to ids are OSM node IDs that are directly connected.  To update the speed for an entire way, you must list each node pair along the way in the CSV file.  Note that order is important, to update both directions for connected nodes A and B, you must list `A,B,new_speed_forward` and `B,A,new_speed_backward`.
 
