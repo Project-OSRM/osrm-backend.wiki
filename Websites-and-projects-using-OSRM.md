@@ -72,3 +72,6 @@ Use its own map data source. OSRM as routing engine and Backend layout with addi
 
 ### Naviki
 https://www.naviki.org Worldwide bicycle routing with different profiles.
+
+### NNNOW.com
+https://www.nnnow.com/store-locator Find Nearby stores
