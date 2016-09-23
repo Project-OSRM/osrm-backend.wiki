@@ -24,6 +24,7 @@ and then run `sysctl -p` with super-user privileges. Then check if settings were
 
 ```
 $ ipcs -lm
+```
 
 #### OS X
 
@@ -36,7 +37,7 @@ kern.sysv.shmall=262144
 
 Then reboot.
 
-
+```
 ------ Shared Memory Limits --------
 max number of segments = 4096
 max seg size (kbytes) = 18014398509481983
