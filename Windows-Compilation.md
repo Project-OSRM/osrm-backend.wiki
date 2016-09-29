@@ -6,7 +6,7 @@ See https://lists.openstreetmap.org/pipermail/osrm-talk/2016-May/001214.html
 Currently `Debug` binaries are out of date.
 
 If you plan to run the binaries on a machine without Visual Studio 2015 installed you need the latest `Microsoft Visual C++ 2015 Redistributable` (currently `Update 3`):
-https://www.microsoft.com/en-us/download/details.aspx?id=52982
+https://www.microsoft.com/en-us/download/details.aspx?id=48145
 
 ----
 
