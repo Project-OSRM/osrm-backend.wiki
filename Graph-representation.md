@@ -78,3 +78,7 @@ Graph _nodes_ represents a specific direction (forward or backward) of an OSM se
 
 ### Graph Edge
 Graph _edges_ connect graph nodes, and thus represent transitioning from moving in a specific direction of one OSM segment, to moving in a specific direction of another (or the same) OSM segment. The transition can be either via a turn from one way onto another way, doing a u-turn, or moving from segment to segment along the same way.
+
+Here's an image that shows the basic changes in the graph leading up to the edge-based graph.  Some details (bidirectional edges) are ignored for the sake of simplicity:
+
+![text16557](https://cloud.githubusercontent.com/assets/1892250/19296198/1de51b4a-8ff7-11e6-8339-31eb6361338a.png)
