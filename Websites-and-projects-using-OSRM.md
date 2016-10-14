@@ -6,6 +6,10 @@ Are you using OSRM for a website or otherwise? Then add your project here!
 http://map.project-osrm.org/
 Worldwide routing with updated every 12 hours.
 
+### StopByStop
+https://www.stopbystop.com/
+US Highway exits, restaurants and gas stations along the way.
+
 ### Mapbox Directions
 http://mapbox.com
 Worldwide routing for walking or by car. Fresh data every 6 hours.
