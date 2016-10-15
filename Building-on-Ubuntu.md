@@ -2,9 +2,9 @@ Note: the most common installation issue is a mismatch in Lua version Luabind wa
 
 ### Ubuntu 16.04
 
-    sudo apt-get install build-essential git cmake pkg-config \
+    sudo apt install build-essential git cmake pkg-config \
     libbz2-dev libstxxl-dev libstxxl1v5 libxml2-dev \
-    libzip-dev libboost-all-dev lua5.2 liblua5.2-0-dev libluabind-dev libtbb-dev
+    libzip-dev libboost-all-dev lua5.2 liblua5.2-dev libluabind-dev libtbb-dev
 
 ### Ubuntu 15.10
 
