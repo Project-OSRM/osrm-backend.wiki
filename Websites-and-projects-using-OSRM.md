@@ -79,3 +79,6 @@ https://www.naviki.org Worldwide bicycle routing with different profiles.
 
 ### NNNOW.com
 https://www.nnnow.com/store-locator Find Nearby stores
+
+### Heytaxi.ma
+https://heytaxi.ma Taxi ride share in Morocco
