@@ -1,6 +1,6 @@
 # Traffic updates
 
-Biggest feature in OSRM `4.9.0` is experimental support of traffic data. This
+OSRM has experimental support of traffic data, as of 4.9.0. This
 is achieved by providing `osrm-contract` with an additional file that specifies
 edge weight updates. For convenience, updates can be specified in a csv file; each line has to follow the format `from_osm_id,to_osm_id,edge_speed_in_km_h`.
 
@@ -12,7 +12,9 @@ edge weight updates. For convenience, updates can be specified in a csv file; ea
 ```
 _Every line should be a restriction, an empty line will result in an Segment speed file updates.csv malformed error_
 
-The from/to ids are OSM node IDs that are directly connected.  To update the speed for an entire way, you must list each node pair along the way in the CSV file.  Note that order is important, to update both directions for connected nodes A and B, you must list `A,B,new_speed_forward` and `B,A,new_speed_backward`.
+The from/to ids are OSM node IDs that are directly connected.  To update the speed for an entire way, you must list each
+node pair along the way in the CSV file.  Note that order is important, to update both directions for connected nodes A
+and B, you must list `A,B,new_speed_forward` and `B,A,new_speed_backward`.
 
 
 ```
@@ -47,3 +49,23 @@ For even more speedups use the `--level-cache` option:
 # Repeat in loop for desired update time
 ```
 A level cache should always be generated with a full hierarchy (core=1.0). After this initial generation, any core factor can be specified.
+
+# Turn data
+OSRM also supports updating penalties applied to turn maneuvers. This
+is achieved by providing `osrm-contract` with an additional file that specifies
+turn penalty updates. For convenience, updates can be specified in a csv file; 
+each line has to follow the format `from_osm_id,via_osm_id,to_osm_id,penalty_in_secs`.
+
+```
+138334372,15739272,138334381,0.13
+15337331,13035445,138214289,1.27,
+137304004,15903737,15903725,0.73,
+138708033,13294070,134814059,-0.07
+```
+_Every line should be a penalty, an empty line will result in an turn penalty file malformed error_
+
+```
+./osrm-extract data.osm.pbf -p profile.lua --generate-edge-lookup
+./osrm-contract data.osrm --turn-penalty-file penalties.csv
+```
+
