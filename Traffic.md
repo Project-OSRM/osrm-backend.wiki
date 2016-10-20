@@ -50,11 +50,12 @@ For even more speedups use the `--level-cache` option:
 ```
 A level cache should always be generated with a full hierarchy (core=1.0). After this initial generation, any core factor can be specified.
 
-# Turn data
-OSRM also supports updating penalties applied to turn maneuvers. This
-is achieved by providing `osrm-contract` with an additional file that specifies
-turn penalty updates. For convenience, updates can be specified in a csv file; 
-each line has to follow the format `from_osm_id,via_osm_id,to_osm_id,penalty_in_secs`.
+# Turn penalty data
+OSRM also supports updating penalties applied to turn maneuvers for more realistic
+modelling of turn maneuvers. This is achieved by providing `osrm-contract` with an
+additional file that specifies turn penalty updates. For convenience, updates can be
+specified in a csv file.
+Each line has to follow the format `from_osm_id,via_osm_id,to_osm_id,penalty_in_secs`.
 
 ```
 138334372,15739272,138334381,0.13
