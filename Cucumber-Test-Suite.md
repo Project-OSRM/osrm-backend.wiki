@@ -140,6 +140,8 @@ The final segment of the route appears twice in this response. This is actually 
 
 Under 'Given the node map', the node map is constructed using the pipe character `|` to space nodes. The node map can have any size you want, but must be rectangular. Each node must be specified by a letter `a-z`. Only one node can exists at each location, and a node can only be present once on the map.
 
+When we generate the `.osm` file for the test case from the node map, node IDs are assigned, starting at 1, in left-to-right, top-to-bottom order.  In the example above, a=1, c=2, b=3.
+
 You can add OSM tags to nodes by adding using a `And the nodes` table:
 
 ```gherkin
@@ -288,7 +290,7 @@ Lat/lon tables are quite similar to node maps, except the nodes are placed using
 		 | c    | d  | cd,cd | 6028844 ~0.5% |
 ```
 
-This is especially useful for testing things related to the Mercator projection and huge distances.
+This is especially useful for testing things related to the Mercator projection and huge distances.  In this case, node IDs are assigned in the `.osm` file in top-to-bottom order.  In the example above, c=1, d=2.
 
 ## Routability Tables
 
