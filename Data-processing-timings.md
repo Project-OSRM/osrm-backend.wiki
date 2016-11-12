@@ -1,3 +1,5 @@
+**NOTE**: these numbers are outdated for current OSRM, the memory needs are currently much higher.
+
 ### User-Contributed Stories
 
 Hardware:
