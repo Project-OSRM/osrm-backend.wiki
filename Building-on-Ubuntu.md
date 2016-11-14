@@ -19,12 +19,24 @@ Note: the most common installation issue is a mismatch in Lua version Luabind wa
     libbz2-dev libstxxl-dev libstxxl1 libxml2-dev \
     libzip-dev libboost-all-dev lua5.2 liblua5.2-0-dev libluabind-dev libtbb-dev
 
+### Ubuntu 14.04
 
-### Ubuntu 14.04+
+You have to update your compiler gcc 4.8 which ships per default is too old for C++14:
 
-    sudo apt-get install build-essential git cmake pkg-config \
-    libbz2-dev libstxxl-dev libstxxl1 libxml2-dev \
-    libzip-dev libboost-all-dev lua5.2 liblua5.2-dev libluabind-dev libtbb-dev
+    sudo apt-get install software-properties-common
+    sudo add-apt-repository ppa:ubuntu-toolchain-r/test
+    sudo apt-get update
+    sudo apt-get install g++-6 gcc-6 build-essential git wget cmake pkg-config libbz2-dev libstxxl-dev libstxxl1 libxml2-dev libzip-dev libboost-all-dev lua5.2 liblua5.2-dev libluabind-dev libtbb-dev
+
+and either export the new compiler per session
+
+    export CPP=cpp-6 CC=gcc-6 CXX=g++-6
+
+or set it globally
+
+    sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-6 20
+    sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-6 20
+    sudo update-alternatives --install /usr/bin/cpp cpp /usr/bin/cpp-6 20
 
 ### Earlier Ubuntu versions
 
