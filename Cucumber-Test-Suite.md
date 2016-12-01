@@ -67,9 +67,8 @@ Tests are evaluated by parsing the output returned by `osrm-routed`. Results are
 
 During the tests, several log files are used:
 
-- Output from `osrm-extract` and `osrm-contract` are redirected to `test/preprocessing.log`
+- Output from `osrm-extract` and `osrm-contract` are redirected to one file located at`test/logs/path/to/test.feature/hash/name_of_test.log`
 - Output from `osrm-routed` is redirected to `test/osrm-routed.log`
-- Additional information about failed tests is logged to `fail.log`, containing details about the osm data used, the profile, expected and returned routes, as well as actual query and response involved.
 
 # Tests explained
 
