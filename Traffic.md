@@ -59,8 +59,8 @@ Each line has to follow the format `from_osm_id,via_osm_id,to_osm_id,penalty_in_
 
 ```
 138334372,15739272,138334381,0.13
-15337331,13035445,138214289,1.27,
-137304004,15903737,15903725,0.73,
+15337331,13035445,138214289,1.27
+137304004,15903737,15903725,0.73
 138708033,13294070,134814059,-0.07
 ```
 _Every line should be a penalty, an empty line will result in an turn penalty file malformed error_
