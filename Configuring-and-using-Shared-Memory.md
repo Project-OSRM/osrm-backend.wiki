@@ -88,13 +88,13 @@ If there is insufficient available RAM (or not enough space configured), you wil
 
 In this case, data will be swapped to a cache on disk, and you will still be able to run queries. But note that caching comes at the prices of disk latency.
 
-You will also see this error message, if you are lacking the `CAP_IPC_LOCK` capability for system-wide memory locking. In this case granting the capability manually helps:
+You will also see an error message, if you are lacking the `CAP_IPC_LOCK` capability for system-wide memory locking. In this case granting the capability manually helps:
 
 ```bash
-$ sudo setcap "cap_ipc_lock=ep" osrm-routed
+$ sudo setcap "cap_ipc_lock=ep" `which osrm-datastore`
 
-$ getcap osrm-routed
-osrm-routed = cap_ipc_lock+ep
+$ sudo getcap `which osrm-datastore`
+osrm-datastore = cap_ipc_lock+ep
 ```
 
 Starting the routing process and pointing it to shared memory is also very, very easy:
