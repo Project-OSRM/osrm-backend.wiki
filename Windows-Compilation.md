@@ -12,7 +12,7 @@ https://www.microsoft.com/en-us/download/details.aspx?id=48145
 
 To start compiling following software needs to be installed:
 
-1. Latest `Visual Studio 2015 Update 3` (Community or better) - **MSVC full version 190024210, earlier versions are not supported**
+1. Latest `Visual Studio 2015 Update 3` (Community or better, MSVC full version 190024210) - **earlier versions are not supported**
  - https://www.visualstudio.com/en-us/downloads/download-visual-studio-vs.aspx
 2. Git for Windows:
  - https://git-scm.com/
