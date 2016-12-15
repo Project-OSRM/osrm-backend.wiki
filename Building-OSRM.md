@@ -38,51 +38,6 @@ CMake accepts several optional parameters.
 
 `-DENABLE_JSON_LOGGING=1` to add extensive debug logging to JSON responses. Only needed for development.
 
-### Red Hat Enterprise Linux, Fedora, or CentOS
-See [this](https://github.com/Project-OSRM/osrm-backend/issues/437) issue about CentOS/RHEL 6 compiler versions.
-
-See [this](https://github.com/Project-OSRM/osrm-backend/issues/1942) issue about Fedora and Lua 5.3.
-
-See [this](https://github.com/Project-OSRM/osrm-backend/wiki/Bulding-OSRM-backend-on-CentOS-6) page to install osrm-backend on Centos 6.
-
-If compiling on Red Hat Enterprise Linux, Fedora, or CentOS then you will need to enable the EPEL repositories in order to satisfy dependencies.
-
-To compile on Fedora 14 you will need to first install at least the following dependencies:
-
-`yum install gcc-c++ libxml2-devel stxxl-devel boost-devel bzip2-devel cmake`
-
-To compile on Fedora 15 you will need to first install the following dependencies:
-
-`yum install gcc-c++ libxml2-devel stxxl-devel boost-devel boost-regex bzip2-devel libzip-devel`
-
-To compile on Fedora 20 you will need to first install the following dependencies:
-
-`sudo yum install git cmake gcc-c++`
-
-```
-sudo yum install libxml2-devel boost-devel boost-regex bzip2-devel \
-     libzip-devel stxxl-devel \
-     lua.x86_64 lua-devel.x86_64 luajit.x86_64 luajit-devel.x86_64 \
-     luabind.x86_64 luabind-devel.x86_64 expat expat-devel tbb tbb-devel
-```
-
-Finally, follow the installation of Project-OSRM:
-
-```
-git clone https://github.com/DennisOSRM/Project-OSRM.git
-mkdir –p Project-OSRM/build
-cd Project-OSRM/build
-cmake ..
-make
-sudo make install
-```
-To compile on Cent OS 6 / RHEL 6 you will need to first install the following dependencies:
-
-`yum install gcc-c++ libxml2-devel boost-devel bzip2-devel cmake`
-
-stxxl-devel is not available in the repositories for these distributions a the time of writing, and must be obtained separately. It needs to be manually downloaded, extracted and installed on your system (clear instructions can be found in the stxxl documentation). You then need to specify the location of your stxxl installation when you use cmake using the `-DSTXXL_LIBRARY=/somewhere/libstxxl.a` flag (see above).
-
-OSRM cannot be compiled on RHEL 5 / CentOS 5 without manually compiling a recent version of libboost.
 
 ### Debian Squeeze
 
@@ -114,7 +69,7 @@ To compile on Debian you will probably need to install the following dependencie
     libxml2-dev libbz2-dev zlib1g-dev libzip-dev libboost-filesystem-dev \
     libboost-thread-dev libboost-system-dev libboost-regex-dev libboost-program-options-dev \
     libboost-iostreams-dev libgomp1 \
-    liblua5.1-0-dev libluabind-dev pkg-config libtbb-dev libboost-test-dev \
+    liblua5.1-0-dev pkg-config libtbb-dev libboost-test-dev \
     libprotobuf-dev libosmpbf-dev
 
 In addition, you need a more recent CMake version (2.8.11+).
@@ -126,7 +81,7 @@ Use the following command to install the dependencies (git is used to fetch the 
     sudo apt-get install git g++ cmake libboost-dev libboost-filesystem-dev libboost-thread-dev \
     libboost-system-dev libboost-regex-dev libstxxl-dev libxml2-dev libsparsehash-dev libbz2-dev \
     zlib1g-dev libzip-dev libgomp1 liblua5.1-0-dev \
-    libluabind-dev pkg-config libgdal-dev libboost-program-options-dev libboost-iostreams-dev \
+    pkg-config libgdal-dev libboost-program-options-dev libboost-iostreams-dev \
     libboost-test-dev libtbb-dev libexpat1-dev
 
 
@@ -138,15 +93,57 @@ Use the following command to install the dependencies (git is used to fetch the 
 ### Mac OS X 10.7.1, 10.8.2
 To compile the source on a Mac, please install the [homebrew](http://mxcl.github.com/homebrew/) package system. It will provide all necessary dependencies:
 
-`brew install boost git cmake libzip libstxxl libxml2 lua51 luajit luabind tbb ccache`
-
-If you run into problems with `luabind` while compiling, make sure you have only Lua 5.1 and not Lua 5.2 installed on your system:
-
-`brew uninstall lua`
+`brew install boost git cmake libzip libstxxl libxml2 lua51 luajit tbb ccache`
 
 To be able to compile tools: 
 
 `brew install GDAL`
+
+### Red Hat Enterprise Linux, Fedora, or CentOS
+See [this](https://github.com/Project-OSRM/osrm-backend/issues/437) issue about CentOS/RHEL 6 compiler versions.
+
+See [this](https://github.com/Project-OSRM/osrm-backend/issues/1942) issue about Fedora and Lua 5.3.
+
+See [this](https://github.com/Project-OSRM/osrm-backend/wiki/Bulding-OSRM-backend-on-CentOS-6) page to install osrm-backend on Centos 6.
+
+If compiling on Red Hat Enterprise Linux, Fedora, or CentOS then you will need to enable the EPEL repositories in order to satisfy dependencies.
+
+To compile on Fedora 14 you will need to first install at least the following dependencies:
+
+`yum install gcc-c++ libxml2-devel stxxl-devel boost-devel bzip2-devel cmake`
+
+To compile on Fedora 15 you will need to first install the following dependencies:
+
+`yum install gcc-c++ libxml2-devel stxxl-devel boost-devel boost-regex bzip2-devel libzip-devel`
+
+To compile on Fedora 20 you will need to first install the following dependencies:
+
+`sudo yum install git cmake gcc-c++`
+
+```
+sudo yum install libxml2-devel boost-devel boost-regex bzip2-devel \
+     libzip-devel stxxl-devel \
+     lua.x86_64 lua-devel.x86_64 luajit.x86_64 luajit-devel.x86_64 \
+     expat expat-devel tbb tbb-devel
+```
+
+Finally, follow the installation of Project-OSRM:
+
+```
+git clone https://github.com/DennisOSRM/Project-OSRM.git
+mkdir –p Project-OSRM/build
+cd Project-OSRM/build
+cmake ..
+make
+sudo make install
+```
+To compile on Cent OS 6 / RHEL 6 you will need to first install the following dependencies:
+
+`yum install gcc-c++ libxml2-devel boost-devel bzip2-devel cmake`
+
+stxxl-devel is not available in the repositories for these distributions a the time of writing, and must be obtained separately. It needs to be manually downloaded, extracted and installed on your system (clear instructions can be found in the stxxl documentation). You then need to specify the location of your stxxl installation when you use cmake using the `-DSTXXL_LIBRARY=/somewhere/libstxxl.a` flag (see above).
+
+OSRM cannot be compiled on RHEL 5 / CentOS 5 without manually compiling a recent version of libboost.
 
 ### SLES 11 SP3
 
@@ -163,7 +160,6 @@ save following as script and run:
 
         wget http://www.cmake.org/files/v2.8/cmake-2.8.12.2.tar.gz
         wget https://protobuf.googlecode.com/files/protobuf-2.5.0.tar.bz2
-        wget http://sourceforge.net/projects/luabind/files/luabind/0.9.1/luabind-0.9.1.tar.gz
         wget http://sourceforge.net/projects/stxxl/files/stxxl/1.3.1/stxxl-1.3.1.tar.gz
         wget http://sourceforge.net/projects/boost/files/boost/1.55.0/boost_1_55_0.tar.bz2
         wget http://luajit.org/download/LuaJIT-2.0.2.tar.gz
