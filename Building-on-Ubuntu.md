@@ -19,6 +19,8 @@
 
 ### Ubuntu 14.04
 
+The most critical packages which should be as recent as possible are: a compiler for C++14 (GCC 4.9+, Clang 3.4+), CMake for the buildsystem (2.8.11+) and Boost 1.55+. GCC can be upgraded using the `ubuntu-toolchain-r/test` ppa.
+
 You have to update your compiler. GCC 4.8 ships per default but is too old for C++14:
 
     sudo apt-get install software-properties-common
