@@ -38,42 +38,6 @@ CMake accepts several optional parameters.
 
 `-DENABLE_JSON_LOGGING=1` to add extensive debug logging to JSON responses. Only needed for development.
 
-
-### Debian Squeeze
-
-Debian Squeeze ships with boost 1.42 but 1.44+ is required by OSRM.
-
-I just managed to build OSRM successfully on Debian Squeeze compiling boost-1.53 myself first.
-
-Use g++ >= 4.8 (support for GCC 4.7 was dropped with OSRM release v4.4.0)
-
-Your need to specify your boost location for cmake, e.g.:
-
-       -DBOOST_ROOT=/home/miguel/boost/boost-1.53/lib/
-
-In order to run the binaries I specify the LD_LIBRARY_PATH.
-Example:
-
-        LD_LIBRARY_PATH=/home/miguel/boost/boost-1.53/lib/ ./osrm-extract  ~/data/osm/germany.osm
-
-
-### Debian Wheezy
-
-There have been reports that compilation has worked on debian "Wheezy". 
-
-The last release working on Debian Wheezy without compiling gcc is [4.4.0](https://github.com/Project-OSRM/osrm-backend/releases/tag/v4.4.0)
-
-To compile on Debian you will probably need to install the following dependencies. (Tested on Debian Wheezy)
-
-    sudo apt-get install git libboost-dev gcc g++ make cmake libstxxl-dev \
-    libxml2-dev libbz2-dev zlib1g-dev libzip-dev libboost-filesystem-dev \
-    libboost-thread-dev libboost-system-dev libboost-regex-dev libboost-program-options-dev \
-    libboost-iostreams-dev libgomp1 \
-    liblua5.1-0-dev pkg-config libtbb-dev libboost-test-dev \
-    libprotobuf-dev libosmpbf-dev
-
-In addition, you need a more recent CMake version (2.8.11+).
-
 ### Debian Jessie
 
 Use the following command to install the dependencies (git is used to fetch the source):
@@ -85,6 +49,9 @@ Use the following command to install the dependencies (git is used to fetch the 
     libboost-test-dev libtbb-dev libexpat1-dev
 
 
+Building on Squeeze and Wheezy requires getting a recent gcc, boost, and other packages. Probably building them from source. It can be done but is unsupported and not recommended. Open a ticket if you need help there.
+
+
 ###Ubuntu
 
 [[Building on Ubuntu]]
@@ -93,7 +60,7 @@ Use the following command to install the dependencies (git is used to fetch the 
 ### Mac OS X 10.7.1, 10.8.2
 To compile the source on a Mac, please install the [homebrew](http://mxcl.github.com/homebrew/) package system. It will provide all necessary dependencies:
 
-`brew install boost git cmake libzip libstxxl libxml2 lua51 luajit tbb ccache`
+`brew install boost git cmake libzip libstxxl libxml2 lua51 tbb ccache`
 
 To be able to compile tools: 
 
