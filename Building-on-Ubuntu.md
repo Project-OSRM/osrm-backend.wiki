@@ -36,6 +36,16 @@ or set it globally
     sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-6 20
     sudo update-alternatives --install /usr/bin/cpp cpp /usr/bin/cpp-6 20
 
+
+You may have to export GCC specific binutils when building with link-time optimization:
+
+    export AR=gcc-ar-4.9 NM=gcc-nm-4.9 RANLIB=gcc-ranlib-4.9
+
+or disable link-time optimization:
+
+    cmake .. -DCMAKE_BUILD_TYPE=Release -DENABLE_LTO=OFF
+
+
 ### Earlier Ubuntu versions
 
 You're pretty much on your own here: you need to update CMake, your compiler and have to compile every C++ dependency locally against your new compiler yourself. It's possible for sure; if you really need to do this and need help open a ticket or ping us on IRC.
