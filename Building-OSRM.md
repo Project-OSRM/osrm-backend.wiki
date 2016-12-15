@@ -28,16 +28,6 @@ cmake --build .
 sudo cmake --build . --target install
 ```
 
-Note: the osrm-backend tests expect the `build` directory to be called `build` and placed inside the `osrm-backend` directory, just like demonstrated above. However after [PR 3274](https://github.com/Project-OSRM/osrm-backend/pull/3274) it is possible to build in an alternative location by setting the environment variable `OSRM_BUILD_DIR` to an absolute path to the custom directory.
-
-CMake accepts several optional parameters. 
-
-`-DCMAKE_BUILD_TYPE=Debug` to compile in debug mode. Only needed for development.
-
-`-DBUILD_TOOLS=1` to compile any further tools. Usually not needed.
-
-`-DENABLE_JSON_LOGGING=1` to add extensive debug logging to JSON responses. Only needed for development.
-
 ### Debian Jessie
 
 Use the following command to install the dependencies (git is used to fetch the source):
