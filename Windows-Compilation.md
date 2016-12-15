@@ -12,13 +12,13 @@ https://www.microsoft.com/en-us/download/details.aspx?id=48145
 
 To start compiling following software needs to be installed:
 
-1. Latest `Visual Studio 2015 Update 3` (Community or better) - **earlier versions are not supported**
+1. Latest `Visual Studio 2015 Update 3` (Community or better) - **MSVC full version 190024210, earlier versions are not supported**
  - https://www.visualstudio.com/en-us/downloads/download-visual-studio-vs.aspx
 2. Git for Windows:
  - https://git-scm.com/
 3. CMake
  - https://cmake.org/download/
- - Make sure to **NOT** have 3.5.0. Any older or newer version should be fine.
+ - Minimum required version is 3.7.0 with Boost 1.62 version supported in FindBoost.cmake
 4. 7-Zip
  - http://www.7-zip.org/
 5. nodejs 4.x LTS (needed to run tests)
