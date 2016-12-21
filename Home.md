@@ -7,7 +7,7 @@ Open Source Routing Machine computes shortest paths in a graph. It was designed 
 * [[General instructions|Running-OSRM]] to get the toolchain up and running.
 * Documentation of the [[server API|Server-API-v5,-current]].
 * Projects [[using OSRM|Websites-and-projects-using-OSRM]].
-* See the list of [all wiki pages](https://github.com/DennisOSRM/Project-OSRM/wiki/_pages).
+* See the list of [all wiki pages](https://github.com/Project-OSRM/osrm-backend/wiki/_pages).
 
 Check out the [online demo](http://map.project-osrm.org/). To contact us use the [mailing list](http://lists.openstreetmap.org/listinfo/osrm-talk).
 

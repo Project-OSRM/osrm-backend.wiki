@@ -87,7 +87,7 @@ sudo yum install libxml2-devel boost-devel boost-regex bzip2-devel \
 Finally, follow the installation of Project-OSRM:
 
 ```
-git clone https://github.com/DennisOSRM/Project-OSRM.git
+git clone https://github.com/Project-OSRM/osrm-backend.git
 mkdir –p Project-OSRM/build
 cd Project-OSRM/build
 cmake ..
@@ -121,7 +121,7 @@ save following as script and run:
         wget http://sourceforge.net/projects/boost/files/boost/1.55.0/boost_1_55_0.tar.bz2
         wget http://luajit.org/download/LuaJIT-2.0.2.tar.gz
         git clone https://github.com/scrosby/OSM-binary.git OSM-binary.git
-        wget -O Project-OSRM-0.3.7.zip https://github.com/DennisOSRM/Project-OSRM/archive/v0.3.7.zip
+        wget -O Project-OSRM-0.3.7.zip https://github.com/Project-OSRM/osrm-backend/archive/v0.3.7.zip
 
         cd ..
 
@@ -293,7 +293,7 @@ local lib = $(prefix)/lib64 ;
 
 #### OSRM
         cd /opt
-        wget -O Project-OSRM-0.3.7.zip https://github.com/DennisOSRM/Project-OSRM/archive/v0.3.7.zip
+        wget -O Project-OSRM-0.3.7.zip https://github.com/Project-OSRM/osrm-backend/archive/v0.3.7.zip
         unzip v0.3.7.zip
         cd osrm-backend
         sed -i 's| -pedantic||' CMakeLists.txt

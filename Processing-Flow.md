@@ -260,7 +260,7 @@ In our example, there are no duplicate edges, so the edge list contains the same
  
 
 ### Create edge-expanded graph
-(See [Graph Representation](https://github.com/DennisOSRM/Project-OSRM/wiki/Graph-representation))
+(See [Graph Representation](https://github.com/Project-OSRM/osrm-backend/wiki/Graph-representation))
 
 The EdgeBasedGraphFactory constructor first converts all edges to unidirectional _NodeBasedEdges. Each bidirectional edge is converted to two unidirectional edges:
 
