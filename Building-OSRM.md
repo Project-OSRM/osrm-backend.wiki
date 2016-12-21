@@ -28,6 +28,11 @@ cmake --build .
 sudo cmake --build . --target install
 ```
 
+###Ubuntu
+
+[[Building on Ubuntu]]
+
+
 ### Debian Jessie
 
 Use the following command to install the dependencies (git is used to fetch the source):
@@ -41,14 +46,29 @@ Use the following command to install the dependencies (git is used to fetch the 
 
 Building on Squeeze and Wheezy requires getting a recent gcc, boost, and other packages. Probably building them from source. It can be done but is unsupported and not recommended. Open a ticket if you need help there.
 
-
-###Ubuntu
-
-[[Building on Ubuntu]]
-
-
 ### Mac OS X 10.7.1, 10.8.2
-To compile the source on a Mac, please install the [homebrew](http://mxcl.github.com/homebrew/) package system. It will provide all necessary dependencies:
+
+To compile the source on a Mac, first make sure the latest XCode is installed. And ensure you are running at least OS X >= 10.10.
+
+On OS X and Ubuntu systems there are two key modes you can build in:
+
+ - ENABLE_MASON=OFF (default): this most requires all dependencies be installed externally (via homebrew, etc)
+ - ENABLE_MASON=ON: this mode fetches most required dependencies automatically (no need to install deps like libboost or libstxxl)
+
+#### OS X (ENABLE_MASON=ON)
+
+    git clone https://github.com/Project-OSRM/osrm-backend.git
+    cd osrm-backend
+    ./third_party/mason/mason install cmake 3.6.2
+    export PATH=$(./third_party/mason/mason prefix cmake 3.6.2)/bin:$PATH
+    mkdir build
+    cd build
+    cmake ../ -DENABLE_MASON=1
+    make
+
+#### OS X (ENABLE_MASON=OFF)
+
+Please install the [homebrew](http://mxcl.github.com/homebrew/) package system. It will provide all necessary dependencies:
 
 `brew install boost git cmake libzip libstxxl libxml2 lua51 tbb ccache`
 
