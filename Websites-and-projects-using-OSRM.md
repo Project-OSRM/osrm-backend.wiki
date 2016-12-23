@@ -82,3 +82,6 @@ https://www.nnnow.com/store-locator Find Nearby stores
 
 ### Heytaxi.ma
 https://heytaxi.ma Taxi ride share in Morocco
+
+### Grofers
+https://grofers.com/ - Online grocery shopping. We use OSRM for our logistics planning.
