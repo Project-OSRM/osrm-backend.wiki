@@ -4,8 +4,8 @@ See [[Building on Ubuntu]] for how to use the system's `apt` package manager ins
 
 ### >= Ubuntu 16.04
 
-    apt-get update -y
-    apt-get install -y zlib1g-dev curl libstdc++-5-dev make binutils libc-dev libgcc-5-dev git
+    sudo apt update -y
+    sudo apt install -y zlib1g-dev curl libstdc++-5-dev make binutils libc-dev libgcc-5-dev git
     git clone https://github.com/Project-OSRM/osrm-backend.git
     cd osrm-backend
     ./third_party/mason/mason install clang++ 3.9.0
