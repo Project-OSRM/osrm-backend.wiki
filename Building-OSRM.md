@@ -8,11 +8,13 @@ To download from Git, run the following commands:
 git clone https://github.com/Project-OSRM/osrm-backend.git
 cd osrm-backend
 ```
+
 If you would like to build a specific release (optional), you can list the release tags with `git tag -l` and then checkout a specific tag using `git checkout tags/<tag_name>`.
 
 #### Source Release
 
 OSRM can be built from the source archives available on the [releases page](https://github.com/Project-OSRM/osrm-backend/releases). Example:
+
 ```
 wget https://github.com/Project-OSRM/osrm-backend/archive/vX.Y.Z.tar.gz
 tar -xzf vX.Y.Z.tar.gz
@@ -20,6 +22,9 @@ cd osrm-backend-X.Y.Z
 ```
 
 #### Building
+
+See below for required dependencies.
+
 ```
 mkdir -p build
 cd build
@@ -28,9 +33,12 @@ cmake --build .
 sudo cmake --build . --target install
 ```
 
-###Ubuntu
+### Ubuntu
 
-[[Building on Ubuntu]]
+For Ubuntu we support two ways of getting dependencies installed:
+
+- [[Building on Ubuntu]] - using `apt` (the default, try this first)
+- [[Building with Mason]] - using Mason (fetching pre-built packages externally)
 
 
 ### Debian Jessie
