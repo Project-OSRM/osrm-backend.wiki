@@ -1,0 +1,32 @@
+This page describes building OSRM on Ubuntu using Mason as package manager.
+
+See [[Building on Ubuntu]] for how to use the system's `apt` package manager instead.
+
+### >= Ubuntu 16.04
+
+    apt-get update -y
+    apt-get install -y zlib1g-dev curl libstdc++-5-dev make binutils libc-dev libgcc-5-dev git
+    git clone https://github.com/Project-OSRM/osrm-backend.git
+    cd osrm-backend
+    ./third_party/mason/mason install cmake 3.6.2
+    export PATH=$(./third_party/mason/mason prefix cmake 3.6.2)/bin:$PATH
+    mkdir build
+    cd build
+    cmake ../ -DENABLE_MASON=1
+    make
+
+### Ubuntu 12.04 -> 15.04
+
+    apt-get update -y
+    apt-get install -y software-properties-common python-software-properties || true
+    add-apt-repository -y ppa:ubuntu-toolchain-r/test
+    apt-get update -y
+    apt-get install -y zlib1g-dev curl libstdc++-5-dev make binutils libc-dev libgcc-5-dev git
+    git clone https://github.com/Project-OSRM/osrm-backend.git
+    cd osrm-backend
+    ./third_party/mason/mason install cmake 3.6.2
+    export PATH=$(./third_party/mason/mason prefix cmake 3.6.2)/bin:$PATH
+    mkdir build
+    cd build
+    cmake ../ -DENABLE_MASON=1
+    make
