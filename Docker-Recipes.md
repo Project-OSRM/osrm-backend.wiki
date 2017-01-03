@@ -5,7 +5,7 @@ https://hub.docker.com/r/osrm/osrm-backend/
 They can be used via
 
 ```bash
-wget wget http://download.geofabrik.de/europe/monaco-latest.osm.pbf
+wget http://download.geofabrik.de/europe/monaco-latest.osm.pbf
 
 docker run -t -v $(pwd):/data osrm/osrm-backend:vX.Y.Z osrm-extract -p /opt/car.lua /data/monaco-latest.osm.pbf
 docker run -t -v $(pwd):/data osrm/osrm-backend:vX.Y.Z osrm-contract /data/monaco-latest.osrm
