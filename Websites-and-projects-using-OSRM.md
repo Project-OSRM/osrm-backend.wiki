@@ -1,6 +1,6 @@
 # Websites and projects using OSRM
 
-Are you using OSRM for a website or otherwise? Then add your project here!
+Are you using OSRM for a website or otherwise? Then add your project here! We're also glad for any feedback - feel free to open a ticket!
 
 ### Main OSRM Routing Site
 http://map.project-osrm.org/
