@@ -7,6 +7,7 @@ High performance routing engine written in C++14 designed to run on OpenStreetMa
  * [[Running|Running-OSRM]]
 2. Advanced
  * [[Shared Memory|Configuring-and-using-Shared-Memory]]
+ * [[Integrating real-time traffic data|Traffic]]
  * [[Integrating third party raster data|Integrating third party raster data]]
 3. The public demo server
  * [[Demo server]] and its [[API usage policy|Api-usage-policy]]
