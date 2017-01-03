@@ -14,8 +14,13 @@ docker run -t -i -p 5000:5000 -v $(pwd):/data osrm/osrm-backend:vX.Y.Z osrm-rout
 curl 'http://localhost:5000/route/v1/driving/7.436828612,43.739228054975506;7.417058944702148,43.73284046244549?&steps=true'
 ```
 
-Replace `X.Y.Z` with the latest stable OSRM image tag you want to run. Check the published tags [here](https://hub.docker.com/r/osrm/osrm-backend/tags/).
+Replace `X.Y.Z` with the latest stable OSRM image tag you want to run.
 
+Check the published tags [here](https://hub.docker.com/r/osrm/osrm-backend/tags/).
+
+You can now hook up a frontend, for this see:
+
+https://github.com/Project-OSRM/osrm-frontend
 
 These images are created via utilities here:
 
