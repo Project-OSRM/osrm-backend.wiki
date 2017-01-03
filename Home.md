@@ -3,8 +3,9 @@
 High performance routing engine written in C++14 designed to run on OpenStreetMap data.
 
 1. Installation and Usage
- * [[Building|Building-OSRM]]
- * [[Running|Running-OSRM]]
+ * [[Building from source|Building-OSRM]]
+ * [[Ready to use Docker images|Docker-Recipes]]
+ * [[Running the routing engine|Running-OSRM]]
 2. Advanced
  * [[Shared Memory|Configuring-and-using-Shared-Memory]]
  * [[Integrating real-time traffic data|Traffic]]
