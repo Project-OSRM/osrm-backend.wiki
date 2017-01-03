@@ -1,5 +1,3 @@
-Note: This applies to version 0.3.7+ only.
-
 Usually, when you start an application and it allocates some block of memory, this is free'd after your application terminates. And also, this memory is only accessible to a single process only. And then, there is _shared memory_. It allows you to share data among a number of processes and the shared memory we use is persistent. It stays in the system until it is explicitly removed.
 
 By default, there is some restriction on the size of and shared memory segment. Depending on your distribution and its version it may be as little as 64 kilobytes. This is of course not enough for serious applications. 
