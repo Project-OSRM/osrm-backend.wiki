@@ -5,7 +5,7 @@ Quickstart:
 ``` BASH
 wget http://download.geofabrik.de/europe/germany/berlin-latest.osm.pbf
 
-osrm-extract berlin-latest.osm.pbf -p osrm-backend/profiles/car.lua
+osrm-extract berlin-latest.osm.pbf -p profiles/car.lua
 osrm-contract berlin-latest.osrm
 osrm-routed berlin-latest.osrm
 ```
