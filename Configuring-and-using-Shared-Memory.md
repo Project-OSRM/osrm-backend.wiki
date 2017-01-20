@@ -100,3 +100,18 @@ Starting the routing process and pointing it to shared memory is also very, very
 ```Bash
 $ ./osrm-routed --shared-memory=yes
 ```
+
+Locking mechanism and cleaning locks
+---
+
+`osrm-datastore` and `osrm-routed` use IPC mechanism based on the Boost.Interprocess library:
+* `boost::interprocess::named_mutex` at `/dev/shm/sem.osrm-region` (Linux specific) protects the current region data that contains the current region ID and the incremental time stamp. Process `osrm-routed` acquires shared mutual access  (read-only) and `osrm-datastore` acquires exclusive mutual access (read-write) to the data.
+* `boost::interprocess::named_condition` at `/dev/shm/osrm-region-cv` (Linux specific) is a conditional variable sent by `osrm-datastore` to notify `osrm-routed` processes about changed data. 
+* `boost::interprocess::file_lock` at `/tmp/osrm-datastore.lock` guarantees mutual exclusive execution of `osrm-datastore` processes.
+
+:warning: **Use the following options with care**
+
+Because of asynchronous nature of signals there exists a small risk that `osrm-routed` can be killed by the system while holding `sem.osrm-region` mutex. This will lead to `osrm-datastore` process lock in during  exclusive mutual access acquire. To unlock the shared mutex without full system reboot, `osrm-datastore` has the following options:
+
+- `osrm-datastore --remove-locks` — removes `sem.osrm-region` mutex and and `osrm-region-cv` conditional variable
+- `osrm-datastore --spring-clean` — marks shared memory blocks as *removed* and removes locks
