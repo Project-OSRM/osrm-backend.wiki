@@ -140,7 +140,7 @@ The final segment of the route appears twice in this response. This is actually 
 
 ### Nodes
 
-Under 'Given the node map', the node map is constructed using nodes and ascii characters to connect them. Each node must be specified by a letter `a-z`. Only one node can exists at each location, and a node can only be present once on the map.
+Under 'Given the node map', the node map is constructed using nodes. Each node must be specified by a letter `a-z`. Only one node can exists at each location, and a node can only be present once on the map. Other characters like \ / | - can be used to visually indicate connections,but note that these characters are in fact ignored by the test. To construct ways you need to use an "And the ways" table.
 
 When we generate the `.osm` file for the test case from the node map, node IDs are assigned, starting at 1, in left-to-right, top-to-bottom order.  In the example above, a=1, c=2, b=3.
 
