@@ -119,9 +119,11 @@ Finally you specify a list of routes to be tested, described by start and end po
 ```gherkin
 Scenario: Zig Zag
 	Given the node map
-	      a      c
-           \   /
-             b
+	  """      
+	  a      c
+	   \   /
+	     b
+	  """
 
 	And the ways
 	 | nodes |
