@@ -119,8 +119,9 @@ Finally you specify a list of routes to be tested, described by start and end po
 ```gherkin
 Scenario: Zig Zag
 	Given the node map
-	 | a |   | c |
-	 |   | b |   |
+	  a      c
+           \   /
+             b
 
 	And the ways
 	 | nodes |
@@ -137,7 +138,7 @@ The final segment of the route appears twice in this response. This is actually 
 
 ### Nodes
 
-Under 'Given the node map', the node map is constructed using the pipe character `|` to space nodes. The node map can have any size you want, but must be rectangular. Each node must be specified by a letter `a-z`. Only one node can exists at each location, and a node can only be present once on the map.
+Under 'Given the node map', the node map is constructed using nodes and ascii characters to connect them. Each node must be specified by a letter `a-z`. Only one node can exists at each location, and a node can only be present once on the map.
 
 When we generate the `.osm` file for the test case from the node map, node IDs are assigned, starting at 1, in left-to-right, top-to-bottom order.  In the example above, a=1, c=2, b=3.
 
@@ -290,6 +291,24 @@ Lat/lon tables are quite similar to node maps, except the nodes are placed using
 ```
 
 This is especially useful for testing things related to the Mercator projection and huge distances.  In this case, node IDs are assigned in the `.osm` file in top-to-bottom order.  In the example above, c=1, d=2.
+
+## Annotations
+If annotations are included in the request,
+
+```
+		Given the query options                                                 
+	         | annotations | true |
+```
+
+then they can also be checked for in the response output
+
+```
+		When I route I should get
+		 | from | to | route    | a:nodes | a:duration |
+		 | a    | c  | ab,bc,bc | 1:2,2:3 | 10,2.5     |
+```
+
+A `:` delineates annotation values within an annotation object within a step, a `,` delineates step objects.
 
 ## Routability Tables
 
