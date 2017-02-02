@@ -119,7 +119,7 @@ Finally you specify a list of routes to be tested, described by start and end po
 ```gherkin
 Scenario: Zig Zag
 	Given the node map
-	       a      c
+	      a      c
            \   /
              b
 
@@ -300,7 +300,7 @@ If annotations are included in the request,
 	         | annotations | true |
 ```
 
-then they can also be checked for in the response output
+then they can also be checked for in the response output with the following syntax: `a:{annotation_type}`
 
 ```
 		When I route I should get
@@ -308,7 +308,8 @@ then they can also be checked for in the response output
 		 | a    | c  | ab,bc,bc | 1:2,2:3 | 10,2.5     |
 ```
 
-A `:` delineates annotation values within an annotation object within a step, a `,` delineates step objects.
+The fields that can be checked for are the fields that can be requested with the annotations parameter: `duration, distance, datasources, nodes, weight`.
+A `:` delineates annotation values within an annotation object within a step, a `,` delineates grouped data from the same leg object.
 
 ## Routability Tables
 
