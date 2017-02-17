@@ -1,3 +1,5 @@
+# NOTE: This describes versions of OSRM prior to the 5.x series.  This documentation is not current.
+
 A description of the OSRM processing flow, from importing raw OSM data, to computing routes and serving requests.
 
 The description was created based on the following revision:
