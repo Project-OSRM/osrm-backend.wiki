@@ -70,3 +70,4 @@ _Every line should be a penalty, an empty line will result in an turn penalty fi
 ./osrm-contract data.osrm --turn-penalty-file penalties.csv
 ```
 
+The value of turn durations and weights must be in range [-3276.8, 3276.7] and [-32768/10^{weight_precision}, 32767/10^{weight_precision}] respectively.
