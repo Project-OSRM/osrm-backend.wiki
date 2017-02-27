@@ -45,7 +45,7 @@ cat germany-latest-conditional-restrictions.csv
 1437395523,1667590756,1667590753,restriction:motor_vehicle:conditional,no_straight_on,"2016 May 16-2016 Jun 16",10.2086,53.4903
 ```
 
-## Resolve conditions
+### Resolve conditions
 
 The CSV file created with the `cond-dump` command contains conditions in _opening hours_ format. These values can be resolved with the `cond-check` command for the given UTC time point:
 ```
