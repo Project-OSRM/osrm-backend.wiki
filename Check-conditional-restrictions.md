@@ -1,10 +1,10 @@
 ## Preconditions
 
-The tool `osrm-extract-conditionals` requires [Shapefile library](http://shapelib.maptools.org/) that can be installed as
+The tool `osrm-extract-conditionals` requires Boost library version 1.61, [Shapefile library](http://shapelib.maptools.org/) that can be installed as
 ```
 sudo apt install libshp-dev
 ```
-and OSRM must be built with `BUILD_TOOLS`
+and OSRM configured with `BUILD_TOOLS`
 ```
 cmake -DBUILD_TOOLS=ON ..
 make osrm-extract-conditionals
