@@ -39,7 +39,7 @@ end
 * `sources` is a single instance of a `SourceContainer` class that is bound to this lua state. `load` is a binding to `SourceContainer::loadRasterSource`.
 * `mysource` is an `int` ID that is saved to the global scope of this lua state, meaning it will be available for use in other functions later. If you are loading multiple sources, you can assign them to multiple variables.
 
-`mysource` is now available for use in a `segment_function`, a separate function to write into the profile. Its function signature is `(source, target, distance, weight)` where 
+`mysource` is now available for use in a `segment_function`, a separate function to write into the profile. Its function signature is `segment_function(segment)` where `segment` has fields:
 
 * `source` and `target` both have `lat`,`lon` properties (premultiplied by `COORDINATE_PRECISION`)
   * It is advisable, then, to either hardcode or read from environment the lat and lon min/max in the `source_function` — the latter can be done like
@@ -47,15 +47,16 @@ end
     LON_MIN=tonumber(os.getenv("LON_MIN"))
     ```
     — and then multiplying all of them by the precision constant, bound to the lua state as `constants.precision`, before exiting the scope of `source_function`
-* `distance` is a `const double`
-* `weight` has a `speed`,`duration` union (`duration` is typically only used for ferries `TODO is that true??`). One of the weight properties (typically `speed`) should be modified in place.
+* `distance` is a `const double` in meters
+* `weight` is a segment weight in `properties.weight_name` units
+* `duration` is a segment duration in seconds
  
 In a `segment_function` you can query loaded raster sources using a nearest-neighbor query or a bilinear interpolation query, which have signatures like
 ``` lua
 -- nearest neighbor:
-  local sourceData = sources:query(mysource, source.lon, source.lat)
+  local sourceData = sources:query(mysource, segment.source.lon, segment.source.lat)
 -- bilinear interpolation:
-  local sourceData = sources:interpolate(mysource, target.lon, target.lat)
+  local sourceData = sources:interpolate(mysource, segment.target.lon, segment.target.lat)
 ```
 where the signatures both look like (`unsigned int source_id`, `int lon`, `int lat`). They both return an instance of `RasterDatum` with a member `std::int32_t datum`. Out-of-bounds queries return a specific int `std::numeric_limits<std::int32_t>::max()`, which is bound as a member function to the lua state as `invalid_data()`. So you could use this to find whether a query was out of bounds:
 ``` lua
