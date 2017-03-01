@@ -65,8 +65,9 @@ where the signatures both look like (`unsigned int source_id`, `int lon`, `int l
 ```
 …though it is faster to compare source and target to the raster bounds before querying the source.
 
-The complete additions of both functions then might look like so:
+The complete additions of both functions then might look like so (since [OSRM version 5.6.0] the parameters of `segment_function ()` changed):
 ``` lua
+api_version = 1
 local LON_MIN=tonumber(os.getenv("LON_MIN"))
 local LON_MAX=tonumber(os.getenv("LON_MAX"))
 local LAT_MIN=tonumber(os.getenv("LAT_MIN"))
@@ -87,18 +88,18 @@ function source_function()
     LAT_MAX = LAT_MAX * constants.precision
 end
 
-function segment_function (source, target, distance, weight)
+function segment_function (segment)
   local out_of_bounds = false
-  if source.lon < LON_MIN or source.lon > LON_MAX or
-     source.lat < LAT_MIN or source.lat > LAT_MAX or
-     target.lon < LON_MIN or target.lon > LON_MAX or
-     target.lat < LAT_MIN or target.lat > LAT_MAX then
+  if segment.source.lon < LON_MIN or segment.source.lon > LON_MAX or
+     source.lat < LAT_MIN or segment.source.lat > LAT_MAX or
+     segment.target.lon < LON_MIN or segment.target.lon > LON_MAX or
+     segment.target.lat < LAT_MIN or segment.target.lat > LAT_MAX then
         out_of_bounds = true
   end
 
   if out_of_bounds == false then
-    local sourceData = sources:interpolate(raster_source, source.lon, source.lat)
-    local targetData = sources:interpolate(raster_source, target.lon, target.lat)
+    local sourceData = sources:interpolate(raster_source, segment.source.lon, segment.source.lat)
+    local targetData = sources:interpolate(raster_source, segment.target.lon, segment.target.lat)
     local elev_delta = targetData.datum - sourceData.datum
 
     local slope = 0
@@ -114,7 +115,7 @@ function segment_function (source, target, distance, weight)
     end
 
     if slope ~= 0 then
-      weight.speed = weight.speed * (1 - penalize)
+      segment.weight = segment.weight * (1 - penalize)
     end
   end
 end
