@@ -91,7 +91,7 @@ end
 function segment_function (segment)
   local out_of_bounds = false
   if segment.source.lon < LON_MIN or segment.source.lon > LON_MAX or
-     source.lat < LAT_MIN or segment.source.lat > LAT_MAX or
+     segment.source.lat < LAT_MIN or segment.source.lat > LAT_MAX or
      segment.target.lon < LON_MIN or segment.target.lon > LON_MAX or
      segment.target.lat < LAT_MIN or segment.target.lat > LAT_MAX then
         out_of_bounds = true
