@@ -14,10 +14,12 @@ US Highway exits, restaurants and gas stations along the way.
 http://mapbox.com
 Worldwide routing for walking or by car. Fresh data every 6 hours.
 
-### IBikeCPH bicycle router
-http://ibikecph.dk/en
-Bike routing for Denmark.
-It's a Rails app using jQuery, Coffeescript and Backbone.js. OSRM runs on a separate Ubuntu 12 virtual machine. There's a custom tile server (choose ibikecph as the layer), although the actual map design is not done yet.
+### I Bike CPH
+https://ibikecph.dk/en
+https://itunes.apple.com/dk/app/i-bike-cph/id684768054
+https://play.google.com/store/apps/details?id=dk.kk.ibikecph
+Bicycle navigation site and app created by the City of Copenhagen. We run our own OSRM servers to offer custom route types: fastest route, greenest route and routes for cargo bikes. Our code is open source and available at:
+https://github.com/ibikecph/
 
 ### cycle.travel bicycle route
 http://cycle.travel/map
