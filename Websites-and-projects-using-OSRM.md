@@ -15,10 +15,11 @@ http://mapbox.com
 Worldwide routing for walking or by car. Fresh data every 6 hours.
 
 ### I Bike CPH
-https://ibikecph.dk/en
-https://itunes.apple.com/dk/app/i-bike-cph/id684768054
-https://play.google.com/store/apps/details?id=dk.kk.ibikecph
-Bicycle navigation site and app created by the City of Copenhagen. We run our own OSRM servers to offer custom route types: fastest route, greenest route and routes for cargo bikes. Our code is open source and available at:
+* https://ibikecph.dk/en
+* https://itunes.apple.com/dk/app/i-bike-cph/id684768054
+* https://play.google.com/store/apps/details?id=dk.kk.ibikecph
+
+Bicycle navigation site and app created by the City of Copenhagen. We run our own OSRM servers to offer custom route types: fastest route, greenest route and routes for cargo bikes. Greenest route uses PostGIS spatial analysis of OSM data to favor routes through parks, along lakes, etc. Our code is open source and available at:
 https://github.com/ibikecph/
 
 ### cycle.travel bicycle route
