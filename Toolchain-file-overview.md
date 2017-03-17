@@ -5,8 +5,10 @@
 | File type            | Consumer                      |         Description                                        |
 |----------------------|-------------------------------|------------------------------------------------------------|
 |`.ebg`                |`osrm-contract`                | Uncontracted edge based graph used as input for contractor |
-|`.edge_penalties`     |`osrm-contract`                | Lookup file contains static edge penalties. Only created when `--generate-edge-lookup` is passed. |
-|`.edge_segment_lookup`|`osrm-contract`                | Lookup file that translates between OSM ids and internal segment ids. Only created when `--generate-edge-lookup` is passed. |
+|`.edge_penalties`     |`osrm-contract`                | Gone in OSRM `>5.6` Lookup file contains static edge penalties. Only created when `--generate-edge-lookup` is passed. |
+|`.turn_weight_penalties`     |`osrm-contract`, `osrm-routed` | Contains turn weight. |
+|`.turn_duration_penalties`     |`osrm-contract`, `osrm-routed` | Contains turn duration.|
+|`.edge_segment_lookup`|`osrm-contract`                | Gone in OSRM `>5.7`. Lookup file that translates between OSM ids and internal segment ids. Only created when `--generate-edge-lookup` is passed. |
 |`.enw`                |`osrm-contract`                | Contains the edge weights of the compressed EdgeBasedNodes |
 |`.geometry`           |`osrm-contract`, `osrm-routed`                  | Geometry that was removed from the original graph. Used for returned API response.      |
 |`.nodes`              |`osrm-contract`, `osrm-routed` | Original graph nodes (compressed geometry)                 |
