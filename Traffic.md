@@ -25,6 +25,8 @@ and B, you must list `A,B,new_speed_forward` and `B,A,new_speed_backward`.
 # Repeat in loop for desired update time
 ```
 
+As of OSRM 5.7 the `--generate-edge-lookup` flag does nothing and this will work without it.
+
 Since this is too slow for big datasets to get meaningful updates cycles, you
 can do a partial contraction using the `--core` parameter.A core factor drastically increases query times. As a result, the alternative-route search is _slowed down_ immensely.  Note that the `viaroute` service calculates alternative routes *by default*, so you should take care to disable them in each request by appending `&alternative=false` to the query.  If you do not, response times will be very slow.
 .
