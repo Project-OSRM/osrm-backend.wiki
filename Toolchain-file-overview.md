@@ -29,7 +29,7 @@
 | File type            | Consumer                      |         Description                                        |
 |----------------------|-------------------------------|------------------------------------------------------------|
 |`.core`               |`osrm-routed`                  | Indicates which nodes of the graph have been contracted    |
-|`.datasource_indexes` |`osrm-routed`                  | Contains index corresponding to datasource_names file indicating from where a segment's data was derived |
+|`.datasource_indexes` |`osrm-routed`                  | Gone in OSRM `>5.7`. Contains index corresponding to datasource_names file indicating from where a segment's data was derived |
 |`.datasource_names`   |`osrm-routed`                  | List of datasources input to generate the final graph |
 |`.hsgr`               |`osrm-routed`                  | Contracted edge-expanded graph (nodes and edges)            |
 |`.level`              |`osrm-contract`                | Cache of the contraction level, speeds up subsequent `osrm-contract` runs |
