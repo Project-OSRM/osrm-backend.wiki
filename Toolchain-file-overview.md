@@ -4,15 +4,15 @@
 
 | File type            | Consumer                      |         Description                                        |
 |----------------------|-------------------------------|------------------------------------------------------------|
-|`.ebg`                |`osrm-contract`                | Uncontracted edge based graph used as input for contractor |
-|`.edge_penalties`     |`osrm-contract`                | Gone in OSRM `>5.6` Lookup file contains static edge penalties. Only created when `--generate-edge-lookup` is passed. |
-|`.turn_weight_penalties`     |`osrm-contract`, `osrm-routed` | Contains turn weight. |
-|`.turn_duration_penalties`     |`osrm-contract`, `osrm-routed` | Contains turn duration.|
-|`.edge_segment_lookup`|`osrm-contract`                | Gone in OSRM `>5.7`. Lookup file that translates between OSM ids and internal segment ids. Only created when `--generate-edge-lookup` is passed. |
+|`.ebg`                |`osrm-contract`,`osrm-customize`,`osrm-partition`| Uncontracted edge based graph used as input for contractor |
+|`.edge_penalties`     |`osrm-contract`,`osrm-customize`| Gone in OSRM `>5.6` Lookup file contains static edge penalties. Only created when `--generate-edge-lookup` is passed. |
+|`.turn_weight_penalties`     |`osrm-contract`,`osrm-customize`, `osrm-routed` | Contains turn weight. |
+|`.turn_duration_penalties`     |`osrm-contract`,`osrm-customize`, `osrm-routed` | Contains turn duration.|
+|`.edge_segment_lookup`|`osrm-contract`,`osrm-customize`                | Gone in OSRM `>5.7`. Lookup file that translates between OSM ids and internal segment ids. Only created when `--generate-edge-lookup` is passed. |
 |`.enw`                |`osrm-contract`                | Contains the edge weights of the compressed EdgeBasedNodes |
-|`.geometry`           |`osrm-contract`, `osrm-routed`                  | Geometry that was removed from the original graph. Used for returned API response.      |
-|`.nodes`              |`osrm-contract`, `osrm-routed` | Original graph nodes (compressed geometry)                 |
-|`.edges`              |`osrm-routed`                  | Original graph edges (compressed geometry)                 |
+|`.geometry`           |`osrm-contract`,`osrm-customize`, `osrm-routed`                  | Geometry that was removed from the original graph. Used for returned API response.      |
+|`.nodes`              |`osrm-contract`,`osrm-customize`, `osrm-routed` | Original graph nodes (compressed geometry)                 |
+|`.edges`              |`osrm-routed`,`osrm-customize`                  | Original graph edges (compressed geometry)                 |
 |`.fileIndex`          |`osrm-routed`                  | Leaves of the R-Tree that are loaded on-demand to memory   |
 |`.icd`                |`osrm-routed`                 | Data used to generate representations of all intersections for routing steps. |
 |`.names`              |`osrm-routed`                  | Street names and index                                     |
@@ -23,6 +23,7 @@
 |`.tls`                |`osrm-routed`                  | Holds turn lane descriptions which are stored as a vector of masks      |
 |`.osrm`               |Temporary                      | Original filtered graph data (nodes and edges)             |
 |`.restrictions`       |Temporary                      | Intermediate representation of turn restrictions           |
+|`.cnbg_to_ebg`| `osrm-partition` | Maps node based graph to edge based graph |
 
 ### Files produced by osrm-contract
 
@@ -33,3 +34,18 @@
 |`.datasource_names`   |`osrm-routed`                  | List of datasources input to generate the final graph |
 |`.hsgr`               |`osrm-routed`                  | Contracted edge-expanded graph (nodes and edges)            |
 |`.level`              |`osrm-contract`                | Cache of the contraction level, speeds up subsequent `osrm-contract` runs |
+
+
+#### Files produced by `osrm-partition`
+
+| File type            | Consumer                      |         Description                                        |
+|----------------------|-------------------------------|----------------------------------------|
+|`.cells`| `.osrm-customize`, `osrm-routed` | Cell data structure for MLD |
+|`.partition`| `.osrm-customize`, `osrm-routed` |  Partition information for MLD |
+
+
+#### Files produced by `osrm-customize`
+
+| File type            | Consumer                      |         Description                                        |
+|----------------------|-------------------------------|----------------------------------------|
+|`.mldgr`| `osrm-routed` |  Search graph for MLD |
