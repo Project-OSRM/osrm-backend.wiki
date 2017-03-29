@@ -121,3 +121,5 @@ function segment_function (segment)
   end
 end
 ```
+
+:warning: Default behavior during the extraction stage is to merge forward and backward edges into one edge if travel modes, speeds and rates are equal. If the profile modifies in `segment_function` forward and backward weights or durations independently then the flag `split_edges` of the extracted way must be set to `true` in the `way_function`. Otherwise `segment_function` will be called only once for a segment that corresponds to the forward edge.
