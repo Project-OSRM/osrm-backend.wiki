@@ -122,7 +122,7 @@ Each way is then passed to the [[Profiles]] LUA way_function() as an ExtractionW
 
 The Testbot profile returns the following ways in our example:
 
-````
+```
  | way  | direction     |
  | ---- | ------------- |
  | abc  | bidirectional | 
