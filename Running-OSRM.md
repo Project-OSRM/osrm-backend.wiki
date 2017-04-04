@@ -67,5 +67,5 @@ You can access the API on `localhost:5000`. See the [Server API](https://github.
 Here is how to run an example query:
 
 ```Bash
-curl http://127.0.0.1:5000/route/v1/driving/13.388860,52.517037;13.385983,52.496891?steps=true
+curl "http://127.0.0.1:5000/route/v1/driving/13.388860,52.517037;13.385983,52.496891?steps=true"
 ```
