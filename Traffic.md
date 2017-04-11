@@ -2,20 +2,18 @@
 
 OSRM has experimental support of traffic data, as of 4.9.0. This
 is achieved by providing `osrm-contract` with an additional file that specifies
-edge weight updates. For convenience, updates can be specified in a csv file; each line has to follow the format `from_osm_id,to_osm_id,edge_speed_in_km_h`.
+edge weight updates. For convenience, updates can be specified in a csv file; each line has to follow the format `from_osm_id,to_osm_id,edge_speed_in_km_h(,edge_rate)?`. If `edge_rate` is not specified in a CSV file then the edge speed in meters per second will be used to update edge weight (corresponds to the "duration" weight). An example of a CSV file for traffic updates is:
 
 ```
-425656,425655,14
-50267,27780,32
+425656,425655,14,10.5
+50267,27780,32,30.3
 25296,25295,24
 34491,34494,3
 ```
+
 _Every line should be a restriction, an empty line will result in an Segment speed file updates.csv malformed error_
 
-The from/to ids are OSM node IDs that are directly connected.  To update the speed for an entire way, you must list each
-node pair along the way in the CSV file.  Note that order is important, to update both directions for connected nodes A
-and B, you must list `A,B,new_speed_forward` and `B,A,new_speed_backward`.
-
+The from/to ids are OSM node IDs that are directly connected.  To update the speed for an entire way, you must list each node pair along the way in the CSV file. Note that order is important, to update both directions for connected nodes A and B, you must list `A,B,new_speed_forward(,new_rate_forward)?` and `B,A,new_speed_backward(,new_rate_backward)?`.
 
 ```
 ./osrm-extract data.osm.pbf -p profile.lua --generate-edge-lookup
@@ -27,9 +25,7 @@ and B, you must list `A,B,new_speed_forward` and `B,A,new_speed_backward`.
 
 As of OSRM 5.7 the `--generate-edge-lookup` flag does nothing and this will work without it.
 
-Since this is too slow for big datasets to get meaningful updates cycles, you
-can do a partial contraction using the `--core` parameter.A core factor drastically increases query times. As a result, the alternative-route search is _slowed down_ immensely.  Note that the `viaroute` service calculates alternative routes *by default*, so you should take care to disable them in each request by appending `&alternative=false` to the query.  If you do not, response times will be very slow.
-.
+Since this is too slow for big datasets to get meaningful updates cycles, you can do a partial contraction using the `--core` parameter. A core factor drastically increases query times. As a result, the alternative-route search is _slowed down_ immensely.  Note that the `viaroute` service calculates alternative routes *by default*, so you should take care to disable them in each request by appending `&alternative=false` to the query.  If you do not, response times will be very slow.
 
 ```
 ./osrm-extract data.osm.pbf -p profile.lua --generate-edge-lookup
@@ -57,11 +53,12 @@ OSRM also supports updating penalties applied to turn maneuvers for more realist
 modelling of turn maneuvers. This is achieved by providing `osrm-contract` with an
 additional file that specifies turn penalty updates. For convenience, updates can be
 specified in a csv file.
-Each line has to follow the format `from_osm_id,via_osm_id,to_osm_id,penalty_in_secs`.
+Each line has to follow the format `from_osm_id,via_osm_id,to_osm_id,penalty_in_secs(,weight_penalty)?`.
+If `weight_penalty` is not specified in a CSV file then `penalty_in_secs` will be used to update turn penalty weights.
 
 ```
-138334372,15739272,138334381,0.13
-15337331,13035445,138214289,1.27
+138334372,15739272,138334381,0.13,11.1
+15337331,13035445,138214289,1.27,22.2
 137304004,15903737,15903725,0.73
 138708033,13294070,134814059,-0.07
 ```
