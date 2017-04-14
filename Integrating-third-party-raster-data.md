@@ -119,6 +119,8 @@ function segment_function (segment)
 
     if slope ~= 0 then
       segment.weight = segment.weight * (1 - penalize)
+      -- a very rought estimate of duration of the edge so that the time estimate is more accurate
+      segment.duration = segment.duration * (1+slope)
     end
   end
 end
