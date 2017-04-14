@@ -109,7 +109,7 @@ function segment_function (segment)
     local penalize = 0
 
     if distance ~= 0 and targetData.datum > 0 and sourceData.datum > 0 then
-      slope = elev_delta / distance
+      slope = elev_delta / segment.distance
     end
     
     -- these types of heuristics are fairly arbitrary and take some trial and error
