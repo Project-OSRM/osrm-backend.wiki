@@ -69,6 +69,8 @@ where the signatures both look like (`unsigned int source_id`, `int lon`, `int l
 The complete additions of both functions then might look like so (since [OSRM version 5.6.0] the parameters of `segment_function ()` changed):
 ``` lua
 api_version = 1
+properties.force_split_edges = true
+
 local LON_MIN=tonumber(os.getenv("LON_MIN"))
 local LON_MAX=tonumber(os.getenv("LON_MAX"))
 local LAT_MIN=tonumber(os.getenv("LAT_MIN"))
