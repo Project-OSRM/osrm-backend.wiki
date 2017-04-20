@@ -25,3 +25,8 @@ https://github.com/Project-OSRM/osrm-frontend
 These images are created via utilities here:
 
 https://github.com/Project-OSRM/osrm-backend-docker
+
+
+## Note on STXXL usage
+
+If you're processing big files, you may want to customize the [STXXL configuration](http://stxxl.org/tags/1.4.1/install_config.html).  In this case, the easiest thing to do is put the `.stxxl` configuration file in the same location as your `.osm.pbf` files - these get mounted in `/data` inside the container, and the working directory is set to that location when the container starts - the `.stxxl` file will be automatically read and used.
