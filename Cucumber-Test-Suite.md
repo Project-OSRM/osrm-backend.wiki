@@ -296,7 +296,7 @@ This is especially useful for testing things related to the Mercator projection 
 
 ## Response codes
 
-OSRM queries response codes can be checked using a `code` column as
+Response codes of OSRM queries can be checked using a `code` column as
 ```gherkin
         When I route I should get
           | from | to | code    |
