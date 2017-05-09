@@ -294,6 +294,15 @@ Lat/lon tables are quite similar to node maps, except the nodes are placed using
 
 This is especially useful for testing things related to the Mercator projection and huge distances.  In this case, node IDs are assigned in the `.osm` file in top-to-bottom order.  In the example above, c=1, d=2.
 
+## Response codes
+
+OSRM queries response codes can be checked using a `code` column as
+```gherkin
+        When I route I should get
+          | from | to | code    |
+          |    a |  b | NoRoute |
+```
+
 ## Annotations
 If annotations are included in the request,
 
@@ -312,6 +321,7 @@ then they can also be checked for in the response output with the following synt
 
 The fields that can be checked for are the fields that can be requested with the annotations parameter: `duration, distance, datasources, nodes, weight`.
 A `:` delineates annotation values within an annotation object within a step, a `,` delineates grouped data from the same leg object.
+
 
 ## Routability Tables
 
