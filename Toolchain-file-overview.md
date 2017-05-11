@@ -22,7 +22,7 @@
 |`.tld`                |`osrm-routed`                  | Contains a map of turn lane tuples and ids |
 |`.tls`                |`osrm-routed`                  | Holds turn lane descriptions which are stored as a vector of masks      |
 |`.osrm`               |Temporary                      | Original filtered graph data (nodes and edges)             |
-|`.restrictions`       |Temporary                      | Intermediate representation of turn restrictions           |
+|`.restrictions`       |`osrm-contract`                | Conditional restrictions are saved to disk, later to be parsed by osrm-contract for validity and application to a given processing time           |
 |`.cnbg_to_ebg`| `osrm-partition` | Maps node based graph to edge based graph |
 
 ### Files produced by osrm-contract
