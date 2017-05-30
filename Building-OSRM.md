@@ -63,6 +63,14 @@ On OS X and Ubuntu systems there are two key modes you can build in:
  - ENABLE_MASON=OFF (default): this most requires all dependencies be installed externally (via homebrew, etc)
  - ENABLE_MASON=ON: this mode fetches most required dependencies automatically (no need to install deps like libboost or libstxxl)
 
+#### OS X with MacPorts
+
+Download and compile stxxl[0] manually
+
+`port install build-essential git cmake pkg-config libbz2 libxml2 libzip boost lua tbb`
+
+[0] https://sourceforge.net/projects/stxxl/files/stxxl/
+
 #### OS X (ENABLE_MASON=ON)
 
     git clone https://github.com/Project-OSRM/osrm-backend.git
