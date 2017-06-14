@@ -91,3 +91,6 @@ https://grofers.com/ - Online grocery shopping. We use OSRM for our logistics pl
 
 ### DriveBestWay
 https://www.drivebestway.com/ - using OSRM with OSM data (only North America) as routing server for car.
+
+### QuatreEpingles
+https://www.quatreepingles.fr/ - using OSRM with OSM data as routing server for services.
