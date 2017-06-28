@@ -97,3 +97,6 @@ https://www.quatreepingles.fr/ - using OSRM with OSM data as routing server for 
 
 ### Rambler GPX Editor
 https://github.com/nwg-piotr/RamblerGPXEditor/ - OSM-based Android GPX editor.
+
+### MonitorServer transport monitoring system
+http://www.monitorserver.ru/ - using OSRM with OSM data as routing server for services.
