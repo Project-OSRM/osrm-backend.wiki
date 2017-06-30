@@ -13,13 +13,13 @@ High performance routing engine written in C++14 designed to run on OpenStreetMa
 3. The public demo server
  * [[Demo server]] and its [[API usage policy|Api-usage-policy]]
 4. Documentation
-
   * [Hosted Documentation](http://project-osrm.org)
   * [Profiles](https://github.com/Project-OSRM/osrm-backend/blob/master/docs/profiles.md) (such as car, bicycle, foot)
   * [HTTP API](https://github.com/Project-OSRM/osrm-backend/blob/master/docs/http.md) of `osrm-routed` 
   * [C++ Library API](https://github.com/Project-OSRM/osrm-backend/blob/master/docs/libosrm.md) of `libosrm`
   * [Nodejs Library API](https://github.com/Project-OSRM/node-osrm/blob/master/docs/api.md) for the NodeJS wrapper `node-osrm`
   * Internal [[Graph representation|Graph-representation]]
+  * [OpenStreetMap Mapping for Navigation Guide](https://www.mapbox.com/mapping/mapping-for-navigation/)
 5. Development
  * [[Coding guidelines|Coding-Standards]]
  * [[Cucumber test suite|Cucumber-Test-Suite]]
