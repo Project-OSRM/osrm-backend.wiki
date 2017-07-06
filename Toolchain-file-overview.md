@@ -1,17 +1,17 @@
-## File overview
+## File overview for v5.8.0
 
 ### Files produced by osrm-extract
 
 | File type            | Consumer                      |         Description                                        |
 |----------------------|-------------------------------|------------------------------------------------------------|
-|`.ebg`                |`osrm-contract`,`osrm-customize`,`osrm-partition`| Uncontracted edge based graph used as input for contractor |
+|`.ebg_nodes`          |`osrm-contract`,`osrm-customize`,`osrm-partition`| Uncontracted edge-based graph used as input for contractor (`EdgeBasedNodeDataContainer` indexed by EBG NodeID) |
 |`.edge_penalties`     |`osrm-contract`,`osrm-customize`| Gone in OSRM `>5.6` Lookup file contains static edge penalties. Only created when `--generate-edge-lookup` is passed. |
 |`.turn_weight_penalties`     |`osrm-contract`,`osrm-customize`, `osrm-routed` | Contains turn weight. |
 |`.turn_duration_penalties`     |`osrm-contract`,`osrm-customize`, `osrm-routed` | Contains turn duration.|
 |`.edge_segment_lookup`|`osrm-contract`,`osrm-customize`                | Gone in OSRM `>5.7`. Lookup file that translates between OSM ids and internal segment ids. Only created when `--generate-edge-lookup` is passed. |
 |`.enw`                |`osrm-contract`                | Contains the edge weights of the compressed EdgeBasedNodes |
 |`.geometry`           |`osrm-contract`,`osrm-customize`, `osrm-routed`                  | Geometry that was removed from the original graph. Used for returned API response.      |
-|`.nodes`              |`osrm-contract`,`osrm-customize`, `osrm-routed` | Original graph nodes (compressed geometry)                 |
+|`.nbg_nodes`              |`osrm-contract`,`osrm-customize`, `osrm-routed` | Original graph nodes (coordinates and OSM node IDs indexed by NBG NodeID)                 |
 |`.edges`              |`osrm-routed`,`osrm-customize`                  | Original graph edges (compressed geometry)                 |
 |`.fileIndex`          |`osrm-routed`                  | Leaves of the R-Tree that are loaded on-demand to memory   |
 |`.icd`                |`osrm-routed`                 | Data used to generate representations of all intersections for routing steps. |
