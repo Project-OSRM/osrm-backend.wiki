@@ -1,6 +1,14 @@
 # Graph representation
 This page explains how OSRM converts OSM data to an edge-expanded graph, given that the input data is correct.
 
+In order to use Dijkstra's algorithm, we convert OSM into a graph. We use OSM tags to get speeds, then calculate the duration (in seconds) of each edge, and add some penalties (in seconds) for turns, based on their angle. Once the graph is set up with all the data, finding the route between two points is mostly just a matter of selecting the nodes on the graph, then running Dijkstra's algorithm to find the shortest duration path. Once we have the path, we convert it back to a list of coordinates and turn instructions for spots where a turn was made.
+
+We have lots of optimizations under the hood to make it really fast, but conceptually, it works like any description of Dijkstra you will find.
+
+![](https://cloud.githubusercontent.com/assets/1892250/13710991/1b507fb6-e771-11e5-8710-8d5f16d805ce.gif)
+
+![](https://cloud.githubusercontent.com/assets/1892250/13710997/22b451c4-e771-11e5-9b05-5b6a16fca952.gif)
+
 ## OSM input data
 Data comes from OSM, which has nodes, ways and relations
 ### Node
