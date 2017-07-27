@@ -41,7 +41,7 @@ Example: at the time of writing this (v4.9.1) the demo server uses 250GB stxxl f
 disk=/path/to/stxxl,250000,syscall
 ```
 
-Check [STXXL's config documentation](http://stxxl.sourceforge.net/tags/master/install_config.html).
+Check [STXXL's config documentation](http://stxxl.org/tags/master/install_config.html).
 
 ## Creating the Hierarchy (osrm-contract)
 
