@@ -100,3 +100,6 @@ https://github.com/nwg-piotr/RamblerGPXEditor/ - OSM-based Android GPX editor.
 
 ### MonitorServer transport monitoring system
 http://www.monitorserver.ru/ - using OSRM with OSM data as routing server for services.
+
+### Rambler GPX Navigation
+https://play.google.com/store/apps/details?id=pl.nwg.dev.wear.rambler - GPX-based navigation for Android Wear smart watches.
