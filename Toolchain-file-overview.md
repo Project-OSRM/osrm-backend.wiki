@@ -4,7 +4,7 @@
 
 | File type            | Consumer                      |         Description                                        |
 |----------------------|-------------------------------|------------------------------------------------------------|
-|`.ebg_nodes`          |`osrm-contract`,`osrm-customize`,`osrm-partition`| Uncontracted edge-based graph used as input for contractor (`EdgeBasedNodeDataContainer` indexed by EBG NodeID) |
+|`.ebg_nodes`          |`osrm-contract`,`osrm-customize`,`osrm-partition`, `osrm-routed`| Uncontracted edge-based graph used as input for contractor (`EdgeBasedNodeDataContainer` indexed by EBG NodeID) |
 |`.edge_penalties`     |`osrm-contract`,`osrm-customize`| Gone in OSRM `>5.6` Lookup file contains static edge penalties. Only created when `--generate-edge-lookup` is passed. |
 |`.turn_weight_penalties`     |`osrm-contract`,`osrm-customize`, `osrm-routed` | Contains turn weight. |
 |`.turn_duration_penalties`     |`osrm-contract`,`osrm-customize`, `osrm-routed` | Contains turn duration.|
