@@ -70,3 +70,12 @@ _Every line should be a penalty, an empty line will result in an turn penalty fi
 ```
 
 The value of turn durations and weights must be in range [-3276.8, 3276.7] and [-32768/10^{weight_precision}, 32767/10^{weight_precision}] respectively.
+
+# Multiple data files
+
+It is possible to specify multiple CSV files:
+```
+./osrm-contract data.osrm --segment-speed-file updates1.csv  --segment-speed-file updates2.csv
+```
+
+To merge conflicting values a `last-one-wins` behavior is used. So values in `updates2.csv` will have higher priority than in `updates1.csv`. The priority for values with equal keys in one file is not specified.
