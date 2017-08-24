@@ -105,4 +105,4 @@ http://www.monitorserver.ru/ - using OSRM with OSM data as routing server for se
 https://play.google.com/store/apps/details?id=pl.nwg.dev.wear.rambler - GPX-based navigation for Android Wear smart watches.
 
 ### rCarto/osrm R-package
-https://github.com/rCarto/osrm/
+https://github.com/rCarto/osrm/ - uses the demo server if "osrm.server" option is unchanged
