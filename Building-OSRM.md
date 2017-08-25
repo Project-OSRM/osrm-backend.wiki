@@ -93,6 +93,35 @@ To be able to compile tools:
 `brew install GDAL`
 
 ### Red Hat Enterprise Linux, Fedora, or CentOS
+
+#### CentOS 7.x
+CentOS 7.x only ships with gcc 4.8.5 which is too old to build OSRM, so install a more recent gcc from the CentOS Software Collections:
+```bash
+yum install yum-utils centos-release-scl
+yum-config-manager --enable rhel-server-rhscl-7-rpms
+yum install devtoolset-6
+```
+Start a new shell with the gcc-6 environment:
+```bash
+scl enable devtoolset-6 bash
+```
+A few other dependencies are needed:
+```bash
+yum install git cmake zlib-devel
+```
+For all other dependencies make use of mason so that Boost and so on don't have to be built manually as well:
+```bash
+git clone https://github.com/Project-OSRM/osrm-backend.git
+cd osrm-backend
+mkdir build
+cd build
+cmake .. -DENABLE_MASON=ON
+make
+make install
+```
+
+#### Others
+
 See [this](https://github.com/Project-OSRM/osrm-backend/issues/437) issue about CentOS/RHEL 6 compiler versions.
 
 See [this](https://github.com/Project-OSRM/osrm-backend/issues/1942) issue about Fedora and Lua 5.3.
