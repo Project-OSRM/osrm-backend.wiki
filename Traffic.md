@@ -2,13 +2,14 @@
 
 OSRM has experimental support of traffic data, as of 4.9.0. This
 is achieved by providing `osrm-contract` with an additional file that specifies
-edge weight updates. For convenience, updates can be specified in a csv file; each line has to follow the format `from_osm_id,to_osm_id,edge_speed_in_km_h(,edge_rate)?`. If `edge_rate` is not specified in a CSV file then the edge speed in meters per second will be used to update edge weight (corresponds to the "duration" weight). An example of a CSV file for traffic updates is:
+edge weight updates. For convenience, updates can be specified in a csv file; each line has to follow the format `from_osm_id,to_osm_id,edge_speed_in_km_h(,edge_rate?,(anything else)?)?`. If the `edge_rate` column is completely missing (i.e. the file only has 3 files), then the edge speed in meters per second will be used to update edge weight (corresponds to the "duration" weight). If the `edge_rate` column is supplied but the value is blank, then the existing weight on that edge will be kept, but the duration will be updated.  An example of a CSV file for traffic updates is:
 
 ```
-425656,425655,14,10.5
-50267,27780,32,30.3
-25296,25295,24
-34491,34494,3
+50267,27780,32,30.3     <- duration will be updated, weight will be updated with 30.3*length
+25296,25295,24          <- duration will be updated, weight will be updated to match duration
+34491,34494,3,          <- duration will be updated, weight will be unchanged
+2837,23844,3,,junk      <- duration will be updated, weight will be unchanged, junk is ignored
+1283974,2387,3,junk     <- will cause an error
 ```
 
 _Every line should be a restriction, an empty line will result in an Segment speed file updates.csv malformed error_
