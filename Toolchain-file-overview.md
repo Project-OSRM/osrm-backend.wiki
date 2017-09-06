@@ -1,4 +1,3 @@
-## File overview for v5.8.0
 
 ### Files produced by osrm-extract
 
@@ -49,4 +48,4 @@
 | File type            | Consumer                      |         Description                                        |
 |----------------------|-------------------------------|----------------------------------------|
 |`.mldgr`| `osrm-routed` |  Search graph for MLD |
-|`.cell_metrics`| `osrm-routed` |  Metrics for MLD | Contains weight and duration data for cells
+|`.cell_metrics`| `osrm-routed` |  Metrics for MLD |
