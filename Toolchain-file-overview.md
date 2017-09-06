@@ -49,3 +49,4 @@
 | File type            | Consumer                      |         Description                                        |
 |----------------------|-------------------------------|----------------------------------------|
 |`.mldgr`| `osrm-routed` |  Search graph for MLD |
+|`.cell_metrics`| `osrm-routed` |  Metrics for MLD |
