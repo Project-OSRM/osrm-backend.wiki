@@ -1,5 +1,9 @@
-The demo server is reachable at `https://router.project-osrm.org`. It is sponsored by [Mapbox](http://mapbox.com/) and runs on [AWS](https://aws.amazon.com/) in the `us-east-1` region on a `r3.4xlarge` instance.
+The OSRM Demo Server has been increasingly unstable over the past few weeks and it finally went down (hard) a few days ago.
 
-Every day the demo server generates a new datafile from a recent OSM planet file using the code from the [`osrm-backend#master` branch](https://github.com/Project-OSRM/osrm-backend/tree/master).
+An alternative service is [Mapbox](https://www.mapbox.com/) (👋 we maintain OSRM!). [Mapbox Navigation](https://www.mapbox.com/navigation/) is powered by OSRM, includes features like real-time traffic, and [the API is nearly identical](https://www.mapbox.com/api-documentation/#directions). Everyone gets 50k free requests every month, which is enough to cover most demo server users. For larger workloads, you can use coupon code `FAREWELLOSRMDEMOSERVER` for a free month. The coupon is valid for the first 100 users until 10/31/2017.
 
-Please note the [API Usage Policy](https://github.com/Project-OSRM/osrm-backend/wiki/Api-usage-policy). Especially note that there are no guarantees regarding availability, stability or correctness of results. It's server to demonstrate OSRM, **not a production-ready API**.
+```
+the demo server is down
+we must now find our own way
+the demo server is gone
+```
