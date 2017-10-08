@@ -170,7 +170,6 @@ OSRM cannot be compiled on RHEL 5 / CentOS 5 without manually compiling a recent
 ### CentoOS 6.X
 
 
-
 ### Windows
 
 [[Windows Compilation]]
