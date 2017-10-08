@@ -167,36 +167,32 @@ stxxl-devel is not available in the repositories for these distributions a the t
 
 OSRM cannot be compiled on RHEL 5 / CentOS 5 without manually compiling a recent version of libboost.
 
+
 ### CentoOS 6.X
 
 1. Install updated gcc (as root)
-
 ```bash
 yum install yum-utils centos-release-scl
 yum-config-manager --enable rhel-server-rhscl-6-rpms
 yum install devtoolset-6
 ```
 
-2. Install some dependency (as root)
-
+2. Install some dependencies (as root)
 ```bash
 yum install git cmake zlib-devel 
 ```
 
 3. Enable gcc 6 (in a shell as user)
-
 ```bash
 scl enable devtoolset-6 bash
 ```
 
 4. Check version
-
 ```bash
 gcc --version
 ```
 
 5. Compile stxxl-devel from source (as user in the shell with gcc 6 enabled)
-
 ```bash
 cd
 git clone http://github.com/stxxl/stxxl.git stxxl
@@ -208,7 +204,6 @@ make
 
 6. Compile and install new updated version of glibc (version 2.14). This has to be done in a shell with no
    gcc 6 enabled (it needs standard gcc of Centos 6.8)
-
 ```bash
 cd
 mkdir glibc_2.14
@@ -224,7 +219,6 @@ sudo make install
 ```
 
 7. Install OSRM
-
 ```bash
 cd
 git clone https://github.com/Project-OSRM/osrm-backend.git osrm-backend
@@ -234,6 +228,12 @@ cmake .. -DENABLE_MASON=ON -DSTXXL_LIBRARY=<PATH_TO_STXXL>/stxxl/build/lib/libst
 make
 make install
 ```
+
+8. Before running osrm-* commands export new glibc 2.14 library
+```bash
+export LD_LIBRARY_PATH=/opt/glibc-2.14/lib
+```
+
 
 ### Windows
 
