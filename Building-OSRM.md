@@ -169,6 +169,71 @@ OSRM cannot be compiled on RHEL 5 / CentOS 5 without manually compiling a recent
 
 ### CentoOS 6.X
 
+1. Install updated gcc (as root)
+
+```bash
+yum install yum-utils centos-release-scl
+yum-config-manager --enable rhel-server-rhscl-6-rpms
+yum install devtoolset-6
+```
+
+2. Install some dependency (as root)
+
+```bash
+yum install git cmake zlib-devel 
+```
+
+3. Enable gcc 6 (in a shell as user)
+
+```bash
+scl enable devtoolset-6 bash
+```
+
+4. Check version
+
+```bash
+gcc --version
+```
+
+5. Compile stxxl-devel from source (as user in the shell with gcc 6 enabled)
+
+```bash
+cd
+git clone http://github.com/stxxl/stxxl.git stxxl
+mkdir stxxl/build
+cd stxxl/build
+cmake -DCMAKE_BUILD_TYPE=Release ..  # Disable debug mode
+make 
+```
+
+6. Compile and install new updated version of glibc (version 2.14). This has to be done in a shell with no
+   gcc 6 enabled (it needs standard gcc of Centos 6.8)
+
+```bash
+cd
+mkdir glibc_2.14
+cd glibc_2.14
+wget http://ftp.gnu.org/gnu/glibc/glibc-2.14.tar.gz
+tar xvzf glibc-2.14.tar.gz
+cd glibc-2.14
+mkdir build
+cd build
+../configure --prefix=/opt/glibc-2.14
+make -j4
+sudo make install
+```
+
+7. Install OSRM
+
+```bash
+cd
+git clone https://github.com/Project-OSRM/osrm-backend.git osrm-backend
+mkdir osrm-backend/build
+cd osrm-backend/build
+cmake .. -DENABLE_MASON=ON -DSTXXL_LIBRARY=<PATH_TO_STXXL>/stxxl/build/lib/libstxxl.a
+make
+make install
+```
 
 ### Windows
 
