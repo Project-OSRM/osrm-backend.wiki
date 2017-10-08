@@ -203,7 +203,7 @@ make
 ```
 
 6. Compile and install new updated version of glibc (version 2.14). This has to be done in a shell with no
-   gcc 6 enabled (it needs standard gcc of Centos 6.8)
+   gcc 6 enabled (it needs standard gcc of Centos 6.x)
 ```bash
 cd
 mkdir glibc_2.14
