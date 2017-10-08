@@ -167,6 +167,10 @@ stxxl-devel is not available in the repositories for these distributions a the t
 
 OSRM cannot be compiled on RHEL 5 / CentOS 5 without manually compiling a recent version of libboost.
 
+### CentoOS 6.X
+
+
+
 ### Windows
 
 [[Windows Compilation]]
