@@ -1,12 +1,35 @@
 # How to run the tool chain
 
-Quickstart:
+There are two pre-processing pipelines available:
+- Contraction Hierarchies (CH) which best fits use-cases where query performance is key, especially for large distance matrices
+- Multi-Level Dijkstra (MLD) which best fits use-cases where query performance still needs to be very good; and live-updates to the data need to be made e.g. for regular [Traffic updates](https://github.com/Project-OSRM/osrm-backend/wiki/Traffic)
 
-``` BASH
+Our efforts are shifting towards the MLD pipeline with some features seeing MLD-specific implementations (such as multiple alternative routes). We recommend using the MLD pipeline except for special use-cases such as very large distance matrices where the CH pipeline is still faster.
+
+
+
+## Quickstart
+
+For the MLD pipeline we need to extract (`osrm-extract`) a graph out of the OpenStreetMap base map, then partition (`osrm-partition`) this graph recursively into cells, customize the cells (`osrm-customize`) by calculating routing weights for all cells, and then spawning up the development HTTP server (`osrm-routed`) responding to queries:
+
+```
+wget http://download.geofabrik.de/europe/germany/berlin-latest.osm.pbf
+
+osrm-extract berlin.osm.pbf
+osrm-partition berlin.osrm
+osrm-customize berlin.osrm
+
+osrm-routed --algorithm=MLD berlin.osrm 
+```
+
+For CH the partition and customize pipeline stage gets replaced by adding shortcuts from the Contraction Hierarchies algorithm (`osrm-contract`):
+
+```
 wget http://download.geofabrik.de/europe/germany/berlin-latest.osm.pbf
 
 osrm-extract berlin-latest.osm.pbf -p profiles/car.lua
 osrm-contract berlin-latest.osrm
+
 osrm-routed berlin-latest.osrm
 ```
 
