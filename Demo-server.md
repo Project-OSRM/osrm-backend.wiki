@@ -9,3 +9,5 @@ https://router.project-osrm.org/route/v1/driving/13.414167165756226,52.521672150
 ```
 
 You can find API documentation on the project page http://project-osrm.org and in this wiki.
+
+**Note**: the demo server usage is restricted to reasonable, non-commercial use-cases. We provide no guarantees wrt. uptime, latency, or data updates. If in doubt please ping us and ask first. Or use a commercial service such as Mapbox.
