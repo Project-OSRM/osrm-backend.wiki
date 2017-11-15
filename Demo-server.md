@@ -1,9 +1,11 @@
-The OSRM Demo Server has been increasingly unstable over the past few weeks and it finally went down (hard) a few days ago.
+Mapbox hosts an OSRM demo server at http://project-osrm.org with
+- the routing engine at http://router.project-osrm.org
+- the frontend at http://map.project-osrm.org
 
-An alternative service is [Mapbox](https://www.mapbox.com/) (👋 we maintain OSRM!). [Mapbox Navigation](https://www.mapbox.com/navigation/) is powered by OSRM, includes features like real-time traffic, and [the API is nearly identical](https://www.mapbox.com/api-documentation/#directions). Everyone gets 50k free requests every month, which is enough to cover most demo server users. For larger workloads, you can use coupon code `FAREWELLOSRMDEMOSERVER` for a free month. The coupon is valid for the first 100 users until 10/31/2017.
+Example query in Berlin:
 
 ```
-demo server down
-we must now find our own way
-demo server gone
+https://router.project-osrm.org/route/v1/driving/13.414167165756226,52.52167215019524;13.4197763,52.5003103?geometries=geojson&alternatives=true&steps=true&generate_hints=false
 ```
+
+You can find API documentation on the project page http://project-osrm.org and in this wiki.
