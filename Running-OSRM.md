@@ -92,3 +92,29 @@ Here is how to run an example query:
 ```Bash
 curl "http://127.0.0.1:5000/route/v1/driving/13.388860,52.517037;13.385983,52.496891?steps=true"
 ```
+
+## Running multiple profiles on one machine
+
+Below is an example `nginx.conf` configuration that shows how to configure an `nginx` as a reverse proxy to send different requests to different `osrm-routed` instances:
+
+```
+server {
+        listen 80 default_server;
+        listen [::]:80 default_server ipv6only=on;
+
+        # catch all v5 routes and send them to OSRM
+        location /route/v1/driving   { proxy_pass http://localhost:5000; }
+        location /route/v1/walking   { proxy_pass http://localhost:5001; }
+        location /route/v1/cycling   { proxy_pass http://localhost:5002; }
+
+        # Everything else is a mistake and returns an error
+        location /           {
+          add_header Content-Type text/plain;
+          return 404 'Your request is bad and you should feel bad.';
+        }
+}
+```
+
+This setup assumes you have 3 different `osrm-routed` servers running, each using a different `.osrm` file set, and each running on a different HTTP port (5000, 5001, and 5002).
+
+The `driving`, `walking`, `cycling` part of the URL is used by `nginx` to select the correct proxy backend, but after that, `osrm-routed` ignores it and just returns a route on whatever data that instance of `osrm-routed` is running with.  It's up to you to ensure that the correct `osrm-routed` instance is using the correct datafiles so that `/driving/` actually routes on a dataset generated from the `car.lua` profile.
