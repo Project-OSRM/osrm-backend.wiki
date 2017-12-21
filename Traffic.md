@@ -26,7 +26,7 @@ The from/to ids are OSM node IDs that are directly connected.  To update the spe
 
 As of OSRM 5.7 the `--generate-edge-lookup` flag does nothing and this will work without it.
 
-Since this is too slow for big datasets to get meaningful updates cycles, you can do a partial contraction using the `--core` parameter. A core factor drastically increases query times. As a result, the alternative-route search is _slowed down_ immensely.  Note that the `viaroute` service calculates alternative routes *by default*, so you should take care to disable them in each request by appending `&alternative=false` to the query.  If you do not, response times will be very slow.
+Since this is too slow for big datasets to get meaningful updates cycles, you can do a partial contraction using the `--core` parameter. A core factor drastically increases query times. As a result, the alternative-route search is _slowed down_ immensely. Note that the `viaroute` service does not calculate alternative routes *by default*, so you should take care if you enable it to the query.  If you do response times will be very slow.
 
 ```
 ./osrm-extract data.osm.pbf -p profile.lua --generate-edge-lookup
