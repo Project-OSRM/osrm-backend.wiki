@@ -22,7 +22,7 @@ Several ways can share the same node where they cross.
 An OSM relation relates several nodes or ways, or both. It can be used for turn restrictions, routes, and other things. A relation is often not a physical structure, but an abstraction like a bus route for example.
 
 ## OSRM edge-expanded graph
-OSRM loads the OSM data, and transforms it into an edge-expanded graph that's better suited for modelling turn costs and turn restrictions. Suppose the followiing OSM data is loaded:
+OSRM loads the OSM data, and transforms it into an edge-expanded graph that's better suited for modelling turn costs and turn restrictions. Suppose the following OSM data is loaded:
 
 ```
 |   |   | d |
