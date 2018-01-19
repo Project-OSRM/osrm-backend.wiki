@@ -2,7 +2,7 @@
 
 OSRM has experimental support of traffic data, as of 4.9.0. This
 is achieved by providing `osrm-contract` with an additional file that specifies
-edge weight updates. For convenience, updates can be specified in a csv file; each line has to follow the format `from_osm_id,to_osm_id,edge_speed_in_km_h(,edge_rate?,(anything else)?)?`. If the `edge_rate` column is completely missing (i.e. the file only has 3 files), then the edge speed in meters per second will be used to update edge weight (corresponds to the "duration" weight). If the `edge_rate` column is supplied but the value is blank, then the existing weight on that edge will be kept, but the duration will be updated.  An example of a CSV file for traffic updates is:
+edge weight updates. For convenience, updates can be specified in a csv file; each line has to follow the format `from_osm_id,to_osm_id,edge_speed_in_km_h(,edge_rate?,(anything else)?)?`. If the `edge_rate` column is completely missing (i.e. the file only has 3 columns), then the edge speed in meters per second will be used to update edge weight (corresponds to the "duration" weight). If the `edge_rate` column is supplied but the value is blank, then the existing weight on that edge will be kept, but the duration will be updated.  An example of a CSV file for traffic updates is:
 
 ```
 50267,27780,32,30.3     <- duration will be updated, weight will be updated with 30.3*length
