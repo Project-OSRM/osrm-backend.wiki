@@ -77,4 +77,22 @@ The `direction=XXX` tag may contain the following values:
 
 ## Examples
 
-TODO
+The left turn from New York Avenue in Washington DC onto I-395 South (Center Leg Freeway) involves turning left onto a way that joins the divided road, then turning left again onto the I-395 highway itself.
+
+Without additional hints, OSRM emits the following instructions:
+
+<img width="714" alt="screen shot 2018-02-14 at 4 21 30 pm" src="https://user-images.githubusercontent.com/1892250/36235113-8a38ed1a-11a3-11e8-90a7-5d416f886a90.png">
+
+However, from the drivers point of view, this should just be a simple left turn.  For better or worse, the cross-road has been modelled as a `highway=motorway_link` (4th street to the north is `highway=tertiary`, and to the south it'ss `highway=primary`).
+
+<img width="884" alt="screen shot 2018-02-14 at 4 28 41 pm" src="https://user-images.githubusercontent.com/1892250/36235277-5f9758b6-11a4-11e8-92ae-48ae76930daf.png">
+
+which triggers the "Take the ramp" part of the instruction.  (Side note: the choice of `highway=motorway_link` here seems likely to be a workaround mapped for a *different* routing engine's heuristics for generating turn-by-turn instructions).
+
+The satellite view shows the difference between the real roads and how OSM is modelled here:
+
+<img width="567" alt="screen shot 2018-02-14 at 4 34 12 pm" src="https://user-images.githubusercontent.com/1892250/36235358-ef03cc78-11a4-11e8-8a97-03d54f33eb47.png">
+
+([Mapillary link](https://www.mapillary.com/app/?lat=38.905121388888915&lng=-77.01579805555554&z=17&pKey=MrrcS7ayk3-dh6hh7wfavA&focus=photo))
+
+
