@@ -1,10 +1,30 @@
 As of OSRM 5.16, OSRM supports a data-driven way to set the turn instructions returned by the routing engine.
 
-The primary purpose here is to allow a human override when OSRM's network analysis/heuristics get the instruction type wrong, or don't yet have sufficient logic to cope with some complicated situation.
+This page describes an OSM relation that allows encoding "routing instruction hints" in OSM as additional metadata on top of the existing network topology.
 
-Overrides are encoded in the OSM data in the form of [relations](https://wiki.openstreetmap.org/wiki/Relation).  The relation described the maneuver, and what instructions should be emitted there.  These values will be used in preference to any internally calculated instructions.
+## Rationale
 
-## The `maneuver` relation
+OSM mapping isn't always consistent, and there can be several "valid" ways to model a single intersection.  The shape of the modeling doesn't always really match the road surface (which is what humans see when they're traveling), particularly for complex, and condensed intersections, even though the connectivity is correct and valid.  Consider the following alternative ways of mapping an [SPUI](https://en.wikipedia.org/wiki/Single-point_urban_interchange):
+
+<img src="https://user-images.githubusercontent.com/369696/32610745-5eafc214-c56c-11e7-8332-68c89ddfba3f.png"/>
+<img src="https://user-images.githubusercontent.com/369696/32610871-b65f1244-c56c-11e7-974e-269b9ac86bbb.png"/>
+<img src="https://user-images.githubusercontent.com/369696/32611808-45510d5c-c56f-11e7-9ab8-c0f105a6ad28.png"/>
+
+All of these have valid network topology - you can only transition across this intersection in legal ways.
+
+However, from the perspective of the routing engine, the "internal ways" for the intersection are hard to decode.  Do they represent real drivable ways that need turn annoucements, or are they "virtual" ways that are simply there to provide network connectivity?
+
+Another good example of the disconnect between network modeling and the shape of the pavement:
+
+<img width="448" alt="screen shot 2018-02-15 at 10 54 37 am" src="https://user-images.githubusercontent.com/1892250/36275436-aff90b42-123f-11e8-82b3-c082cd451977.png">
+
+The circled section here is somewhat of a modeling artefact, and the routing engine needs to ask the question "Do I announce a turn onto this section, or not?"
+
+This is not always an easy decision to make - there are many ways of drawing complicated intersections, all of them valid from a topology point of view, but each can be interpreted differently when it comes to announcing guidance.
+
+## Enter the `maneuver` relation
+
+The purpose of the maneuver relation is to describe the "human interpretation" of a maneuver through a complicated intersection.  It's a hint to a routing engine that "if a route follows this path, here's what you should announce", bypassing heuristics to interpret the way OSM is drawn here.
 
 In XML form, a `maneuver` relation looks like this:
 
