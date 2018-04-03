@@ -31,6 +31,7 @@ On Mac OS X, add the following to `/etc/sysctl.conf`:
 ```
 kern.sysv.shmmax=1073741824
 kern.sysv.shmall=262144
+kern.sysv.shmseg=256
 ```
 
 Then reboot.
