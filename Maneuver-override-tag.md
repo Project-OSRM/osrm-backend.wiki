@@ -96,6 +96,7 @@ The `direction=XXX` tag may contain the following values:
 | `sharp_right` | The maneuver at the `via` location is a `sharp_right` |
 | `slight_right` | The maneuver at the `via` location is a `slight_right` |
 | `right` | The maneuver at the `via` location is a `right` |
+| `straight` | The maneuver at the `via` location is a `straight` |
 
 ## Examples
 
