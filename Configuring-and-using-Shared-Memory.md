@@ -96,10 +96,18 @@ $ sudo getcap `which osrm-datastore`
 osrm-datastore = cap_ipc_lock+ep
 ```
 
+
 Starting the routing process and pointing it to shared memory is also very, very easy:
 
 ```Bash
-$ ./osrm-routed --shared-memory=yes
+$ ./osrm-routed --shared-memory
+```
+
+Since OSRM 5.17 we allow multiple datasets in memory at the same time:
+
+```
+$ ./osrm-datastore --datset-name=mydata /path/to/data.osrm
+$ ./osrm-routed --datset-name=mydata --shared-memory
 ```
 
 Locking mechanism and cleaning locks
