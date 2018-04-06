@@ -106,8 +106,8 @@ $ ./osrm-routed --shared-memory
 Since OSRM 5.17 we allow multiple datasets in memory at the same time:
 
 ```
-$ ./osrm-datastore --datset-name=mydata /path/to/data.osrm
-$ ./osrm-routed --datset-name=mydata --shared-memory
+$ ./osrm-datastore --dataset-name=mydata /path/to/data.osrm
+$ ./osrm-routed --dataset-name=mydata --shared-memory
 ```
 
 Locking mechanism and cleaning locks
