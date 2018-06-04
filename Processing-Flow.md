@@ -102,7 +102,7 @@ When node_function() returns, ExtractorCallbacks::nodeFunction() adds the node t
  | 4     | 5  | # e
 ```
 
-Node that the node ids are copied from the input file, and doesn't have to be (and in real life are not) consecutive, or start from zero. The ordering of the nodes in the vector follows the ordering in the input file.
+Note that the node ids are copied from the input file, and doesn't have to be (and in real life are not) consecutive, or start from zero. The ordering of the nodes in the vector follows the ordering in the input file.
  
 ##### Parsing Ways
 PBFParser::parseWay() first stores all ways in a local vector, with each way containing a list of the nodes it passes:
