@@ -1,3 +1,12 @@
+## WARNING!
+
+osrm-extract-conditionals deprecated since begin of 2018. Now proper commands are:
+```
+osrm-extract --parse-conditional-restrictions
+osrm-contract --parse-conditionals-from-now 1517908115 --time-zone-file tz.json
+```
+For more information see: https://github.com/Project-OSRM/osrm-backend/issues/4852
+
 ## Preconditions
 
 The tool `osrm-extract-conditionals` requires Boost library version 1.61, [Shapefile library](http://shapelib.maptools.org/) that can be installed as
