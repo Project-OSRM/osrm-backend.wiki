@@ -70,7 +70,7 @@ ab-bc (from ab, continue on bc)
 ba-ab (from ba, do a u-turn at a and return on ab)
 bc-cd (from bc, turn left onto dc)
 bc-ce (from bc, turn right onto ce)
-cb-ba (from cb, continue along on bc
+cb-ba (from cb, continue along on ba)
 cd-dc (from cd, do a u-turn at d and return on dc)
 ce-ec (from ce, do a u turn at e and return on ec)
 dc-cb (from dc, turn right onto cd)
