@@ -70,7 +70,6 @@ This can be seen in action through the demo application, [OSMNavigator](https://
 
 ### Routing for Indonesia - Navigasi.Net
 http://maps.navigasi.net
-http://tiles.navigasi.net
 Use its own map data source. OSRM as routing engine and Backend layout with additional layer of provincial infographics
 
 
