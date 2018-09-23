@@ -2,7 +2,7 @@ This page describes building OSRM on Ubuntu using the system's `apt` package man
 
 See [[Building with Mason]] for how to use external pre-built packages instead.
 
-### Ubuntu 16.04
+### Ubuntu 16.04 and 18.04
 
     sudo apt install build-essential git cmake pkg-config \
     libbz2-dev libstxxl-dev libstxxl1v5 libxml2-dev \
