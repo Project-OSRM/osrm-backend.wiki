@@ -82,8 +82,8 @@ https://www.naviki.org Worldwide bicycle routing with different profiles.
 ### NNNOW.com
 https://www.nnnow.com/store-locator Find Nearby stores
 
-### Heytaxi.ma
-https://heytaxi.ma Taxi ride share in Morocco
+### yala.ma
+https://yala.ma Ride sharing in Morocco
 
 ### Grofers
 https://grofers.com/ - Online grocery shopping. We use OSRM for our logistics planning.
