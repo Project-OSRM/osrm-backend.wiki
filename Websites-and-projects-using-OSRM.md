@@ -111,3 +111,7 @@ Using OSRM for compute routes between carpooling destinies and showing into a ma
 * https://carpoolear.com.ar/app/
 * https://play.google.com/store/apps/details?id=com.sts.carpoolear&hl=es_419
 * https://itunes.apple.com/ar/app/carpoolear/id1045211385?mt=8
+
+### Cmore
+Using OSRM for create a stay 
+https://cmore.fr/
