@@ -20,6 +20,8 @@ wget https://github.com/Project-OSRM/osrm-backend/archive/vX.Y.Z.tar.gz
 tar -xzf vX.Y.Z.tar.gz
 cd osrm-backend-X.Y.Z
 ```
+#### Install cmake3
+yum install cmake3
 
 #### Building
 
@@ -28,7 +30,7 @@ See below for required dependencies.
 ```
 mkdir -p build
 cd build
-cmake .. -DCMAKE_BUILD_TYPE=Release
+cmake .. -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=/opt/rh/devtoolset-6/root/usr/bin/g++
 cmake --build .
 sudo cmake --build . --target install
 ```
