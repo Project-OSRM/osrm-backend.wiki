@@ -20,8 +20,6 @@ wget https://github.com/Project-OSRM/osrm-backend/archive/vX.Y.Z.tar.gz
 tar -xzf vX.Y.Z.tar.gz
 cd osrm-backend-X.Y.Z
 ```
-#### Install cmake3
-yum install cmake3
 
 #### Building
 
@@ -30,7 +28,7 @@ See below for required dependencies.
 ```
 mkdir -p build
 cd build
-cmake .. -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=/opt/rh/devtoolset-6/root/usr/bin/g++
+cmake .. -DCMAKE_BUILD_TYPE=Release
 cmake --build .
 sudo cmake --build . --target install
 ```
@@ -110,6 +108,9 @@ scl enable devtoolset-6 bash
 A few other dependencies are needed:
 ```bash
 yum install git cmake zlib-devel
+
+#### Install cmake3
+yum install cmake3
 ```
 For all other dependencies make use of mason so that Boost and so on don't have to be built manually as well:
 ```bash
@@ -117,7 +118,7 @@ git clone https://github.com/Project-OSRM/osrm-backend.git
 cd osrm-backend
 mkdir build
 cd build
-cmake .. -DENABLE_MASON=ON
+cmake .. -DENABLE_MASON=ON -DCMAKE_CXX_COMPILER=/opt/rh/devtoolset-6/root/usr/bin/g++
 make
 make install
 ```
