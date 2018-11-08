@@ -23,6 +23,8 @@
 |`.osrm`               |Temporary                      | Original filtered graph data (nodes and edges)             |
 |`.restrictions`       |`osrm-contract`                | Conditional restrictions are saved to disk, later to be parsed by osrm-contract for validity and application to a given processing time           |
 |`.cnbg_to_ebg`| `osrm-partition` | Maps node based graph to edge based graph |
+|`.cnbg` | |
+|`.ebg`  | |
 
 ### Files produced by osrm-contract
 
