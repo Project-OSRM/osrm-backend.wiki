@@ -25,6 +25,7 @@
 |`.cnbg_to_ebg`| `osrm-partition` | Maps node based graph to edge based graph |
 |`.cnbg` | |
 |`.ebg`  | |
+|`.turn_penalties_index` | |
 
 ### Files produced by osrm-contract
 
