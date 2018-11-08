@@ -26,7 +26,7 @@
 |`.cnbg` | |
 |`.ebg`  | |
 |`.turn_penalties_index` | |
-
+|`.maneuver_overrides` | |
 ### Files produced by osrm-contract
 
 | File type            | Consumer                      |         Description                                        |
