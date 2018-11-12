@@ -107,10 +107,9 @@ scl enable devtoolset-6 bash
 ```
 A few other dependencies are needed:
 ```bash
-yum install git cmake zlib-devel
+yum install git cmake3 zlib-devel
 
-#### Install cmake3
-yum install cmake3
+
 ```
 For all other dependencies make use of mason so that Boost and so on don't have to be built manually as well:
 ```bash
@@ -118,7 +117,7 @@ git clone https://github.com/Project-OSRM/osrm-backend.git
 cd osrm-backend
 mkdir build
 cd build
-cmake .. -DENABLE_MASON=ON -DCMAKE_CXX_COMPILER=/opt/rh/devtoolset-6/root/usr/bin/g++
+cmake3 .. -DENABLE_MASON=ON -DCMAKE_CXX_COMPILER=/opt/rh/devtoolset-6/root/usr/bin/g++
 make
 make install
 ```
