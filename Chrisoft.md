@@ -1,1 +1,0 @@
-Se utiliza para pruebas de aplicaciones moviles
