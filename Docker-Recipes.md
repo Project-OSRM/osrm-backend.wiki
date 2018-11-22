@@ -1,4 +1,4 @@
-We publish ready to use lightweight Docker images based on Alpine Linux for each OSRM release:
+We publish ready to use lightweight Docker images based on Debian for each OSRM release:
 
 https://hub.docker.com/r/osrm/osrm-backend/
 
