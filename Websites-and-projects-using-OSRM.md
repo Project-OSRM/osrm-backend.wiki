@@ -115,3 +115,11 @@ Using OSRM for compute routes between carpooling destinies and showing into a ma
 ### Cmore
 Using OSRM for create a stay 
 https://cmore.fr/
+
+### Click&Go conductores
+Using OSRM to calculate routes distance and duration from point A to point B for taxi drivers. Also using OSM (Nominatim) to reverse geocode addresses.
+https://clickingec.com
+https://play.google.com/store/apps/details?id=com.clickingec.clickandgo
+https://play.google.com/store/apps/details?id=com.clickingec.clickandgo.conductores
+https://itunes.apple.com/us/app/click-go/id1393805507?ls=1&mt=8
+https://itunes.apple.com/us/app/click-go-conductores/id1397432471?ls=1&mt=8
