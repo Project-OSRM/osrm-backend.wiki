@@ -49,6 +49,18 @@ For even more speedups use the `--level-cache` option:
 ```
 A level cache should always be generated with a full hierarchy (core=1.0). After this initial generation, any core factor can be specified.
 
+Alternatively, you can use the MLD routing algorithm - this calculates routes more slowly than CH, but traffic imports are significantly faster:
+
+```
+./osrm-extract data.osm.pbf -p profile.lua
+./osrm-partition data.osrm
+
+# Run the following in a loop as you replace updates.csv with new data
+./osrm-customize data.osrm --segment-speed-file updates.csv
+```
+
+Remember to re-load the data by either restarting `osrm-routed`, or using `osrm-routed -s` along with `osrm-datastore`.
+
 # Turn penalty data
 OSRM also supports updating penalties applied to turn maneuvers for more realistic
 modelling of turn maneuvers. This is achieved by providing `osrm-contract` with an
