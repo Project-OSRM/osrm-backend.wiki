@@ -38,7 +38,7 @@ cmake ..
 cmake --build .
 ```
 
-Then run with the pre-processed osrm data as an argument e.g.:
+Then run with the pre-processed osrm data as an argument e.g:
 
 ```
 g++ osrm-backend monaco.osrm
