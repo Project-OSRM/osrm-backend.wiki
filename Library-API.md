@@ -24,3 +24,14 @@ To summarize:
  - create an `OSRM` instance initialized with a `EngineConfig`
  - call the service function on the `OSRM` object providing service specific `*Parameters`
  - check the return code and use the JSON result
+
+-------------------------------------------------------------------------------------------------------------------
+
+Building The C++ API example application:
+
+Once libosrm is installed on your system, move to the example folder containing the example.cpp file, then run:
+
+'mkdir build
+cd build
+cmake ..
+cmake --build .'
