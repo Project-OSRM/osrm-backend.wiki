@@ -27,7 +27,7 @@ To summarize:
 
 -------------------------------------------------------------------------------------------------------------------
 
-Building The C++ API example application:
+Building and Running The C++ API example application:
 
 Once libosrm is installed on your system, move to the example folder containing the example.cpp file, then run:
 
