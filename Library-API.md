@@ -31,7 +31,7 @@ Building The C++ API example application:
 
 Once libosrm is installed on your system, move to the example folder containing the example.cpp file, then run:
 
-` build
+``` build
 cd build
 cmake ..
-cmake --build .`
+cmake --build .```
