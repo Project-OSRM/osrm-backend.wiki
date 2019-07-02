@@ -127,3 +127,11 @@ https://play.google.com/store/apps/details?id=com.clickingec.clickandgo
 https://play.google.com/store/apps/details?id=com.clickingec.clickandgo.conductores
 https://itunes.apple.com/us/app/click-go/id1393805507?ls=1&mt=8
 https://itunes.apple.com/us/app/click-go-conductores/id1397432471?ls=1&mt=8
+
+### LADVUS - Locomotion Assistance Device for the Visually Impaired in Urban Surrounding
+Using OSRM to my project of completion of course work (COTIL-UNICAMP - UNIVERSITY OF CAMPINAS - BRAZIL)
+http://ladvus.robotecweb.com.br/main/index.php
+http://186.223.117.210:81/index.php
+http://186.223.117.210:81/index.html
+http://186.223.117.210:81/main/index.php
+http://186.223.117.210:81/main/index.html
