@@ -24,7 +24,7 @@ This is not always an easy decision to make - there are many ways of drawing com
 
 ## Enter the `manoeuvre` relation
 
-Instead of violating OSM's Rule 2 - [Don't tag for the ~~renderer~~~ router](https://wiki.openstreetmap.org/wiki/Tagging_for_the_renderer) to work around various routing engines differences in heuristics, we can be explicit about what kind of navigation should be emitted through complex intersections.
+Instead of violating OSM's Rule 2 - [Don't tag for the ~~renderer~~ router](https://wiki.openstreetmap.org/wiki/Tagging_for_the_renderer) to work around various routing engines differences in heuristics, we can be explicit about what kind of navigation should be emitted through complex intersections.
 
 The purpose of the manoeuvre relation is to describe the "human interpretation" of a manoeuvre through a complicated intersection.  It's a hint to a routing engine that "if a route follows this path, here's what you should announce", bypassing heuristics to interpret the way OSM is drawn here.
 
