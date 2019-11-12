@@ -4,19 +4,19 @@ This is a template checklist for reviewing every larger pull request:
 
 ```
 - [ ] Rebased on develop
-- [ ] Formated using `clang-format`
-- [ ] Code uses the estabilished naming convention:
-  - Methode names are CapitalCamelCase
+- [ ] Formatted using `clang-format`
+- [ ] Code uses the established naming convention:
+  - Method names are CapitalCamelCase
   - Function names are camelCase
   - Variable and attribute names use under_score
   - Namespaces use under_score
   - std-like util functions use std-like style
 - [ ] Is everything that could be const declared as const?
-  - Methodes
+  - Methods
   - Variables
 - [ ] Is `auto` used whenever possible?
 - [ ] General structure:
-  - Do the methodes make sense to you?
+  - Do the methods make sense to you?
   - Can the control flow be easily interfered?
 - [ ] Documentation
   - Is the behaviour of important functions documented?
@@ -28,6 +28,6 @@ This is a template checklist for reviewing every larger pull request:
   - Are important assumptions checked by assertions?
 - [ ] Tests
   - Do the tests pass?
-  - In case of new functionality: Where tests added?
+  - In case of new functionality: Were tests added?
   - Do you see parts that could be better tested by Unit tests?
 ```
