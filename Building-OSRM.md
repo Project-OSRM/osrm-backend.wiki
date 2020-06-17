@@ -46,7 +46,7 @@ For Ubuntu we support two ways of getting dependencies installed:
 Use the following command to install the dependencies (git is used to fetch the source):
 
     sudo apt-get install git g++ cmake libboost-dev libboost-filesystem-dev libboost-thread-dev \
-    libboost-system-dev libboost-regex-dev libstxxl-dev libxml2-dev libsparsehash-dev libbz2-dev \
+    libboost-system-dev libboost-regex-dev libxml2-dev libsparsehash-dev libbz2-dev \
     zlib1g-dev libzip-dev libgomp1 liblua5.1-0-dev \
     pkg-config libgdal-dev libboost-program-options-dev libboost-iostreams-dev \
     libboost-test-dev libtbb-dev libexpat1-dev
@@ -61,15 +61,11 @@ To compile the source on a Mac, first make sure the latest XCode is installed. A
 On OS X and Ubuntu systems there are two key modes you can build in:
 
  - ENABLE_MASON=OFF (default): this most requires all dependencies be installed externally (via homebrew, etc)
- - ENABLE_MASON=ON: this mode fetches most required dependencies automatically (no need to install deps like libboost or libstxxl)
+ - ENABLE_MASON=ON: this mode fetches most required dependencies automatically (no need to install deps like libboost)
 
 #### OS X with MacPorts
 
-Download and compile stxxl[0] manually
-
 `port install build-essential git cmake pkg-config libbz2 libxml2 libzip boost lua tbb`
-
-[0] https://sourceforge.net/projects/stxxl/files/stxxl/
 
 #### OS X (ENABLE_MASON=ON)
 
@@ -86,7 +82,7 @@ Download and compile stxxl[0] manually
 
 Please install the [homebrew](http://mxcl.github.com/homebrew/) package system. It will provide all necessary dependencies:
 
-`brew install boost git cmake libzip libstxxl libxml2 lua tbb ccache`
+`brew install boost git cmake libzip libxml2 lua tbb ccache`
 
 To be able to compile tools: 
 
@@ -134,11 +130,11 @@ If compiling on Red Hat Enterprise Linux, Fedora, or CentOS then you will need t
 
 To compile on Fedora 14 you will need to first install at least the following dependencies:
 
-`yum install gcc-c++ libxml2-devel stxxl-devel boost-devel bzip2-devel cmake`
+`yum install gcc-c++ libxml2-devel boost-devel bzip2-devel cmake`
 
 To compile on Fedora 15 you will need to first install the following dependencies:
 
-`yum install gcc-c++ libxml2-devel stxxl-devel boost-devel boost-regex bzip2-devel libzip-devel`
+`yum install gcc-c++ libxml2-devel boost-devel boost-regex bzip2-devel libzip-devel`
 
 To compile on Fedora 20 you will need to first install the following dependencies:
 
@@ -146,7 +142,7 @@ To compile on Fedora 20 you will need to first install the following dependencie
 
 ```
 sudo yum install libxml2-devel boost-devel boost-regex bzip2-devel \
-     libzip-devel stxxl-devel \
+     libzip-devel \
      lua.x86_64 lua-devel.x86_64 luajit.x86_64 luajit-devel.x86_64 \
      expat expat-devel tbb tbb-devel
 ```
@@ -164,8 +160,6 @@ sudo make install
 To compile on Cent OS 6 / RHEL 6 you will need to first install the following dependencies:
 
 `yum install gcc-c++ libxml2-devel boost-devel bzip2-devel cmake`
-
-stxxl-devel is not available in the repositories for these distributions a the time of writing, and must be obtained separately. It needs to be manually downloaded, extracted and installed on your system (clear instructions can be found in the stxxl documentation). You then need to specify the location of your stxxl installation when you use cmake using the `-DSTXXL_LIBRARY=/somewhere/libstxxl.a` flag (see above).
 
 OSRM cannot be compiled on RHEL 5 / CentOS 5 without manually compiling a recent version of libboost.
 
@@ -194,17 +188,7 @@ scl enable devtoolset-6 bash
 gcc --version
 ```
 
-5. Compile stxxl-devel from source (as user in the shell with gcc 6 enabled)
-```bash
-cd
-git clone http://github.com/stxxl/stxxl.git stxxl
-mkdir stxxl/build
-cd stxxl/build
-cmake -DCMAKE_BUILD_TYPE=Release ..  # Disable debug mode
-make 
-```
-
-6. Compile and install new updated version of glibc (version 2.14). This has to be done in a shell with no
+5. Compile and install new updated version of glibc (version 2.14). This has to be done in a shell with no
    gcc 6 enabled (it needs standard gcc of Centos 6.x)
 ```bash
 cd
@@ -220,18 +204,18 @@ make -j4
 sudo make install
 ```
 
-7. Install OSRM
+6. Install OSRM
 ```bash
 cd
 git clone https://github.com/Project-OSRM/osrm-backend.git osrm-backend
 mkdir osrm-backend/build
 cd osrm-backend/build
-cmake .. -DENABLE_MASON=ON -DSTXXL_LIBRARY=<PATH_TO_STXXL>/stxxl/build/lib/libstxxl.a
+cmake .. -DENABLE_MASON=ON 
 make
 make install
 ```
 
-8. Before running osrm-* commands export new glibc 2.14 library
+7. Before running osrm-* commands export new glibc 2.14 library
 ```bash
 export LD_LIBRARY_PATH=/opt/glibc-2.14/lib
 ```
