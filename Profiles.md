@@ -1,3 +1,5 @@
+# NOTE: a more up-to-date version of this document can be found [here](https://github.com/Project-OSRM/osrm-backend/blob/master/docs/profiles.md)
+
 OSRM supports "profiles". Configurations representing different routing behaviours for (typically) different transport modes. Think car or bike routing. A profile describes whether or not we route along a particular type of way, or over a particular node in the OpenStreetMap data, and also how quickly we'll be travelling when we do. This feeds into the way the routing graph is created and thus influences the output routes.
 
 ## Available profiles
