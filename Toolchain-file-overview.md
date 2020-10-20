@@ -38,7 +38,7 @@ tar -tvf nevada-latest.osrm.nbg_nodes
 |`.cnbg_to_ebg`| `osrm-partition` | Maps node based graph to edge based graph |
 |`.cnbg` | | Contains compressed node based graph edges | 
 |`.ebg`  | |
-|`.turn_penalties_index` | |
+|`.turn_penalties_index` |`osrm-customize`|Contains turns, each turn represents by `FromNodeID,ViaNodeID,ToNodeID`.|
 |`.maneuver_overrides` | |
 ### Files produced by osrm-contract
 
