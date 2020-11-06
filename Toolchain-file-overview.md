@@ -12,7 +12,7 @@ tar -tvf nevada-latest.osrm.nbg_nodes
 ```    
 
 
-### Files produced by osrm-extract
+### Files produced by `osrm-extract`
 
 | File type            | Consumer                      |         Description                                        |
 |----------------------|-------------------------------|------------------------------------------------------------|
@@ -40,7 +40,8 @@ tar -tvf nevada-latest.osrm.nbg_nodes
 |`.ebg`  | |Contains Edge-expanded Graph Edges. |
 |`.turn_penalties_index` |`osrm-customize`|Contains turns, each turn represents by `FromNodeID,ViaNodeID,ToNodeID`.|
 |`.maneuver_overrides` | |
-### Files produced by osrm-contract
+
+### Files produced by `osrm-contract`
 
 | File type            | Consumer                      |         Description                                        |
 |----------------------|-------------------------------|------------------------------------------------------------|
@@ -51,7 +52,7 @@ tar -tvf nevada-latest.osrm.nbg_nodes
 |`.level`              |`osrm-contract`                | Cache of the contraction level, speeds up subsequent `osrm-contract` runs |
 
 
-#### Files produced by `osrm-partition`
+### Files produced by `osrm-partition`
 
 | File type            | Consumer                      |         Description                                        |
 |----------------------|-------------------------------|----------------------------------------|
@@ -59,9 +60,10 @@ tar -tvf nevada-latest.osrm.nbg_nodes
 |`.partition`| `.osrm-customize`, `osrm-routed` |  Partition information for MLD |
 
 
-#### Files produced by `osrm-customize`
+### Files produced by `osrm-customize`
 
 | File type            | Consumer                      |         Description                                        |
 |----------------------|-------------------------------|----------------------------------------|
 |`.mldgr`| `osrm-routed` |  Search graph for MLD |
 |`.cell_metrics`| `osrm-routed` |  Metrics for MLD |
+
