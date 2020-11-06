@@ -11,7 +11,6 @@ tar -tvf nevada-latest.osrm.nbg_nodes
 -rw-rw-r--  0 0      0     8995392 Jan  1  1970 /common/nbn_data/osm_node_ids/packed
 ```    
 
-
 ### Files produced by `osrm-extract`
 
 | File type            | Consumer                      |         Description                                        |
@@ -67,3 +66,5 @@ tar -tvf nevada-latest.osrm.nbg_nodes
 |`.mldgr`| `osrm-routed` |  Search graph for MLD |
 |`.cell_metrics`| `osrm-routed` |  Metrics for MLD |
 
+### More details 
+[osrm-toolchain-files](https://github.com/Telenav/open-source-spec/tree/master/osrm/doc/osrm-toolchain-files) provides more details and insights of these files.    
