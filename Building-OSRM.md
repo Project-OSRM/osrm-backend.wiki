@@ -90,6 +90,45 @@ To be able to compile tools:
 
 ### Red Hat Enterprise Linux, Fedora, or CentOS
 
+#### CentOS 8.x
+
+Install scl-utils:
+```bash
+yum install scl-utils
+```
+
+Install GCC Toolset 9:
+```bash
+yum install gcc-toolset-9
+```
+
+Run bash using the following command:
+```bash
+scl enable gcc-toolset-9 bash
+```
+
+Install the following packages:
+```bash
+yum install git cmake3 zlib-devel
+```
+
+Clone osrm-backed:
+```bash
+git clone https://github.com/Project-OSRM/osrm-backend.git
+```
+
+Finally build OSRM:
+```bash
+cd osrm-backend
+mkdir build
+cd build
+cmake3 .. -DENABLE_MASON=ON -DCMAKE_CXX_COMPILER=/opt/rh/gcc-toolset-9/root/usr/bin/g++
+make
+make install
+```
+
+
+
 #### CentOS 7.x
 CentOS 7.x only ships with gcc 4.8.5 which is too old to build OSRM, so install a more recent gcc from the CentOS Software Collections:
 ```bash
@@ -104,8 +143,6 @@ scl enable devtoolset-6 bash
 A few other dependencies are needed:
 ```bash
 yum install git cmake3 zlib-devel
-
-
 ```
 For all other dependencies make use of mason so that Boost and so on don't have to be built manually as well:
 ```bash
