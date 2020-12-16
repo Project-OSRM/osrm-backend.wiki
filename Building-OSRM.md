@@ -127,6 +127,13 @@ make
 make install
 ```
 
+If you run into problems while extracting/contracting big PBF files
+you can go back and add these arguments to your ```cmake``` command and try again:
+
+```
+-DCMAKE_BUILD_TYPE=Release -DENABLE_STXXL=On -DENABLE_LTO=On
+```
+
 
 
 #### CentOS 7.x
