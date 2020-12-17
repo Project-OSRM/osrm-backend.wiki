@@ -1,3 +1,9 @@
+Please see https://routing.openstreetmap.de/about.html and https://www.fossgis.de/arbeitsgruppen/osm-server/nutzungsbedingungen/ (German) for details of access to the current demo server.
+
+***
+
+The following terms applied to the previous demo server but are still good practice:
+
 We are in principle happy for [our Demo Server](https://github.com/Project-OSRM/osrm-backend/wiki/Demo-server) to be queried from external users. We don't give any guarantees though and expect everyone to adhere to the following rules:
 
 # General rules
