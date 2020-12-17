@@ -1,1 +1,0 @@
-[https://daycom.dtracker.com.br/](https://daycom.dtracker.com.br/)
