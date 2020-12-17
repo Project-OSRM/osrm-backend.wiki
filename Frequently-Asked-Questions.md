@@ -4,7 +4,7 @@ OSRM coordinate order is longitude,latitude - **not** latitude,longitude. Check 
 
 ### Why are my routes/times different from the project-osrm.org demo server?
 
-The demo server uses Mapbox traffic data to influence routing. Your server does not. This data is not freely available.
+The demo server uses different profiles (weightings) to the default osrm-backend ones. You can find out more about the demo server setup at https://routing.openstreetmap.de/about.html.
 
 ### I've changed "driving" to "walking" in the URL. Why don't the routes change?
 
