@@ -8,7 +8,9 @@ They can be used via
 wget http://download.geofabrik.de/europe/monaco-latest.osm.pbf
 
 docker run -t -v $(pwd):/data osrm/osrm-backend:vX.Y.Z osrm-extract -p /opt/car.lua /data/monaco-latest.osm.pbf
+[ $? -eq 0 ] && echo "Extract command was successful" || echo "Extract failed"
 docker run -t -v $(pwd):/data osrm/osrm-backend:vX.Y.Z osrm-contract /data/monaco-latest.osrm
+[ $? -eq 0 ] && echo "Contract command was successful" || echo "Contract failed"
 docker run -t -i -p 5000:5000 -v $(pwd):/data osrm/osrm-backend:vX.Y.Z osrm-routed /data/monaco-latest.osrm
 
 curl 'http://localhost:5000/route/v1/driving/7.436828612,43.739228054975506;7.417058944702148,43.73284046244549?steps=true'
