@@ -1,21 +1,20 @@
-Note: the following rough numbers are as of v5.8 and on OpenStreetMap planets from July 2017.
+Note: the following rough numbers are as of v5.26 and on OpenStreetMap planets from November 2021.
 
 #### Pre-Processing
 
-For the car profile you will need
-- around 175 GB of RAM for pre-processing
-- around 280 GB of STXXL disk space
+| 11/2021, 61GiB .pbf | extract | partition | customize |
+|---------------------|---------|-----------|-----------|
+| car (mld)           | 415 GiB | 220GiB    | 174GiB    |
 
-you'll also need 35 GB for the planet `.osm.pbf` file, and 40-50 GB for the generated datafiles.
+you'll also need about 300 GB disk space for the generated datafiles.
 
-For the foot profile the latest number we have are about 248 GB of RAM.
-Everything else is proportionally larger.
+The sizes scale roughly linear with input data size.
 
 The profile has a big impact on size - the foot profile includes a lot more ways/roads/paths than the car profile, so it needs more resources. The cycling profile sits somewhere in between.
 
 #### Runtime
 
 For the car profile you will need
-- around 64GB of RAM
+- around 123 GiB of RAM
 
-We basically just load all the files into memory, so whatever the output file size from pre-processing - that's roughly how much RAM you'll need (minus the size of the `.fileIndex` file, which is `mmap()`-ed and read on-demand).
+We basically just load all the files into memory, so whatever the output file size from pre-processing - that's roughly how much RAM you'll need (minus the size of the `.fileIndex` file, which is `mmap()`-ed and read on-demand, and a few files which are left after the build, but which are not needed during run time).
