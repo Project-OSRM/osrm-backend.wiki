@@ -4,7 +4,8 @@ Note: the following rough numbers are as of v5.26 and on OpenStreetMap planets f
 
 | 11/2021, 61GiB .pbf | extract | partition (mld) | customize (mld) | contract (ch) |
 |---------------------|---------|-----------------|-----------------|---------------|
-| car                 | 415 GiB | 220GiB          | 174GiB          | 230 GiB       |
+| car                 | 415 GiB | 220 GiB         | 174GiB          | 230 GiB       |
+| foot                | 476 GiB |
 
 you'll also need about 300 GB disk space for the generated datafiles.
 
