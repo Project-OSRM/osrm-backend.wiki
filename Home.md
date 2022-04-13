@@ -1,3 +1,5 @@
+[![Stand With Ukraine](https://raw.githubusercontent.com/vshymanskyy/StandWithUkraine/main/banner2-direct.svg)](https://standwithukraine.pp.ua)
+
 ![OSRM logo](http://project-osrm.org/images/osrm_logo.svg)
 
 A high-performance routing engine is written in C++14 designed to run on OpenStreetMap data.
