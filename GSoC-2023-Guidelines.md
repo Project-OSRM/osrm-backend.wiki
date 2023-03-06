@@ -6,6 +6,8 @@ This project will be a GSoC first-timer. The final goal is well enough described
 
 Ideally the successful candidate is able to commit to the full 350 hours, so that we have the final OSRM Python package available on PyPI for all major platforms and distributions/OS versions.
 
+You can contact us to express your interest in the associated issue: https://github.com/Project-OSRM/osrm-backend/issues/6558, and we'll take further communication from there.
+
 ## The process
 
 Officially the application period for GSoC will start on 20.03.2023. However, we understand and appreciate that you don't want to wait that long to get your hands dirty. We'd ask you to follow the following:
