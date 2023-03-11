@@ -57,6 +57,12 @@ Note that the default profile excludes tests tagged with @todo and @bug, so if y
 cucumber -p all -t @weird_bug_7
 ```
 
+Finally, run your tests by calling `test`:
+
+```
+npm test
+```
+
 ### Output
 
 Tests are evaluated by parsing the output returned by `osrm-routed`. Results are shown in the terminal. ~A passed route will be shown using a green row. A failed row will be shown with two rows: The expected result in a yellow row, followed by the actual result in a grey row.~
