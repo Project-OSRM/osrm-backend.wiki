@@ -13,11 +13,12 @@ Our efforts are shifting towards the MLD pipeline with some features seeing MLD-
 For the MLD pipeline we need to extract (`osrm-extract`) a graph out of the OpenStreetMap base map, then partition (`osrm-partition`) this graph recursively into cells, customize the cells (`osrm-customize`) by calculating routing weights for all cells, and then spawning up the development HTTP server (`osrm-routed`) responding to queries:
 
 ```
+cd osrm-backend
 wget http://download.geofabrik.de/europe/germany/berlin-latest.osm.pbf
 
-osrm-extract berlin.osm.pbf
-osrm-partition berlin.osrm
-osrm-customize berlin.osrm
+osrm-extract berlin-latest.osm.pbf
+osrm-partition berlin-latest.osrm
+osrm-customize berlin-latest.osrm
 
 osrm-routed --algorithm=MLD berlin.osrm 
 ```
@@ -25,6 +26,7 @@ osrm-routed --algorithm=MLD berlin.osrm
 For CH the partition and customize pipeline stage gets replaced by adding shortcuts from the Contraction Hierarchies algorithm (`osrm-contract`):
 
 ```
+cd osrm-backend
 wget http://download.geofabrik.de/europe/germany/berlin-latest.osm.pbf
 
 osrm-extract berlin-latest.osm.pbf -p profiles/car.lua
