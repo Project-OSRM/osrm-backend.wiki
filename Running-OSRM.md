@@ -20,7 +20,7 @@ osrm-extract berlin-latest.osm.pbf
 osrm-partition berlin-latest.osrm
 osrm-customize berlin-latest.osrm
 
-osrm-routed --algorithm=MLD berlin.osrm 
+osrm-routed --algorithm=MLD berlin-latest.osrm 
 ```
 
 For CH the partition and customize pipeline stage gets replaced by adding shortcuts from the Contraction Hierarchies algorithm (`osrm-contract`):
