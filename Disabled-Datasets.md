@@ -56,12 +56,12 @@ E.g. making an HTTP request to include navigation steps when `ROUTE_STEPS` is di
 ```bash
 $ curl "http://localhost:5000/route/v1/driving/-0.13286590576171875,51.50863561745838;-0.12119293212890625,51.51889124411907?steps=true"
 
-{"message":"DisabledDatasetException: Your query tried to access the disabled dataset IntersectionBearings. Please check your configuration.","code":"DISABLED_DATASET"}
+{"message":"DisabledDatasetException: Your query tried to access the disabled dataset IntersectionBearings. Please check your configuration.","code":"DisabledDataset"}
 ```
 
 osrm-routed logs will contain a warning
 ```bash
-[2023-07-31T13:40:28.058796467] [warn] [disabled dataset error][140634845328960] code: DISABLED_DATASET_IntersectionBearings, uri: /route/v1/driving/-0.13286590576171875,51.50863561745838;-0.12119293212890625,51.51889124411907?steps=true
+[2023-07-31T13:40:28.058796467] [warn] [disabled dataset error][140634845328960] code: DisabledDataset_IntersectionBearings, uri: /route/v1/driving/-0.13286590576171875,51.50863561745838;-0.12119293212890625,51.51889124411907?steps=true
 ```
 
 
