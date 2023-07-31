@@ -59,6 +59,12 @@ $ curl "http://localhost:5000/route/v1/driving/-0.13286590576171875,51.508635617
 {"message":"DisabledDatasetException: Your query tried to access the disabled dataset IntersectionBearings. Please check your configuration.","code":"DISABLED_DATASET"}
 ```
 
+osrm-routed logs will contain a warning
+```bash
+[2023-07-31T13:40:28.058796467] [warn] [disabled dataset error][140634845328960] code: DISABLED_DATASET_IntersectionBearings, uri: /route/v1/driving/-0.13286590576171875,51.50863561745838;-0.12119293212890625,51.51889124411907?steps=true
+```
+
+
 The equivalent node request
 ```javascript
 var osrm = new OSRM({'path': monaco_path, 'disable_feature_dataset': ['ROUTE_STEPS']});
