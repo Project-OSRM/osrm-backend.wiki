@@ -7,6 +7,8 @@ To download from Git, run the following commands:
 ```
 git clone https://github.com/Project-OSRM/osrm-backend.git
 cd osrm-backend
+# optionally checkout a particular revision/tag
+git checkout v5.27.1
 ```
 
 If you would like to build a specific release (optional), you can list the release tags with `git tag -l` and then checkout a specific tag using `git checkout tags/<tag_name>`.
