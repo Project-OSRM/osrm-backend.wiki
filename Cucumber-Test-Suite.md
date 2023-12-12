@@ -26,6 +26,7 @@ Whenever you are making a change to osrm-backend, you should run the test suite 
 ## Install dependencies
 
 - Have `osrm-backend` built locally as explained [here](https://github.com/Project-OSRM/osrm-backend/wiki/Building-OSRM)
+    - You need to build the Node bindings as well; when running `cmake` include `-DBUILD_NODE_BINDINGS=ON`
 - Install Node.js
     - Tests require Node 4.0+. The [`nvm` project](https://github.com/creationix/nvm) is very helpful for installing and switching between Node versions.
 - Install Node dependencies
