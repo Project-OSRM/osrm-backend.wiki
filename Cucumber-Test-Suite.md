@@ -31,6 +31,7 @@ Whenever you are making a change to osrm-backend, you should run the test suite 
     - Tests require Node 4.0+. The [`nvm` project](https://github.com/creationix/nvm) is very helpful for installing and switching between Node versions.
 - Install Node dependencies
     - Once Node.js 4.0+ is installed you can install modules via `npm`. `npm install` will install all dependencies listed in [`package.json`](https://github.com/Project-OSRM/osrm-backend/blob/develop/package.json), then run `npm link` to link `cucumber` as an executable.
+    - Alternately, you can replace `cucumber` with `node_modules/cucumber/bin/cucumber.js` in the commands below.
 
 ## Run tests
 
