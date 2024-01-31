@@ -84,7 +84,7 @@ On OS X and Ubuntu systems there are two key modes you can build in:
 
 Please install the [homebrew](http://mxcl.github.com/homebrew/) package system. It will provide all necessary dependencies:
 
-`brew install boost git cmake libzip libxml2 lua tbb ccache`
+`brew install boost git cmake libzip libxml2 lua tbb ccache pkg-config`
 
 To be able to compile tools: 
 
