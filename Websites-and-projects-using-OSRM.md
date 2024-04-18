@@ -172,3 +172,9 @@ using OSRM to calculate routes for school taxi
 ### TaxiRoute
 https://taxiroute.ranabo.nl/
 using OSRM to navigate routes between point A and B
+
+### Buzzy Stride 
+https://cerysmooney.github.io/Technical_Prototype_ID_TRM2_2024/
+https://github.com/cerysmooney/Technical_Prototype_ID_TRM2_2024
+Using OSRM to display fictional routes for a **fictional mobile app prototype** that navigates routes between the user's location and the finalized route.
+This is being used for a school project. 
