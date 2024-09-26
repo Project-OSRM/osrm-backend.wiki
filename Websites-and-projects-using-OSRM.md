@@ -2,6 +2,10 @@
 
 Are you using OSRM for a website or otherwise? Then add your project here! We're also glad for any feedback - feel free to open a ticket!
 
+### Map of things to do in the UK
+https://activibees.com
+Find things to do; out and about or from your sofa. Events, activities and days out for all ages and interests. Stay up to date with your favourite local attractions.
+
 ### Dispensary Map for the State of Oklahoma
 http://Ganja405.com/
 Oklahoma's premier cannabis dispensary map.
