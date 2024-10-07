@@ -1,1 +1,0 @@
-[Negara](Negara palestin)
