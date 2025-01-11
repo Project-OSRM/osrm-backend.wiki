@@ -62,7 +62,7 @@ The Main Module Header file applies to .cpp files which implement an interface d
 
 ## Source Code Format, Indentation
 
-We use [clang-format](http://clang.llvm.org/docs/ClangFormat.html) during the ongoing development. The develop branch contains a [`.clang-format`](https://github.com/Project-OSRM/osrm-backend/blob/develop/.clang-format) style file. Changes shall be formatted using this tool. That being said, existing code shall not be touched for the time being. The change to the new style will be made gradually.
+We use [clang-format](http://clang.llvm.org/docs/ClangFormat.html) during the ongoing development. The develop branch contains a [`.clang-format`](https://github.com/Project-OSRM/osrm-backend/blob/master/.clang-format) style file. Changes shall be formatted using this tool. That being said, existing code shall not be touched for the time being. The change to the new style will be made gradually.
 
 ## Indentation
 In all cases, indent C++ code by four spaces.
