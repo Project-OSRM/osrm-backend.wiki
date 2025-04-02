@@ -193,3 +193,7 @@ Using for get routing based the private data locations the platform
 ### Railway Routing
 https://signal.eu.org/osm/
 Shows optimal routing for trains given rail infrastructure.
+
+### Nakliyematik
+https://nakliyematik.com
+A completely free freight platform that connects cargo owners and carriers.
