@@ -1,12 +1,13 @@
 We publish ready to use lightweight Docker images based on Alpine Linux for each OSRM release:
 
-https://hub.docker.com/r/osrm/osrm-backend/
+https://github.com/Project-OSRM/osrm-backend/pkgs/container/osrm-backend
 
 They can be used via
 
 ```bash
 wget http://download.geofabrik.de/europe/monaco-latest.osm.pbf
-
+#The next line is required, otherwise the very old docker image from https://hub.docker.com/r/osrm/osrm-backend is used
+docker pull ghcr.io/project-osrm/osrm-backend:latest
 docker run -t -v $(pwd):/data osrm/osrm-backend:vX.Y.Z osrm-extract -p /opt/car.lua /data/monaco-latest.osm.pbf
 [ $? -eq 0 ] && echo "Extract command was successful" || echo "Extract failed"
 docker run -t -v $(pwd):/data osrm/osrm-backend:vX.Y.Z osrm-contract /data/monaco-latest.osrm
@@ -18,7 +19,7 @@ curl 'http://localhost:5000/route/v1/driving/7.436828612,43.739228054975506;7.41
 
 Replace `X.Y.Z` with the latest stable OSRM image tag you want to run.
 
-Check the published tags [here](https://hub.docker.com/r/osrm/osrm-backend/tags/).
+Check the published tags [here](https://github.com/Project-OSRM/osrm-backend/pkgs/container/osrm-backend).
 
 You can now hook up a frontend, for this see:
 
