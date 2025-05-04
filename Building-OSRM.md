@@ -67,7 +67,7 @@ On OS X and Ubuntu systems there are two key modes you can build in:
 
 #### OS X with MacPorts
 
-`port install ~~build-essential~~ git cmake pkg-config libbz2 libxml2 libzip boost lua tbb`
+`port install git cmake pkgconfig bzip2 libxml2 libzip boost lua tbb`
 
 #### OS X (ENABLE_MASON=ON)
 
