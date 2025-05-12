@@ -197,3 +197,7 @@ Shows optimal routing for trains given rail infrastructure.
 ### Nakliyematik
 https://nakliyematik.com
 A completely free freight platform that connects cargo owners and carriers.
+
+### Zion Fleets Trip Calculator
+https://locationfees.zionfleets.com/tracklocation
+Calculates the distance traveled from one point to another within Port Moresby (Papua New Guinea)
