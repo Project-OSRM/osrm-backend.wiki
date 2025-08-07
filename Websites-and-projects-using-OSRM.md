@@ -196,7 +196,7 @@ Shows optimal routing for trains given rail infrastructure.
 
 ### Nakliyematik
 https://nakliyematik.com
-A completely free freight platform that connects cargo owners and carriers.
+A completely free freight platform that connects cargo owners and carriers. (Site seems to be down)
 
 ### Zion Fleets Trip Calculator
 https://locationfees.zionfleets.com/tracklocation
