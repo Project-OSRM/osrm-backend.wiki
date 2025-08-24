@@ -1,4 +1,4 @@
-The correct functionality of OSRM is supported by a test suite based on Cucumber (https://cucumber.io/). The tests are run automatically on Travis CI (https://travis-ci.org/Project-OSRM/osrm-backend).
+The correct functionality of OSRM is supported by a test suite based on Cucumber (https://cucumber.io/). The tests are run automatically on GitHub Actions.
 
 Overview:
 
@@ -15,7 +15,7 @@ Overview:
 
 # Introduction
 
-Cucumber is the framework we use for writing and running tests. We use the [JavaScript port of Cucumber](https://github.com/cucumber/cucumber-js), distributed as an NPM module. All support code and step definitions for the tests are written in JavaScript, and tests are written using the [Gherkin syntax](https://github.com/cucumber/cucumber/wiki/Gherkin). They run against a compiled version of osrm-backend by using its commandline tools.
+Cucumber is the framework we use for writing and running tests. We use the [JavaScript port of Cucumber](https://github.com/cucumber/cucumber-js), distributed as an NPM module. All support code and step definitions for the tests are written in JavaScript using ES modules, and tests are written using the [Gherkin syntax](https://github.com/cucumber/cucumber/wiki/Gherkin). They run against a compiled version of osrm-backend by using its commandline tools.
 
 The test suite currently does not have complete coverage for all osrm-backend functionality, but we are striving for full test coverage.
 
@@ -28,35 +28,35 @@ Whenever you are making a change to osrm-backend, you should run the test suite 
 - Have `osrm-backend` built locally as explained [here](https://github.com/Project-OSRM/osrm-backend/wiki/Building-OSRM)
     - You need to build the Node bindings as well; when running `cmake` include `-DBUILD_NODE_BINDINGS=ON`
 - Install Node.js
-    - Tests require Node 4.0+. The [`nvm` project](https://github.com/creationix/nvm) is very helpful for installing and switching between Node versions.
+    - Tests require Node 20+. The [`nvm` project](https://github.com/creationix/nvm) is very helpful for installing and switching between Node versions.
 - Install Node dependencies
-    - Once Node.js 4.0+ is installed you can install modules via `npm`. `npm install` will install all dependencies listed in [`package.json`](https://github.com/Project-OSRM/osrm-backend/blob/develop/package.json), then run `npm link` to link `cucumber` as an executable.
-    - Alternately, you can replace `cucumber` with `node_modules/cucumber/bin/cucumber.js` in the commands below.
+    - Once Node.js 20+ is installed you can install modules via `npm`. `npm install` will install all dependencies listed in [`package.json`](https://github.com/Project-OSRM/osrm-backend/blob/develop/package.json), then run `npm link` to link `cucumber` as an executable.
+    - Alternately, you can replace `cucumber` with `node ./node_modules/@cucumber/cucumber/bin/cucumber.js` in the commands below.
 
 ## Run tests
 
 The following profiles each run different subsets of cucumber tests.
 
 ```bash
-cucumber              # default profile, runs all tests that should pass (exclude @todo and @bug)
-cucumber -p verify    # same as above, but with minimal output format
-cucumber -p bugs      # run all tests covering known bugs (@bug)
-cucumber -p todo      # run all tests covering unimplemented features (@todo)
-cucumber -p all       # run all tests, including @todo and @bug
+npx cucumber-js              # default profile, runs all tests that should pass (exclude @todo and @bug)
+npx cucumber-js -p verify    # same as above, but with minimal output format
+npx cucumber-js -p bugs      # run all tests covering known bugs (@bug)
+npx cucumber-js -p todo      # run all tests covering unimplemented features (@todo)
+npx cucumber-js -p all       # run all tests, including @todo and @bug
 ```
 
 You can also run specific tests or groups of tests:
 
-- To run tests with a specific tag, use: `cucumber --tags @restrictions`
-- To exclude tests withs a specific tag, use: `cucumber --tags ~@restrictions`
-- To run a specific scenario: `cucumber features/bicycle/restrictions.feature:6`
-- To run a named scenario: `cucumber --name "A single way with two nodes"`
-- To run all scenario in a specific folder: `cucumber features/foot`
+- To run tests with a specific tag, use: `npx cucumber-js --tags @restrictions`
+- To exclude tests withs a specific tag, use: `npx cucumber-js --tags "not @restrictions"`
+- To run a specific scenario: `npx cucumber-js features/bicycle/restrictions.feature:6`
+- To run a named scenario: `npx cucumber-js --name "A single way with two nodes"`
+- To run all scenario in a specific folder: `npx cucumber-js features/foot`
 
 Note that the default profile excludes tests tagged with @todo and @bug, so if you want to run a test with one of those tags, you need to use the 'all' profile:
 
 ```bash
-cucumber -p all -t @weird_bug_7
+npx cucumber-js -p all --tags @weird_bug_7
 ```
 
 Finally, run your tests by calling `test`:
@@ -126,22 +126,22 @@ Finally you specify a list of routes to be tested, described by start and end po
 
 ```gherkin
 Scenario: Zig Zag
-	Given the node map
-	  """      
-	  a      c
-	   \   /
-	     b
-	  """
+    Given the node map
+      """      
+      a      c
+       \   /
+         b
+      """
 
-	And the ways
-	 | nodes |
-	 | ab    |
-	 | bc    |
-	
-	When I route I should get
-	 | from | to | route    |
-	 | a    | c  | ab,bc,bc |
-	 | c    | a  | bc,ab,ab |
+    And the ways
+     | nodes |
+     | ab    |
+     | bc    |
+    
+    When I route I should get
+     | from | to | route    |
+     | a    | c  | ab,bc,bc |
+     | c    | a  | bc,ab,ab |
 ```
 
 The final segment of the route appears twice in this response. This is actually desired behaviour. The first part is for a turn onto the segment, the second one is for the arrival operation. The full list of instructions would be `depart`, `new name`, `arrive`. Both the `new name` and `arrive` indicate the same segment, hence the replication of the segment in `route`.
@@ -155,10 +155,10 @@ When we generate the `.osm` file for the test case from the node map, node IDs a
 You can add OSM tags to nodes by adding using a `And the nodes` table:
 
 ```gherkin
-	And the nodes
-	 | node | barrier |
-	 | a    | bollard |
-	 | b    | gate    |
+    And the nodes
+     | node | barrier |
+     | a    | bollard |
+     | b    | gate    |
 ```
 
 The `node` column identifies the node, while additional columns are added as tags to the corresponding node.
@@ -170,9 +170,9 @@ In addition to the nodes specified with `a-z`, you can add locations specified w
 For example, this map results in the same OSM input as the example above, but you can test a route from 1 to 2. 
 
 ```gherkin
-	Given the node map
-	 | a |   | c |
-	 | 1 | b | 2 |
+    Given the node map
+     | a |   | c |
+     | 1 | b | 2 |
 ```
 
 ### Specifying ways
@@ -182,10 +182,10 @@ Under `And the ways`, you create ways by stringing together nodes in the node ma
 You can add OSM tags to ways by adding columns to the `And the ways` table:
 
 ```gherkin
-	And the ways
-	 | nodes | oneway |
-	 | ab    | yes    |
-	 | bc    | no     |
+    And the ways
+     | nodes | oneway |
+     | ab    | yes    |
+     | bc    | no     |
 ```
 
 Note that `Given ...` and `And ...` is interchangeable in cucumber, and you should just use what creates a natural language flow.
@@ -195,19 +195,19 @@ Note that `Given ...` and `And ...` is interchangeable in cucumber, and you shou
 An OSM file is constructed based on the given nodes, ways and relations, and then used for testing. Using `When I route I should get` you specify routes to be tested, each with a start and an end node, and the ways you expect the route to follow:
 
 ```gherkin
-	When I route I should get
-	 | from | to | route    |
-	 | a    | c  | ab,bc,bc |
-	 | c    | a  | bc,ab,ab |
+    When I route I should get
+     | from | to | route    |
+     | a    | c  | ab,bc,bc |
+     | c    | a  | bc,ab,ab |
 ```
 
 An alternative syntax uses a single `waypoints` column to specify the nodes you want to follow:
 
 ```gherkin
-	When I route I should get
-	 | waypoints | route    |
-	 | a,c       | ab,bc,bc | # from a, to b
-	 | a,b,c     | ab,bc,bc | # from a, via b, to c
+    When I route I should get
+     | waypoints | route    |
+     | a,c       | ab,bc,bc | # from a, to b
+     | a,b,c     | ab,bc,bc | # from a, via b, to c
 ```
 
 If you specify more than two waypoints, via points are used.
@@ -219,10 +219,10 @@ Note that you cannot specify the nodes you expect the computed route to follow, 
 In addition to the route itself, you can test for total length or time (or both) by adding the corresponding columns to the test table:
 
 ```gherkin
-	When I route I should get
-	 | from | to | route | time | distance |
-	 | a    | b  | ab,ab | 24s  | 100m     |
-	 | c    | d  | cd,cd | 72s  | 200m     |
+    When I route I should get
+     | from | to | route | time | distance |
+     | a    | b  | ab,ab | 24s  | 100m     |
+     | c    | d  | cd,cd | 72s  | 200m     |
 ```
 
 Time is specified in seconds, while length is specified in meters. (Note that OSRM currently quantized length to the nearest 10m, and time to the nearest second)
@@ -234,10 +234,10 @@ OSRM uses spherical coordinates. Distances in node maps deviate from the naive f
 You can test the turn instructions by adding a "turns" columns to the test table:
 
 ```gherkin
-	When I route I should get
-	 | from | to | route    | turns               |
-	 | a    | c  | ab,bc,bc | depart,left,arrive  |
-	 | c    | a  | bc,ab,ab | depart,right,arrive |
+    When I route I should get
+     | from | to | route    | turns               |
+     | a    | c  | ab,bc,bc | depart,left,arrive  |
+     | c    | a  | bc,ab,ab | depart,right,arrive |
 ```
 
 The expected turns are specified using words that correspond to the v5 turns and modiffiers that are returned by OSRM:
@@ -263,10 +263,10 @@ notification
 Fuzzy ranges for expected numerical values can be specified using either a percentage range, or an absolute +- range:
 
 ```gherkin
-	When I route I should get
-	 | from | to | route       | distance |
-	 | a    | d  | abcde,abcde | 300m +-1 |
-	 | a    | e  | abcde,abcde | 700m ~1% |
+    When I route I should get
+     | from | to | route       | distance |
+     | a    | d  | abcde,abcde | 300m +-1 |
+     | a    | e  | abcde,abcde | 700m ~1% |
 ```
 
 ### Comment column
@@ -274,10 +274,10 @@ Fuzzy ranges for expected numerical values can be specified using either a perce
 You can add a comment column by using the column name `#`. The column will be ignored, but can be useful if you need to explain individual rows:
 
 ```gherkin
-	When I route I should get
-	 | from | to | route       | time | #                    |
-	 | a    | d  | abcde,abcde | 30s  | we're going downhill |
-	 | a    | e  | abcde,abcde | 60s  | we're going uphill   |
+    When I route I should get
+     | from | to | route       | time | #                    |
+     | a    | d  | abcde,abcde | 30s  | we're going downhill |
+     | a    | e  | abcde,abcde | 60s  | we're going uphill   |
 ```
 
 ## Lat/Lon Tables
@@ -285,19 +285,19 @@ You can add a comment column by using the column name `#`. The column will be ig
 Lat/lon tables are quite similar to node maps, except the nodes are placed using a table with absolute latitude and longitude values:
 
 ```gherkin
-	Scenario: Longitudinal distances at latitude 45
-		Given the node locations
-		 | node | lat | lon |
-		 | c    | 45   | 80 |
-		 | d    | 45   | 0  |
+    Scenario: Longitudinal distances at latitude 45
+        Given the node locations
+         | node | lat | lon |
+         | c    | 45   | 80 |
+         | d    | 45   | 0  |
 
-		And the ways
-		 | nodes |
-		 | cd    |
+        And the ways
+         | nodes |
+         | cd    |
 
-		When I route I should get
-		 | from | to | route | distance      |
-		 | c    | d  | cd,cd | 6028844 ~0.5% |
+        When I route I should get
+         | from | to | route | distance      |
+         | c    | d  | cd,cd | 6028844 ~0.5% |
 ```
 
 This is especially useful for testing things related to the Mercator projection and huge distances.  In this case, node IDs are assigned in the `.osm` file in top-to-bottom order.  In the example above, c=1, d=2.
@@ -315,16 +315,16 @@ Response codes of OSRM queries can be checked using a `code` column as
 If annotations are included in the request,
 
 ```
-		Given the query options                                                 
-	         | annotations | true |
+        Given the query options                                                 
+             | annotations | true |
 ```
 
 then they can also be checked for in the response output with the following syntax: `a:{annotation_type}`
 
 ```
-		When I route I should get
-		 | from | to | route    | a:nodes | a:duration |
-		 | a    | c  | ab,bc,bc | 1:2,2:3 | 10,2.5     |
+        When I route I should get
+         | from | to | route    | a:nodes | a:duration |
+         | a    | c  | ab,bc,bc | 1:2,2:3 | 10,2.5     |
 ```
 
 The fields that can be checked for are the fields that can be requested with the annotations parameter: `duration, distance, datasources, nodes, weight`.
@@ -337,12 +337,12 @@ This flavor of tests is used for checking individual isolated ways, and is often
 
 ```gherkin
 Scenario: Simplest possible oneway
-	Given the speedprofile "car"
- 	Then routability should be
-	 | highway | oneway | forw | backw |
-	 | primary |        | x    | x     |
-	 | primary | yes    | x    |       |
-	 | primary | -1     |      | x     |
+    Given the speedprofile "car"
+     Then routability should be
+     | highway | oneway | forw | backw |
+     | primary |        | x    | x     |
+     | primary | yes    | x    |       |
+     | primary | -1     |      | x     |
 ```
 
 Column headers are used to specify tag keys. In the example above, the `highway` and `oneway` tags are used.
@@ -350,11 +350,11 @@ Column headers are used to specify tag keys. In the example above, the `highway`
 You can also set tags on a central node of the way, by using columns with titles in the form of `node/...`
 
 ```gherkin
-	Scenario: Car - Barriers 
-		Then routability should be
-		 | highway | node/barrier   | bothw |
-		 | primary |                | x     |
-		 | primary | bollard        |       |
+    Scenario: Car - Barriers 
+        Then routability should be
+         | highway | node/barrier   | bothw |
+         | primary |                | x     |
+         | primary | bollard        |       |
 ```
 
 Columns `forw`, `backw` and `bothw` have special meaning:
@@ -374,13 +374,13 @@ A single OSM file is constructed, containing an isolated way for each row. The w
 For all types of tests, nodes are by default spaced on a grid with origin at `1,1` and a grid size of `100m`. The grid size can be changed using:
 
 ```gherkin
-	Given a grid size of 500 meters
+    Given a grid size of 500 meters
 ```
 
 The origin can be changed by:
 
 ```gherkin
-	Given the origin 55.5,12.2
+    Given the origin 55.5,12.2
 ```
 
 Note that grid spacing uses fixed lat/lon increments (ignoring the latitude), and will therefore be distorted when you move away from the equator. For this reason, nodes far ways from the equator are often better placed using absolute node locations.
@@ -388,13 +388,13 @@ Note that grid spacing uses fixed lat/lon increments (ignoring the latitude), an
 By default, tests use the "bicycle" profile in `profiles/bicycle.lua`, but this can be changed for each scenario by adding:
 
 ```gherkin
-	Given the speedprofile "car"
+    Given the speedprofile "car"
 ```
 
 Note that you can use a `Background:` section if you need to specify things for all test scenarios in a `.feature` file:
 
 ```gherkin
-	Background:
-		Given the speedprofile "car"
-		Given a grid size of 500 meters
+    Background:
+        Given the speedprofile "car"
+        Given a grid size of 500 meters
 ```
