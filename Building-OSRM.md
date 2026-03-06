@@ -30,8 +30,16 @@ See below for required dependencies.
 ```
 mkdir -p build
 cd build
+
+# If using older system with C++11 by default
 cmake .. -DCMAKE_BUILD_TYPE=Release
 cmake --build .
+
+# On e.g., newer systems where C++11 is not default
+CC=gcc-11 CXX=g++-11 cmake .. -DCMAKE_BUILD_TYPE=Release
+CC=gcc-11 CXX=g++-11 cmake --build .
+
+# Afterwards
 sudo cmake --build . --target install
 ```
 
