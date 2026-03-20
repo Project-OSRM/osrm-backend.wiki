@@ -1,43 +1,69 @@
-Note: as of April 2016 Windows builds may or may not work.
-See https://lists.openstreetmap.org/pipermail/osrm-talk/2016-May/001214.html
+# Prerequesits
 
+* Download and install Visual Studio Community Edition with C++ support
+* Download and install CMake
+* Download and install Git
 
-#### Ready to use `Release` binaries are [available here](http://build.project-osrm.org)
-Currently `Debug` binaries are out of date.
+# Install vcpkg
 
-If you plan to run the binaries on a machine without Visual Studio 2015 installed you need the latest `Microsoft Visual C++ 2015 Redistributable` (currently `Update 3`):
-https://www.microsoft.com/en-us/download/details.aspx?id=48145
+```
+git clone https://github.com/Microsoft/vcpkg.git
+cd vcpkg
+bootstrap-vcpkg.bat
+vcpkg integrate install
+```
 
-----
+# Install vcpkg libraries
 
-To start compiling following software needs to be installed:
+You have to install all `boost` libraries otherwise you get compilation errors at the end `missing header files`.
+```
+vcpkg install lua:x64-windows
+vcpkg install tbb:x64-windows
+vcpkg install bzip2:x64-windows
+vcpkg install libzip:x64-windows
+vcpkg install boost:x64-windows
+```
 
-1. Latest `Visual Studio 2015 Update 3` (Community or better, MSVC full version 190024210) - **earlier versions are not supported**
- - https://www.visualstudio.com/en-us/downloads/download-visual-studio-vs.aspx
-2. Git for Windows:
- - https://git-scm.com/
-3. CMake
- - https://cmake.org/download/
- - Minimum required version is 3.7.0 with Boost 1.62 version supported in FindBoost.cmake
-4. 7-Zip
- - http://www.7-zip.org/
-5. nodejs 4.x LTS (needed to run tests)
- - https://nodejs.org/
+# Get osrm backend
 
---------------
+```
+cd ..
+git clone https://github.com/Project-OSRM/osrm-backend.git
+cd osrm-backend
+```
 
-*Use a stock command prompt, __don't__ use a VS2015 command prompt.*
+# Create build and configure cmake
 
---------------
+```
+mkdir build
+cd build
+cmake .. -DCMAKE_TOOLCHAIN_FILE=../../vcpkg/scripts/buildsystems/vcpkg.cmake ^
+    -G "Visual Studio 17 2022" -A x64 ^
+    -DENABLE_CCACHE=OFF
+```
 
-* Open a stock command prompt
-* Change to a folder of your choice
-* `git clone https://github.com/Project-OSRM/osrm-backend.git`
-* `cd osrm-backend`
-* `build-local.bat`
+If cmake reports some issue regarding `libosrm.pc` you have to comment out in `CMakeLists.txt` this lines and restart cmake build again... 
 
-After a few minutes (depending on how powerful your machine is) you should end up with an archive named `osrm_Release.zip` that contains everything needed to run OSRM.
+```
+file(GENERATE
+     OUTPUT
+     ${PROJECT_BINARY_DIR}/libosrm.pc
+     INPUT
+     ${PROJECT_BINARY_DIR}/pkgconfig.configured)
+```
 
-As mentioned above:
-If you plan to run the binaries on a machine without Visual Studio 2015 installed you need the latest `Microsoft Visual C++ 2015 Redistributable` (currently `Update 3`):
-https://www.microsoft.com/en-us/download/details.aspx?id=52982
+# Compile osrm
+
+```
+cmake --build . --config Release
+```
+
+# Run osrm 
+
+```
+cd Release
+osrm-extract.exe germany-latest.osm.pbf -p ../../profiles/car.lua
+osrm-partition.exe germany-latest.osrm
+osrm-customize.exe germany-latest.osrm
+osrm-routed.exe --algorithm mld germany-latest.osrm 
+```
