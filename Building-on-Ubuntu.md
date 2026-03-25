@@ -1,7 +1,5 @@
 This page describes building OSRM on Ubuntu using the system's `apt` package manager.
 
-See [[Building with Mason]] for how to use external pre-built packages instead.
-
 ### Ubuntu 24.04
 
 ```
