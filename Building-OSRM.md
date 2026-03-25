@@ -46,21 +46,18 @@ sudo cmake --build . --target install
 For Ubuntu we support two ways of getting dependencies installed:
 
 - [[Building on Ubuntu]] - using `apt` (the default, try this first)
-- [[Building with Mason]] - using Mason (fetching pre-built packages externally)
 
 
-### Debian Jessie
+### Debian Trixie
 
 Use the following command to install the dependencies (git is used to fetch the source):
 
-    sudo apt-get install git g++ cmake libboost-dev libboost-filesystem-dev libboost-thread-dev \
-    libboost-system-dev libboost-regex-dev libxml2-dev libsparsehash-dev libbz2-dev \
-    zlib1g-dev libzip-dev libgomp1 liblua5.3-dev \
-    pkg-config libgdal-dev libboost-program-options-dev libboost-iostreams-dev \
-    libboost-test-dev libtbb-dev libexpat1-dev
+    sudo apt-get install git g++ cmake libbz2-dev \
+    zlib1g-dev libzip-dev libgomp1 liblua5.4-dev \
+    pkg-config libgdal-dev libboost-all-dev libtbb-dev
 
 
-Building on Squeeze and Wheezy requires getting a recent gcc, boost, and other packages. Probably building them from source. It can be done but is unsupported and not recommended. Open a ticket if you need help there.
+Building on older version of Debian requires getting a recent gcc, boost, and other packages. Probably building them from source. It can be done but is unsupported and not recommended. Open a ticket if you need help there.
 
 ### macOS
 
