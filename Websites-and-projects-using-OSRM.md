@@ -201,3 +201,7 @@ A completely free freight platform that connects cargo owners and carriers. (Sit
 ### Zion Fleets Trip Calculator
 https://locationfees.zionfleets.com/tracklocation
 Calculates the distance traveled from one point to another within Port Moresby (Papua New Guinea)
+
+### Draiv
+https://draiv.com.br
+Last-mile delivery service for businesses (Brazil)
