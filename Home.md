@@ -14,7 +14,7 @@ A high-performance routing engine is written in C++17 designed to run on OpenStr
 3. The public demo server
  * [[Demo server]]
 4. Documentation
-  * [Hosted Documentation](http://project-osrm.org)
+  * [Hosted Documentation](http://project-osrm.org/docs/)
   * [Profiles](https://github.com/Project-OSRM/osrm-backend/blob/master/docs/profiles.md) (such as car, bicycle, foot)
   * [HTTP API](https://github.com/Project-OSRM/osrm-backend/blob/master/docs/http.md) of `osrm-routed` 
   * [C++ Library API](https://github.com/Project-OSRM/osrm-backend/blob/master/docs/libosrm.md) of `libosrm`
