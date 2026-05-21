@@ -1,6 +1,6 @@
 ![OSRM logo](http://project-osrm.org/images/osrm_logo.svg)
 
-A high-performance routing engine is written in C++17 designed to run on OpenStreetMap data.
+A high-performance routing engine is written in C++20 designed to run on OpenStreetMap data.
 
 1. Installation and Usage
  * [[Building from source|Building-OSRM]]
