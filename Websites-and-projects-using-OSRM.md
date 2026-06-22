@@ -205,3 +205,7 @@ Calculates the distance traveled from one point to another within Port Moresby (
 ### Draiv
 https://draiv.com.br
 Last-mile delivery service for businesses (Brazil)
+
+### NEPA Outings
+https://nepaoutings.com/
+A curated list of family-friendly outings and day trips around Northeastern Pennsylvania, with a drive-time filter that uses OSRM to estimate travel time from the visitor's current location to each destination.
