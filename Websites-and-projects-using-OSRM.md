@@ -2,6 +2,10 @@
 
 Are you using OSRM for a website or otherwise? Then add your project here! We're also glad for any feedback - feel free to open a ticket!
 
+### Bilråd.se - EV charging trip planner for Sweden
+https://bilrad.se/laddkartan/resa/
+Sweden-wide EV road-trip planner that draws the driving route and shows the public charging stations along it within an adjustable corridor.
+
 ### Map of things to do in the UK
 https://activibees.com
 Find things to do; out and about or from your sofa. Events, activities and days out for all ages and interests. Stay up to date with your favourite local attractions.
