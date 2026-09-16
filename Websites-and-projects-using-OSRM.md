@@ -213,3 +213,7 @@ Last-mile delivery service for businesses (Brazil)
 ### NEPA Outings
 https://nepaoutings.com/
 A curated list of family-friendly outings and day trips around Northeastern Pennsylvania, with a drive-time filter that uses OSRM to estimate travel time from the visitor's current location to each destination.
+
+### Simple Routing
+https://www.simplerouting.io/
+Hosted routing and distance-matrix API built on OSRM and VROOM, for developers and small organizations.
