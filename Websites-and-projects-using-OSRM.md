@@ -217,3 +217,6 @@ A curated list of family-friendly outings and day trips around Northeastern Penn
 ### Simple Routing
 https://www.simplerouting.io/
 Hosted routing and distance-matrix API built on OSRM and VROOM, for developers and small organizations.
+
+### Shlangi
+https://shlangi.com
