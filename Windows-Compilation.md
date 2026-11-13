@@ -1,69 +1,50 @@
-# Prerequesits
+# Building on Windows
 
-* Download and install Visual Studio Community Edition with C++ support
-* Download and install CMake
-* Download and install Git
+Use Visual Studio with the C++ workload, CMake, Git and vcpkg. Current OSRM builds use **vcpkg manifest mode**; the repository's manifest and overlay ports supply the library dependencies. Do not install a separate hand-maintained list of Boost, Lua and other libraries.
 
-# Install vcpkg
+## Bootstrap vcpkg
 
-```
-git clone https://github.com/Microsoft/vcpkg.git
-cd vcpkg
-bootstrap-vcpkg.bat
-vcpkg integrate install
-```
+In a command prompt:
 
-# Install vcpkg libraries
-
-You have to install all `boost` libraries otherwise you get compilation errors at the end `missing header files`.
-```
-vcpkg install lua:x64-windows
-vcpkg install tbb:x64-windows
-vcpkg install bzip2:x64-windows
-vcpkg install libzip:x64-windows
-vcpkg install boost:x64-windows
+```bat
+git clone https://github.com/microsoft/vcpkg.git C:\src\vcpkg
+C:\src\vcpkg\bootstrap-vcpkg.bat
+set VCPKG_ROOT=C:\src\vcpkg
 ```
 
-# Get osrm backend
+## Configure and build
 
-```
-cd ..
+Clone OSRM and run the commands from its repository root:
+
+```bat
 git clone https://github.com/Project-OSRM/osrm-backend.git
 cd osrm-backend
+cmake --preset ci-windows
+cmake --build --preset ci-windows
 ```
 
-# Create build and configure cmake
+The `ci-windows` preset selects Visual Studio 2026 and the `x64-windows-static-md` triplet used by OSRM CI. The first configure builds its dependencies; later builds reuse vcpkg's binary cache.
 
-```
-mkdir build
-cd build
-cmake .. -DCMAKE_TOOLCHAIN_FILE=../../vcpkg/scripts/buildsystems/vcpkg.cmake ^
-    -G "Visual Studio 17 2022" -A x64 ^
-    -DENABLE_CCACHE=OFF
-```
+For Visual Studio 2022, configure a fresh build directory explicitly:
 
-If cmake reports some issue regarding `libosrm.pc` you have to comment out in `CMakeLists.txt` this lines and restart cmake build again... 
-
-```
-file(GENERATE
-     OUTPUT
-     ${PROJECT_BINARY_DIR}/libosrm.pc
-     INPUT
-     ${PROJECT_BINARY_DIR}/pkgconfig.configured)
+```bat
+cmake -S . -B build-vs2022 -G "Visual Studio 17 2022" -A x64 ^
+  -DCMAKE_TOOLCHAIN_FILE=%VCPKG_ROOT%/scripts/buildsystems/vcpkg.cmake ^
+  -DVCPKG_TARGET_TRIPLET=x64-windows-static-md -DENABLE_CCACHE=OFF
+cmake --build build-vs2022 --config Release
 ```
 
-# Compile osrm
+Choose the triplet when creating the build directory; use a new directory if changing it. The default `x64-windows` shared-library triplet is affected by the gauche import-library issue tracked in [#7737](https://github.com/Project-OSRM/osrm-backend/issues/7737). The static triplet above matches CI.
 
-```
-cmake --build . --config Release
+## Run OSRM
+
+For the preset build, the executables are under `build\Release`. From the repository root, for example:
+
+```bat
+build\Release\osrm-extract.exe -p profiles\car.lua data.osm.pbf
+build\Release\osrm-partition.exe data.osrm
+build\Release\osrm-customize.exe data.osrm
+build\Release\osrm-routed.exe --algorithm mld data.osrm
 ```
 
-# Run osrm 
-
-```
-cd Release
-osrm-extract.exe germany-latest.osm.pbf -p ../../profiles/car.lua
-osrm-partition.exe germany-latest.osrm
-osrm-customize.exe germany-latest.osrm
-osrm-routed.exe --algorithm mld germany-latest.osrm 
-```
+For `build-vs2022`, substitute that build directory. See the [README](https://github.com/Project-OSRM/osrm-backend#building-from-source) for the supported source-build workflow and the [testing guide](https://github.com/Project-OSRM/osrm-backend/blob/master/docs/testing.md) for tests. Multi-config CTest invocations need `-C Release` (or the selected configuration).
