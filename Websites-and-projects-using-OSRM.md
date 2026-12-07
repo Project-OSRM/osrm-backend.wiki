@@ -220,3 +220,7 @@ Hosted routing and distance-matrix API built on OSRM and VROOM, for developers a
 
 ### Shlangi
 https://shlangi.com
+
+### Gingerwall
+https://app.gingerwall.uk
+Helps people choose where to move in England, using a self-hosted OSRM server to filter and rank areas by driving, walking and cycling time to work and other places (United Kingdom).
